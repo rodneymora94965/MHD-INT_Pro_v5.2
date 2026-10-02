@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+env/
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# NUNCA subir: licencias, claves, configuracion local ni datos de usuario
+license*.json
+*.pem
+*.key
+.env
+.dev.vars
+*.local
+historial_simulaciones*.csv
+data/
+dist/
+build/

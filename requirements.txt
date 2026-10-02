@@ -1,0 +1,10 @@
+# MHD-INT — version publica (AGPL-3.0)
+numpy
+pandas
+plotly
+streamlit
+altair
+numba
+matplotlib>=3.7
+reportlab>=4.0
+pytest
