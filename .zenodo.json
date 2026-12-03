@@ -1,0 +1,22 @@
+{
+  "title": "MHD-INT: educational simulator of planet–star interaction",
+  "upload_type": "software",
+  "version": "5.2.3",
+  "description": "Educational simulator of planet–star interaction: orbit, rotation, magnetic field, tides, atmospheric escape and axial tilt, with a bilingual (Spanish/English) interface. The Magnetic Habitability Index (MHI) is an exploratory index of the author, not an established metric. This repository is the free AGPL-3.0 edition; the STANDARD and PRO editions are distributed separately by Solaris Core.",
+  "creators": [
+    {
+      "name": "Rigg Mora, Roney",
+      "affiliation": "Solaris Core, Cartago, Costa Rica",
+      "orcid": "0009-0009-4912-3435"
+    }
+  ],
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "astrophysics",
+    "exoplanets",
+    "magnetohydrodynamics",
+    "planetary magnetic fields",
+    "tides",
+    "education"
+  ]
+}
