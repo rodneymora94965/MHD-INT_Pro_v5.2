@@ -6,6 +6,7 @@ version: "5.2.3"
 # fecha de la release v5.2.3 (AAAA-MM-DD)
 date-released: "2026-11-12"
 license: AGPL-3.0-only
+doi: "10.5281/zenodo.24792175"
 repository-code: "https://github.com/rodneymora94965/MHD-INT_Pro_v5.2"
 url: "https://solariscore.com.co"
 abstract: >-

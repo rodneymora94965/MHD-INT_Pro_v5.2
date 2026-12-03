@@ -1,5 +1,7 @@
 # MHD-INT — versión pública
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24792175.svg)](https://doi.org/10.5281/zenodo.24792175)
+
 Simulador de interacción planeta–estrella: evolución acoplada de órbita,
 rotación, campo magnético, mareas, escape atmosférico y oblicuidad, con el
 Índice de Habitabilidad Magnética (MHI).
@@ -57,5 +59,5 @@ y el historial en [`docs/CAMBIOS.md`](./docs/CAMBIOS.md).
 
 ## Cómo citar
 
-Mora, R. R. (2026). *MHD-INT: simulador de interacción planeta–estrella*,
-versión 5.2.3. Solaris Core.
+Rigg Mora, R. (2026). *MHD-INT: simulador educativo de la interacción planeta–estrella*
+(versión 5.2.3) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24792175
