@@ -1,0 +1,73 @@
+# MHD-INT — versión pública
+
+*[English](./README.md) · Español*
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24792175.svg)](https://doi.org/10.5281/zenodo.24792175)
+
+Simulador de interacción planeta–estrella: evolución acoplada de órbita,
+rotación, campo magnético, mareas, escape atmosférico y oblicuidad, con el
+Índice de Habitabilidad Magnética (MHI).
+
+**Autor:** Roney Rigg Mora · Solaris Core
+**Versión:** 5.2.3 (noviembre 2026)
+**Licencia:** AGPL-3.0 — ver [`LICENSE`](./LICENSE) y [`TERMINOS_DE_LICENCIAMIENTO.md`](./TERMINOS_DE_LICENCIAMIENTO.md)
+
+## Qué es y qué no es
+
+MHD-INT es una herramienta para explorar y enseñar cómo se relacionan la órbita, la rotación y el campo magnético de un planeta. Sirve para comparar planetas y ver cómo cambia el resultado al variar un parámetro. La interfaz está en español y en inglés.
+
+No es una herramienta de predicción. El Índice de Habitabilidad Magnética (MHI) es un índice exploratorio propio de este proyecto, no una métrica establecida en la literatura, y no sustituye un estudio de habitabilidad.
+
+## Qué incluye esta versión
+
+- El motor físico completo (`engine.py`, `numba_functions.py`, `atmosfera.py`,
+  `termica.py`, `stellar_evolution.py`, `habitabilidad.py`).
+- La interfaz básica (`app_streamlit.py`): Simulación, Modo Sintético, Mapa MHI,
+  Sensibilidad, Validación, Educación, Ruta de Aprendizaje y Biblioteca de Fotos.
+- Una base de datos de **47 planetas**: los 8 del Sistema Solar y 39 exoplanetas
+  con masa, radio y órbita tomados de sus publicaciones.
+- Las pruebas automáticas (`tests/`).
+
+Las versiones **STANDARD** y **PRO** (ejecutable para Windows, base de 300
+planetas, comparador, N-cuerpos, efemerides JPL, reportes y exportaciones
+avanzadas) se distribuyen por separado: <https://solariscore.com.co>.
+
+## Instalación
+
+```bash
+pip install -r requirements.txt
+streamlit run app_streamlit.py
+```
+
+## Actividades para clase
+
+[`docs/ACTIVIDADES.md`](./docs/ACTIVIDADES.md) trae tres actividades listas
+para usar con la versión libre (inicial, intermedia y avanzada), con los
+resultados que deberías obtener. Dentro de la app, **Ruta de Aprendizaje**
+ofrece tres recorridos de 5 etapas (Secundaria, Universidad, Científico)
+que se hacen enteros con los modos de esta versión.
+
+## Pruebas
+
+```bash
+python -m pytest
+```
+
+Algunas pruebas se omiten (`skipped`) porque usan planetas que solo están en
+la base completa; es lo esperado.
+
+## Qué valida y qué no
+
+`validacion.py` compara 6 cuerpos del Sistema Solar partiendo de sus valores
+actuales: es una **prueba de consistencia**, no una predicción independiente.
+Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo
+térmico del núcleo está marcado como **EXPERIMENTAL**. El escape atmosférico
+no está acoplado a la intensidad del campo magnético: el MHI no debe leerse
+como «el campo protege la atmósfera». Los detalles y las
+limitaciones conocidas están en [`docs/MARCO_TEORICO.md`](./docs/MARCO_TEORICO.md)
+y el historial en [`docs/CAMBIOS.md`](./docs/CAMBIOS.md).
+
+## Cómo citar
+
+Rigg Mora, R. (2026). *MHD-INT: simulador educativo de la interacción planeta–estrella*
+(versión 5.2.3) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24792175

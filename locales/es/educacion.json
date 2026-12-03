@@ -28,7 +28,7 @@
   "edu.bucle.titulo": "#### ⚙️ El bucle del motor — cómo funciona por dentro",
   "edu.bucle.donde": "Dónde está esto en el código",
   "edu.glosario.caption": "Vocabulario general de astrofísica que aparece en el marco teórico y los ejercicios. Para el significado de cada variable propia de MHD-INT (a_ua, B_gauss, MHI...), ver la sección 📖 Glosario del menú principal.",
-  "edu.ej.leyenda": "✅ = simulable con MHD-INT tal como está hoy · 🧭 = pregunta conceptual, fuera del alcance actual del motor.",
+  "edu.ej.leyenda": "✅ = simulable con la versión libre · 🔒 = usa un módulo de STANDARD/PRO · 🧭 = pregunta conceptual, fuera del alcance actual del motor.",
   "edu.nivel.secundaria": "📘 Secundaria (14-18 años)",
   "edu.nivel.universidad": "📗 Universidad (18-22 años)",
   "edu.nivel.cientifico": "📕 Científico (Tesis)",
@@ -47,5 +47,6 @@
   "edu.trouble.item": "Ejercicio {n}: {problema}",
   "edu.trouble.diagnostico": "**Diagnóstico:** {texto}",
   "edu.trouble.causa": "**Causa probable:** {texto}",
-  "edu.trouble.solucion": "**Solución:** {texto}"
+  "edu.trouble.solucion": "**Solución:** {texto}",
+  "edu.ej.requiere_pro": "🔒 **Este ejercicio usa un módulo de las versiones STANDARD/PRO** (Catálogo de Sistemas, N-cuerpos, Disco Protoplanetario, base de 300 planetas o torque atmosférico). Podés leerlo y resolver la parte conceptual; la simulación no está en la versión libre."
 }

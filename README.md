@@ -1,63 +1,167 @@
-# MHD-INT — versión pública
+# MHD-INT — free edition
+
+*English · [Español](./README.es.md)*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24792175.svg)](https://doi.org/10.5281/zenodo.24792175)
+[![tests](https://github.com/rodneymora94965/MHD-INT_Pro_v5.2/actions/workflows/tests.yml/badge.svg)](https://github.com/rodneymora94965/MHD-INT_Pro_v5.2/actions/workflows/tests.yml)
 
-Simulador de interacción planeta–estrella: evolución acoplada de órbita,
-rotación, campo magnético, mareas, escape atmosférico y oblicuidad, con el
-Índice de Habitabilidad Magnética (MHI).
+MHD-INT is an interactive simulator for teaching how a planet's orbit, rotation
+and magnetic field evolve together under the influence of its star. It couples
+orbital and tidal evolution, magnetic and tidal torques, a magnetic-field
+decay/dynamo model, optional atmospheric escape and axial-tilt evolution, and
+summarizes each run with an exploratory **Magnetic Habitability Index (MHI)**.
+The interface is bilingual (Spanish and English) and built with Streamlit.
 
-**Autor:** Roney Rigg Mora · Solaris Core
-**Versión:** 5.2.3 (noviembre 2026)
-**Licencia:** AGPL-3.0 — ver [`LICENSE`](./LICENSE) y [`TERMINOS_DE_LICENCIAMIENTO.md`](./TERMINOS_DE_LICENCIAMIENTO.md)
+**Author:** Roney Rigg Mora · Solaris Core, Cartago, Costa Rica
+([ORCID 0009-0009-4912-3435](https://orcid.org/0009-0009-4912-3435))
+**Version:** 5.2.3 · **License:** AGPL-3.0 — see [`LICENSE`](./LICENSE)
 
-## Qué es y qué no es
+## Who it is for
 
-MHD-INT es una herramienta para explorar y enseñar cómo se relacionan la órbita, la rotación y el campo magnético de un planeta. Sirve para comparar planetas y ver cómo cambia el resultado al variar un parámetro. La interfaz está en español y en inglés.
+- **High-school and introductory university students**, who change one
+  parameter at a time (field, eccentricity, distance) and see the consequence
+  over billions of years.
+- **Teachers**, who get ready-made learning paths, exercises at three levels
+  and classroom activities with expected results.
+- **Advanced students**, who can run parameter sweeps, Monte Carlo
+  sensitivity analyses and read the model critically against its documented
+  limits.
 
-No es una herramienta de predicción. El Índice de Habitabilidad Magnética (MHI) es un índice exploratorio propio de este proyecto, no una métrica establecida en la literatura, y no sustituye un estudio de habitabilidad.
+## What it is and what it is not
 
-## Qué incluye esta versión
+MHD-INT is a tool to explore and teach relationships between orbit, rotation,
+tides and magnetic fields, and to compare planets. It is **not** a predictive
+research code. The MHI is an index defined by this project, not an established
+metric in the literature, and it does not replace a habitability study (see
+[Limitations](#what-is-validated-and-what-is-not)).
 
-- El motor físico completo (`engine.py`, `numba_functions.py`, `atmosfera.py`,
-  `termica.py`, `stellar_evolution.py`, `habitabilidad.py`).
-- La interfaz básica (`app_streamlit.py`): Simulación, Modo Sintético, Mapa MHI,
-  Sensibilidad, Validación, Educación, Ruta de Aprendizaje y Biblioteca de Fotos.
-- Una base de datos de **47 planetas**: los 8 del Sistema Solar y 39 exoplanetas
-  con masa, radio y órbita tomados de sus publicaciones.
-- Las pruebas automáticas (`tests/`).
+## What this edition includes
 
-Las versiones **STANDARD** y **PRO** (ejecutable para Windows, base de 300
-planetas, comparador, N-cuerpos, efemerides JPL, reportes y exportaciones
-avanzadas) se distribuyen por separado: <https://solariscore.com.co>.
+- The complete physics engine (`engine.py`, `numba_functions.py`,
+  `atmosfera.py`, `termica.py`, `stellar_evolution.py`, `habitabilidad.py`).
+- The interface (`app_streamlit.py`) with nine modes: **Learning Path**,
+  **Education** (theory, illustrated glossary, exercises at three levels),
+  **Simulation**, **Synthetic** (design your own planet), **MHI Map**,
+  **Sensitivity** (Monte Carlo and parameter sweeps), **Validation**,
+  **Photo Library** and **Glossary**.
+- A database of **47 bodies**: the 8 Solar System planets and 39 exoplanets
+  with mass, radius and orbit taken from their publications.
+- Automated tests (`tests/`).
 
-## Instalación
+The three learning paths (high school, university, scientist; five stages
+each) can be completed entirely with this edition. A few exercises in the
+Education mode use modules that exist only in the paid STANDARD/PRO editions
+(N-body, system catalog, protoplanetary disk); they are marked 🔒 in the app.
+The paid editions are distributed separately at <https://solariscore.com.co>;
+nothing in this repository requires them.
+
+## Installation
+
+Requirements: Python 3.10–3.13 on Windows, macOS or Linux. The test suite
+runs on Python 3.10, 3.11, 3.12 and 3.13 (Linux) in GitHub Actions; the app
+is used day to day on Windows. Dependencies are listed in
+[`requirements.txt`](./requirements.txt): numpy, pandas, numba, streamlit,
+plotly, altair, matplotlib, reportlab and pytest.
 
 ```bash
+git clone https://github.com/rodneymora94965/MHD-INT_Pro_v5.2.git
+cd MHD-INT_Pro_v5.2
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app_streamlit.py
 ```
 
-## Pruebas
+The app opens in the browser at `http://localhost:8501`. Choose **EN** in
+the sidebar, or open `http://localhost:8501/?lang=en`. The first simulation
+takes a few extra seconds while Numba compiles the engine.
+
+## Quick start
+
+1. Open **Learning Path**, choose *High school* and follow stage 1.
+2. Or open **Simulation**, pick a planet (Earth, Mars, Venus…) and press
+   **Simulate**. The result shows the final orbit, rotation and field, the
+   MHI and its four components, and plots of every variable over time.
+3. Open **Synthetic** to design a planet from scratch (mass, radius,
+   distance, field, eccentricity, star type, axial tilt).
+
+The engine can also be used from Python, without the interface:
+
+```python
+from engine import simular_planeta
+from habitabilidad import calcular_mhi
+
+for planet in ["Tierra", "Marte", "Venus"]:          # database keys are in Spanish
+    r = simular_planeta(planet, t_max_gyr=5.0, dt_yr=10000)
+    mhi = calcular_mhi(r)
+    print(f"{planet:8s} MHI = {mhi['mhi_total']:5.1f}   B_final = {r.resumen_dict()['B_final_gauss']:.3g} G")
+```
+
+Expected output (about 30 s): Earth 88.6, Mars 20.7, Venus 25.6. Source code
+identifiers and database keys are in Spanish (`Tierra` = Earth,
+`Marte` = Mars); the interface and the educational content are translated.
+
+## Classroom activities
+
+[`docs/ACTIVITIES.md`](./docs/ACTIVITIES.md) has three activities ready to
+use with this edition (beginner, intermediate, advanced), each with the
+results students should obtain. A Spanish version is in
+[`docs/ACTIVIDADES.md`](./docs/ACTIVIDADES.md).
+
+## Tests
 
 ```bash
 python -m pytest
 ```
 
-Algunas pruebas se omiten (`skipped`) porque usan planetas que solo están en
-la base completa; es lo esperado.
+Some tests are skipped because they use planets present only in the full
+300-planet database; this is expected. The same suite runs on every push in
+GitHub Actions.
 
-## Qué valida y qué no
+## What is validated and what is not
 
-`validacion.py` compara 6 cuerpos del Sistema Solar partiendo de sus valores
-actuales: es una **prueba de consistencia**, no una predicción independiente.
-Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo
-térmico del núcleo está marcado como **EXPERIMENTAL**. El escape atmosférico
-no está acoplado a la intensidad del campo magnético: el MHI no debe leerse
-como «el campo protege la atmósfera». Los detalles y las
-limitaciones conocidas están en [`docs/MARCO_TEORICO.md`](./docs/MARCO_TEORICO.md)
-y el historial en [`docs/CAMBIOS.md`](./docs/CAMBIOS.md).
+- `validacion.py` (also the **Validation** mode) compares six Solar System
+  bodies against their present-day values. It starts from those values, so it
+  is a **consistency check**, not an independent prediction.
+- No exoplanet result has been validated quantitatively against observations.
+- The core thermal model is marked **EXPERIMENTAL** and is off by default.
+- Atmospheric escape is not coupled to the magnetic field strength: the MHI
+  must not be read as "the field protects the atmosphere".
+- The obliquity term of the MHI is a step penalty (−20 points above 60°), a
+  modeling choice rather than a continuous physical law.
 
-## Cómo citar
+The theory, with equations and known limitations, is in
+[`docs/MARCO_TEORICO.md`](./docs/MARCO_TEORICO.md); the change log in
+[`docs/CAMBIOS.md`](./docs/CAMBIOS.md); the full user manual (all editions,
+paid modules marked "exclusivo Pro") in
+[`docs/MANUAL_USUARIO.md`](./docs/MANUAL_USUARIO.md). These three documents
+are currently in Spanish.
 
-Rigg Mora, R. (2026). *MHD-INT: simulador educativo de la interacción planeta–estrella*
-(versión 5.2.3) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24792175
+## Getting help, reporting problems, contributing
+
+- **Questions and bug reports:** open an issue at
+  <https://github.com/rodneymora94965/MHD-INT_Pro_v5.2/issues>, in English or
+  Spanish. Please include your operating system, Python version, the mode you
+  were using and the parameters.
+- **Support by email:** soporte@solariscore.com.co
+- **Contributing:** read [`CONTRIBUTING.md`](./CONTRIBUTING.md) (in Spanish).
+  In short: open an issue before large changes; changes to the physics must
+  cite a scientific source; new database rows must come from a verifiable
+  source. Bug reports, documentation fixes and new classroom activities are
+  welcome now. Code contributions will require a Contributor License
+  Agreement, because the project is dual-licensed (AGPL-3.0 and commercial);
+  until its legal text is ready, external code pull requests are on hold.
+
+## How to cite
+
+Rigg Mora, R. (2026). *MHD-INT: educational simulator of planet–star
+interaction* (version 5.2.3) [Software]. Zenodo.
+https://doi.org/10.5281/zenodo.24792175
+
+See also [`CITATION.cff`](./CITATION.cff).
+
+## License
+
+AGPL-3.0 — see [`LICENSE`](./LICENSE). Commercial licensing terms for the
+paid editions are in
+[`TERMINOS_DE_LICENCIAMIENTO.md`](./TERMINOS_DE_LICENCIAMIENTO.md).
