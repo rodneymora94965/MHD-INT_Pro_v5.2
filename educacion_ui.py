@@ -16,12 +16,15 @@ from contenido_educativo import (
 
 def _render_ejercicio(idx: int, ej: dict, campos: list):
     simulable = ej.get("simulable", True)
-    icono = "✅" if simulable else "🧭"
+    requiere_pro = ej.get("requiere_pro", False)
+    icono = "🔒" if requiere_pro else ("✅" if simulable else "🧭")
     with st.expander(t("edu.ej.clase", icono=icono, n=idx, titulo=ej["titulo"])):
         for etiqueta, clave in campos:
             if clave in ej and ej[clave] not in (None, "—"):
                 st.markdown(f"**{etiqueta}:** {ej[clave]}")
-        if not simulable:
+        if requiere_pro:
+            st.info(t("edu.ej.requiere_pro"))
+        elif not simulable:
             st.warning(t("edu.ej.no_simulable") + ej.get("nota_no_simulable", ""))
 
 

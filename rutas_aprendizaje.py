@@ -13,6 +13,11 @@
 # exacto en la lista de ejercicios del mismo nivel).
 
 RUTAS = {
+    # Versión libre (dic-2026): todas las etapas se hacen con los modos de la
+    # versión libre (Simulación, Sintético, Mapa MHI, Sensibilidad,
+    # Validación). Las etapas que antes usaban Catálogo de Sistemas,
+    # N-cuerpos o Disco Protoplanetario (solo STANDARD/PRO) se reemplazaron;
+    # tests/test_rutas_version_libre.py lo verifica.
     "Secundaria": [
         dict(
             leer=("introduccion_astrofisica", "Gravedad y órbitas: las leyes de Kepler y Newton"),
@@ -35,9 +40,9 @@ RUTAS = {
             ejercicio="Diseñá tu Tierra (Modo Sintético)",
         ),
         dict(
-            leer=("temas_avanzados", "Alineaciones planetarias"),
-            hacer="En 🪐 Catálogo de Sistemas, elegí el Sol, activá condiciones iniciales reales (Horizons) y detectá la alineación aparente.",
-            ejercicio="La Alineación de los Planetas",
+            leer=("introduccion_astrofisica", "La zona habitable, y por qué no alcanza con eso"),
+            hacer="Antes de simular, ordená la Tierra, Marte y Venus de mayor a menor MHI según lo que creés. Después, en Simulación, corré cada uno sin cambiar nada más y anotá su MHI.",
+            ejercicio="El Examen de Admisión (MHI)",
         ),
     ],
     "Universidad": [
@@ -47,19 +52,19 @@ RUTAS = {
             ejercicio="Física del Campo Magnético (Número de Elsasser)",
         ),
         dict(
-            leer=("temas_avanzados", "N-cuerpos"),
-            hacer="En 🪐 N-cuerpos (Beta), simulá TRAPPIST-1 completo (7 planetas) y mirá el error de energía y momento angular.",
-            ejercicio="Resonancias en TRAPPIST-1",
+            leer=("pilares", "Calor de marea (Q)"),
+            hacer="En modo Sintético, simulá el planeta por defecto con excentricidad inicial 0.01 y después con 0.5. Compará el calor de marea final (Q_tidal_final_watts) de las dos corridas con lo que predice Q ∝ e².",
+            ejercicio="Mecánica Orbital (Excentricidad y Calor de Marea)",
         ),
         dict(
-            leer=("temas_avanzados", "Discos protoplanetarios y oblicuidad estelar"),
-            hacer="En 🌌 Disco Protoplanetario (Beta), probá distintos valores de ζ̃/λ y observá el régimen de alineación.",
-            ejercicio="Formación Estelar y Discos Protoplanetarios",
+            leer=("introduccion_astrofisica", "Estrellas: qué son y cómo cambian con el tiempo"),
+            hacer="En Simulación, activá el modelo de atmósfera, poné el paso en 1000 años y corré Marte y después la Tierra (cada corrida tarda uno o dos minutos). Compará la masa atmosférica final (M_atm_final_kg) y si la atmósfera se perdió (atm_perdida).",
+            ejercicio="Atmósferas y Fotoevaporación",
         ),
         dict(
-            leer=("temas_avanzados", "Condiciones iniciales reales y efemérides"),
-            hacer="En 🪐 Catálogo de Sistemas, elegí el Sol con CI reales de Horizons y simulá el sistema con N-cuerpos.",
-            ejercicio="N-cuerpos y la Alineación del Sistema Solar",
+            leer=("introduccion_astrofisica", "Gravedad y órbitas: las leyes de Kepler y Newton"),
+            hacer="En Mapa MHI, generá el mapa de la Tierra entre 0.5 y 2 UA y entre 0 y 2 G (con resolución 6 tarda menos). Ubicá dónde cae la Tierra real (1 UA, 0.3 G) y fijate qué cambia más el MHI: la distancia o el campo inicial.",
+            ejercicio="El MHI como Herramienta de Clasificación",
         ),
         dict(
             leer=("introduccion_astrofisica", "La zona habitable, y por qué no alcanza con eso"),
@@ -69,14 +74,14 @@ RUTAS = {
     ],
     "Científico": [
         dict(
-            leer=("temas_avanzados", "Torque atmosférico (rotación retrógrada de Venus)"),
-            hacer="Simulá Venus con el flag de torque atmosférico desactivado y después activado (Fases 1/2/3), comparando el signo de w_final.",
-            ejercicio="Torque Atmosférico vs. Gravitatorio en Venus",
+            leer=("pilares", "Oblicuidad (ε)"),
+            hacer="En modo Sintético, simulá el mismo planeta con oblicuidad inicial de 0° a 90°, cada 10°, y anotá el MHI. Buscá dónde cambia y explicalo con la fórmula del MHI (modo Educación).",
+            ejercicio="Influencia de la Oblicuidad en la Habitabilidad",
         ),
         dict(
-            leer=("temas_avanzados", "Resonancias orbitales"),
-            hacer="En 🪐 Catálogo de Sistemas, corré el detector de resonancias sobre TRAPPIST-1, Kepler-90 y el Sistema Solar.",
-            ejercicio="Validación de Resonancias en Sistemas Reales",
+            leer=("introduccion_astrofisica", "La zona habitable, y por qué no alcanza con eso"),
+            hacer="En Mapa MHI, generá el mapa de la Tierra (0.5 a 2 UA, 0 a 2 G) y describí qué variable controla el índice en esa región. Después repetilo con otro planeta de la base.",
+            ejercicio="Qué controla el MHI: lectura crítica de un mapa",
         ),
         dict(
             leer=("pilares", "Campo magnético (B)"),
@@ -84,13 +89,13 @@ RUTAS = {
             ejercicio="Calibración del Modelo de Dínamo",
         ),
         dict(
-            leer=("temas_avanzados", "Discos protoplanetarios y oblicuidad estelar"),
-            hacer="En 🌌 Disco Protoplanetario (Beta), reproducí el caso de DO Tau y compará el radio de truncamiento contra el valor publicado.",
-            ejercicio="Validación del Modelo de Disco con DO Tau",
+            leer=("pilares", "Calor de marea (Q)"),
+            hacer="En Sensibilidad (básica), corré entre 30 y 100 muestras para la Tierra. Mirá el histograma del campo final y buscá en la tabla qué valores de k2/Q y densidad del núcleo dan los casos que se apartan.",
+            ejercicio="Incertidumbre de parámetros con Monte Carlo",
         ),
         dict(
-            leer=("temas_avanzados", "N-cuerpos"),
-            hacer="En 🪐 N-cuerpos (Beta), simulá TRAPPIST-1 con un paso de tiempo fijo grande y después con dt_sugerido(). Compará el error de energía.",
+            leer=("introduccion_astrofisica", "Gravedad y órbitas: las leyes de Kepler y Newton"),
+            hacer="En Simulación, corré la Tierra con paso de 1000, 5000, 10000 y 100000 años (lo demás igual) y compará P_rot_final_dias, B_final_gauss y a_final_ua entre las corridas.",
             ejercicio="El Problema del Paso Fijo en el Integrador",
         ),
     ],

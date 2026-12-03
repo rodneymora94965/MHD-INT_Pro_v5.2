@@ -28,7 +28,7 @@
   "edu.bucle.titulo": "#### ⚙️ The engine loop — how it works inside",
   "edu.bucle.donde": "Where this lives in the code",
   "edu.glosario.caption": "General astrophysics vocabulary that appears in the theoretical framework and the exercises. For the meaning of each MHD-INT-specific variable (a_ua, B_gauss, MHI...), see the 📖 Glossary section in the main menu.",
-  "edu.ej.leyenda": "✅ = simulable with MHD-INT as it is today · 🧭 = conceptual question, outside the engine's current scope.",
+  "edu.ej.leyenda": "✅ = simulable with the free edition · 🔒 = uses a STANDARD/PRO module · 🧭 = conceptual question, outside the engine's current scope.",
   "edu.nivel.secundaria": "📘 High school (ages 14-18)",
   "edu.nivel.universidad": "📗 University (ages 18-22)",
   "edu.nivel.cientifico": "📕 Scientist (Thesis)",
@@ -47,5 +47,6 @@
   "edu.trouble.item": "Exercise {n}: {problema}",
   "edu.trouble.diagnostico": "**Diagnosis:** {texto}",
   "edu.trouble.causa": "**Probable cause:** {texto}",
-  "edu.trouble.solucion": "**Solution:** {texto}"
+  "edu.trouble.solucion": "**Solution:** {texto}",
+  "edu.ej.requiere_pro": "🔒 **This exercise uses a module from the STANDARD/PRO editions** (System Catalog, N-body, Protoplanetary Disk, 300-planet database or atmospheric torque). You can read it and work through the conceptual part; the simulation is not in the free edition."
 }

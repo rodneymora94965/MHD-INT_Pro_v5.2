@@ -6,6 +6,21 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ---
 
+## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
+
+- **Ruta de Aprendizaje:** 8 de las 15 etapas mandaban a módulos que solo
+  están en STANDARD/PRO (Catálogo de Sistemas, N-cuerpos, Disco
+  Protoplanetario, torque atmosférico de Venus). Se reemplazaron por
+  actividades con los modos de la versión libre; cada una se corrió y se
+  comprobó que da el resultado que describe. Prueba nueva:
+  `tests/test_rutas_version_libre.py`.
+- **Educación:** los 10 ejercicios que usan módulos de STANDARD/PRO se marcan
+  con 🔒 y un aviso. Dos ejercicios nuevos de nivel Científico (lectura
+  crítica del Mapa MHI e incertidumbre con Monte Carlo).
+- **README en inglés** (el español pasa a `README.es.md`) y actividades para
+  clase con resultados esperados (`docs/ACTIVITIES.md`, `docs/ACTIVIDADES.md`).
+- **GitHub Actions:** las pruebas corren en Python 3.10, 3.11, 3.12 y 3.13.
+
 ## v5.2.3 — Interfaz bilingüe (nov-2026)
 
 - Interfaz en español e inglés; el idioma elegido se conserva al recargar la página.
