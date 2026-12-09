@@ -164,3 +164,20 @@ class TestConsistencia:
         assert abs(r_sin.B_final_gauss - r_con.B_final_gauss) < 1e-10
         assert abs(r_sin.a_final_ua - r_con.a_final_ua) < 1e-10
         assert abs(r_sin.e_final - r_con.e_final) < 1e-10
+
+
+def test_tipos_de_prueba_entrada_y_prediccion():
+    # dic-2026: las condiciones iniciales son los valores de hoy. Cada métrica dice si compara
+    # contra su propia entrada ('entrada') o si el modelo llega solo al valor real ('prediccion').
+    from validacion import tipo_de_prueba, resumen_tipos
+    assert tipo_de_prueba(1.0, 1.0) == "entrada"
+    assert tipo_de_prueba(0.5, 1.0) == "prediccion"
+    assert tipo_de_prueba(True, True) == "entrada"
+    r = validar_planeta("Tierra")
+    for m in r["metricas"].values():
+        assert m["tipo"] in ("entrada", "prediccion") and "inicial" in m
+    rt = resumen_tipos([r])
+    assert rt["entradas"] + rt["predicciones"] == len(r["metricas"])
+    # Hoy todas las filas de la Tierra son entradas devueltas: si esto cambia, hay que
+    # actualizar el aviso de la interfaz y los README ("0 predicciones independientes").
+    assert rt["predicciones"] == 0

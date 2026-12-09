@@ -60,6 +60,8 @@ la base completa; es lo esperado.
 
 `validacion.py` compara 6 cuerpos del Sistema Solar partiendo de sus valores
 actuales: es una **prueba de consistencia**, no una predicción independiente.
+Cada comparación muestra ahora su valor inicial y su tipo: hoy las 23 son
+*entradas* devueltas por el modelo y hay **0 predicciones independientes**.
 Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo
 térmico del núcleo está marcado como **EXPERIMENTAL**. El escape atmosférico
 no está acoplado a la intensidad del campo magnético: el MHI no debe leerse

@@ -5,10 +5,11 @@ AUTOR: Roney Rigg Mora
 FECHA: Septiembre 2026
 VERSIÓN: 5.2 (base teórica de 5.0 — núcleo térmico, atmósfera y oblicuidad
         sobre v4.1 — más ajustes v5.2, ver §0)
-ESTADO: VALIDADO CONTRA CÓDIGO FUENTE — validar_todos() aprueba Tierra, Venus,
-        Marte y Júpiter en su totalidad (incluyendo B_gauss), con los
-        módulos nuevos (térmico/atmósfera/oblicuidad) desactivados por
-        defecto y sin afectar la validación
+ESTADO: PRUEBA DE CONSISTENCIA — validar_todos() aprueba los 6 cuerpos del
+        Sistema Solar, pero arrancando de sus valores ACTUALES: las 23
+        comparaciones son entradas devueltas y hay 0 predicciones
+        independientes (dic-2026; ver validacion.py). Los módulos
+        térmico/atmósfera/oblicuidad están desactivados por defecto
 NOTA: Esta versión reemplaza a v4.1. Añade tres capacidades nuevas,
 opcionales y activables por separado: generación real de campo magnético
 por dínamo térmico (§4.5), evolución y escape atmosférico (§4.6), y
@@ -632,7 +633,8 @@ No se resuelve en v4.1; documentado para futura decisión de modelado.
   - `validacion.py` cubre 6 cuerpos del Sistema Solar (Tierra, Venus,
     Marte, Júpiter, Urano, Neptuno) partiendo de sus valores ACTUALES: es
     una prueba de consistencia, no una predicción independiente (ver
-    README). Ningún exoplaneta tiene validación cuantitativa contra datos
+    README). Desde dic-2026 cada comparación dice su tipo: las 23 son
+    «entrada» (el valor inicial ya es el real) y hay 0 «predicción». Ningún exoplaneta tiene validación cuantitativa contra datos
     observacionales.
   - El modelo no resuelve las ecuaciones de la magnetohidrodinámica
     (inducción + fluido): el campo es un modelo parametrizado de
@@ -752,7 +754,8 @@ FIN DEL DOCUMENTO TEÓRICO
 Autor: Roney Rigg Mora
 Fecha: Julio 2026
 Versión: 5.0
-Estado: VALIDADO — validar_todos() aprueba Tierra, Venus, Marte y Júpiter
+Estado: PRUEBA DE CONSISTENCIA (no predicción; ver la nota de dic-2026
+        al principio) — validar_todos() aprueba Tierra, Venus, Marte y Júpiter
         en su totalidad, con los módulos térmico/atmósfera/oblicuidad
         desactivados por defecto (comportamiento idéntico a v4.1).
         Limitaciones conocidas documentadas explícitamente en §8, no

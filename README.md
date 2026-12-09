@@ -122,7 +122,9 @@ GitHub Actions.
 
 - `validacion.py` (also the **Validation** mode) compares six Solar System
   bodies against their present-day values. It starts from those values, so it
-  is a **consistency check**, not an independent prediction.
+  is a **consistency check**, not an independent prediction. Each comparison
+  now states its type and the initial value: today all 23 are *inputs*
+  returned by the model, and there are **0 independent predictions**.
 - No exoplanet result has been validated quantitatively against observations.
 - The core thermal model is marked **EXPERIMENTAL** and is off by default.
 - Atmospheric escape is not coupled to the magnetic field strength: the MHI

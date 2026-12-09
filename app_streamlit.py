@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from engine import simular_planeta, UA, M_SOL, R_TIERRA
 from database import PLANETAS
 from sensibilidad_runner import analisis_sensibilidad, analisis_sensibilidad_extendido
-from validacion import validar_todos
+from validacion_ui import render_validacion
 from habitabilidad import calcular_mhi, categoria_mhi
 from estilo_app import metric_categoria, calidad_mhi
 from mapa_mhi import generar_mapa_mhi
@@ -713,9 +713,7 @@ elif modo == "sensibilidad":
         # ==================================================================
 
 elif modo == "validacion":
-    if st.sidebar.button(t("val.boton")):
-        resultados = validar_todos()
-        st.json(resultados)
+    render_validacion()
 
 elif modo == "biblioteca_fotos":
     render_biblioteca_fotos()

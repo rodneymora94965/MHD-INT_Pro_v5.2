@@ -1,0 +1,82 @@
+# validacion_ui.py
+# MHD-INT — Modo "Validación". Extraído de app_core_pro.py (división del monolito, ago-2026).
+#
+# CAMBIO dic-2026 (revisión tipo consultor): las condiciones iniciales son los valores de HOY,
+# así que esta pantalla es una PRUEBA DE CONSISTENCIA. Cada fila muestra ahora el valor inicial
+# (entrada) y su tipo: "Entrada" (el inicial ya es el real) o "Predicción" (el modelo llega solo).
+# Ver la nota al principio de validacion.py.
+#
+# ETAPA 1 del i18n: todo texto visible sale de t() (locales/*/validacion.json).
+import streamlit as st
+import pandas as pd
+
+from validacion import validar_todos, resumen_tipos
+from i18n import t
+
+_METRICAS = {
+    "P_rot_dias": ("val.m.P_rot_dias", "val.u.dias"),
+    "a_ua": ("val.m.a_ua", "val.u.ua"),
+    "B_gauss": ("val.m.B_gauss", "val.u.gauss"),
+    "e": ("val.m.e", None),
+    "sentido_rotacion": ("val.m.sentido_rotacion", None),
+}
+_VALORES = {"prógrado": "val.v.prograde", "retrógrado": "val.v.retrograde"}
+
+
+def _valor(v):
+    """Texto mostrable de un valor; traduce solo las palabras conocidas."""
+    if v is None:
+        return "—"
+    clave = _VALORES.get(v) if isinstance(v, str) else None
+    return t(clave) if clave else str(v)
+
+
+def render_validacion():
+    """Prueba de consistencia: inicial (entrada) vs. simulado vs. real, con el tipo de cada comparación."""
+    st.subheader(t("val.titulo"))
+    st.caption(t("val.caption"))
+    st.info(t("val.aviso"))
+
+    if st.sidebar.button(t("val.boton")):
+        st.session_state["resultados_validacion"] = validar_todos()
+
+    if "resultados_validacion" in st.session_state:
+        resultados = st.session_state["resultados_validacion"]
+        n_aprobados = sum(1 for r in resultados if r["aprueba"])
+        rt = resumen_tipos(resultados)
+        c1, c2, c3 = st.columns(3)
+        c1.metric(t("val.metrica.aprobados"), f"{n_aprobados} / {len(resultados)}")
+        c2.metric(t("val.metrica.entradas"), rt["entradas"])
+        c3.metric(t("val.metrica.predicciones"), f"{rt['predicciones_aprobadas']} / {rt['predicciones']}")
+        st.markdown("---")
+
+        for r in resultados:
+            estado_icono = "✅" if r["aprueba"] else "❌"
+            with st.expander(f"{estado_icono} {r['nombre']}", expanded=not r["aprueba"]):
+                if r["error_simulacion"]:
+                    st.error(t("val.error_sim", error=r["error_simulacion"]))
+                    continue
+                if not r["metricas"]:
+                    st.info(t("val.sin_metricas"))
+                    continue
+                filas = []
+                for clave, m in r["metricas"].items():
+                    k_etiqueta, k_unidad = _METRICAS.get(clave, (None, None))
+                    etiqueta = t(k_etiqueta) if k_etiqueta else clave
+                    unidad = t(k_unidad) if k_unidad else ""
+                    filas.append({
+                        t("val.col.metrica"): etiqueta + (f" ({unidad})" if unidad else ""),
+                        t("val.col.inicial"): _valor(m.get("inicial")),
+                        t("val.col.simulado"): _valor(m["simulado"]),
+                        t("val.col.real"): _valor(m["real"]),
+                        t("val.col.diferencia"): (
+                            f"{m['error_relativo_pct']}%" if m.get("error_relativo_pct") is not None else "—"
+                        ),
+                        t("val.col.tipo"): t("val.tipo." + m.get("tipo", "entrada")),
+                        t("val.col.aprueba"): "✅" if m["aprueba"] else "❌",
+                    })
+                st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
+
+        with st.expander(t("val.json.titulo")):
+            st.caption(t("val.json.caption"))
+            st.json(resultados)

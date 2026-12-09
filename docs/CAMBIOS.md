@@ -8,6 +8,15 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
 
+- **Validación separada en entradas y predicciones (9-dic-2026):** una
+  revisión tipo consultor señaló que la tabla de validación mezclaba
+  datos de entrada con predicciones. Las condiciones iniciales de
+  `database.py` son los valores de hoy (a, e, rotación y campo), así que
+  las 23 comparaciones de `validacion.py` devuelven su propia entrada. Ahora
+  cada una muestra el valor inicial y su tipo («entrada» o «predicción»),
+  la pantalla se llama «Prueba de consistencia» y dice que hay 0
+  predicciones independientes. No cambia ningún cálculo del motor. Prueba
+  nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
 - **Ruta de Aprendizaje:** 8 de las 15 etapas mandaban a módulos que solo
   están en STANDARD/PRO (Catálogo de Sistemas, N-cuerpos, Disco
   Protoplanetario, torque atmosférico de Venus). Se reemplazaron por

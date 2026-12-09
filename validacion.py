@@ -1,4 +1,20 @@
 from engine import simular_planeta
+import math
+
+# ============================================================================
+# QUÉ MIDE ESTA VALIDACIÓN (dic-2026, tras la revisión tipo consultor):
+# las condiciones iniciales de database.py son los valores de HOY de cada
+# cuerpo (a, e, rotación y campo). Por eso, para cada métrica comparamos
+# también el VALOR INICIAL (entrada) con el real:
+#   - "entrada": el valor inicial ya es el real (dentro de la tolerancia).
+#     Que el final siga cerca solo muestra que el modelo no se aleja de la
+#     entrada en t_max_gyr: es una PRUEBA DE CONSISTENCIA, no una predicción.
+#   - "prediccion": el valor inicial está lejos del real y el modelo tiene
+#     que llegar a él por su propia física. Solo eso cuenta como validación
+#     independiente.
+# Hoy las 6 filas son "entrada": MHD-INT no tiene todavía ninguna predicción
+# validada contra el Sistema Solar, y la interfaz lo dice así.
+# ============================================================================
 
 # ============================================================================
 # EXCEPCIÓN DOCUMENTADA v4.1 (Cambio 1, torque de marea estelar - Hut 1981):
@@ -69,6 +85,29 @@ DATOS_REALES = {
 }
 TOLERANCIA_DEFECTO = 0.05
 
+
+def valores_iniciales(nombre: str) -> dict:
+    """Valores de entrada (database.py) en las mismas unidades que DATOS_REALES."""
+    from database import PLANETAS
+    p = PLANETAS[nombre]
+    w = p["w_p_inicial"]
+    return {
+        "P_rot_dias": 2 * math.pi / abs(w) / 86400.0 if w else None,
+        "a_ua": p["a_inicial"] / 1.495978707e11,
+        "B_gauss": p["B_p_inicial"] * 1e4,
+        "e": p.get("e_inicial"),
+        "retrogrado": w < 0,
+    }
+
+
+def tipo_de_prueba(inicial, real, tolerancia: float = TOLERANCIA_DEFECTO) -> str:
+    """'entrada' si el valor inicial ya coincide con el real; 'prediccion' si el modelo tiene que llegar solo."""
+    if isinstance(real, bool):
+        return "entrada" if inicial == real else "prediccion"
+    if inicial is None or real in (None, 0):
+        return "prediccion"
+    return "entrada" if abs(inicial - real) / abs(real) <= tolerancia else "prediccion"
+
 def _error_relativo(sim, real):
     if real == 0:
         return None
@@ -90,6 +129,7 @@ def validar_planeta(nombre: str, tolerancia: float = TOLERANCIA_DEFECTO,
     }
     metricas = {}
     todas_ok = True
+    ini = valores_iniciales(nombre)
     for clave, valor_real in referencia.items():
         if clave == "retrogrado" or valor_real is None:
             continue
@@ -98,26 +138,43 @@ def validar_planeta(nombre: str, tolerancia: float = TOLERANCIA_DEFECTO,
         aprueba = err is not None and err <= tolerancia
         todas_ok = todas_ok and aprueba
         metricas[clave] = {
+            "inicial": round(ini[clave], 5) if ini.get(clave) is not None else None,
             "simulado": round(valor_sim, 5),
             "real": valor_real,
             "error_relativo_pct": round(err * 100, 2) if err is not None else None,
             "aprueba": aprueba,
+            "tipo": tipo_de_prueba(ini.get(clave), valor_real, tolerancia),
         }
     if "retrogrado" in referencia and referencia["retrogrado"] is not None:
         es_retrogrado_sim = r.w_final < 0
         aprueba_sentido = es_retrogrado_sim == referencia["retrogrado"]
         todas_ok = todas_ok and aprueba_sentido
         metricas["sentido_rotacion"] = {
+            "inicial": "retrógrado" if ini["retrogrado"] else "prógrado",
             "simulado": "retrógrado" if es_retrogrado_sim else "prógrado",
             "real": "retrógrado" if referencia["retrogrado"] else "prógrado",
             "error_relativo_pct": None,
             "aprueba": aprueba_sentido,
+            "tipo": tipo_de_prueba(ini["retrogrado"], referencia["retrogrado"]),
         }
     return {"nombre": nombre, "aprueba": todas_ok, "error_simulacion": None, "metricas": metricas}
 
+
+def resumen_tipos(resultados) -> dict:
+    """Cuántas comparaciones son entradas devueltas y cuántas son predicciones (y cuántas de esas aprueban)."""
+    ent = pred = pred_ok = 0
+    for r in resultados:
+        for m in r.get("metricas", {}).values():
+            if m.get("tipo") == "prediccion":
+                pred += 1; pred_ok += bool(m["aprueba"])
+            else:
+                ent += 1
+    return {"entradas": ent, "predicciones": pred, "predicciones_aprobadas": pred_ok}
+
 def validar_todos(tolerancia: float = TOLERANCIA_DEFECTO):
     resultados = []
-    print(f"VALIDACIÓN CONTRA DATOS REALES (tolerancia {tolerancia*100:.0f}%)")
+    print(f"PRUEBA DE CONSISTENCIA CONTRA VALORES ACTUALES (tolerancia {tolerancia*100:.0f}%)")
+    print("Entrada = el valor inicial ya es el real; solo 'prediccion' es validación independiente.")
     print("=" * 65)
     for nombre in DATOS_REALES:
         res = validar_planeta(nombre, tolerancia=tolerancia)
@@ -128,7 +185,9 @@ def validar_todos(tolerancia: float = TOLERANCIA_DEFECTO):
             print(f"  (error de simulación: {res['error_simulacion']})")
         for clave, m in res["metricas"].items():
             marca = "OK " if m["aprueba"] else "!! "
-            print(f"  {marca}{clave}: simulado={m['simulado']}, real={m['real']}, error={m['error_relativo_pct']}%")
+            print(f"  {marca}{clave} [{m['tipo']}]: inicial={m['inicial']}, simulado={m['simulado']}, real={m['real']}, error={m['error_relativo_pct']}%")
+    rt = resumen_tipos(resultados)
+    print(f"\nComparaciones: {rt['entradas']} entradas devueltas, {rt['predicciones']} predicciones ({rt['predicciones_aprobadas']} aprobadas).")
     return resultados
 
 if __name__ == "__main__":

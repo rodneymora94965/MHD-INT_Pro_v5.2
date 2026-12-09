@@ -143,8 +143,9 @@ Las 3 activas (valor por defecto) dan el comportamiento físico normal:
 - **Activar modelo térmico (Christensen 2009)** — reemplaza el interruptor
   empírico de generación de campo magnético por un balance térmico real del
   núcleo. Ver `MARCO_TEORICO.md` §4.5 para el detalle y las
-  limitaciones (validado con datos reales solo para Tierra/Venus/Marte/
-  Júpiter; para el resto de la base de datos usa parámetros estimados por
+  limitaciones (comparado con datos reales solo para Tierra/Venus/Marte/
+  Júpiter, en una prueba de consistencia que arranca de sus valores
+  actuales, no en una predicción independiente; para el resto de la base de datos usa parámetros estimados por
   categoría, no datos observados).
 - **Activar pérdida atmosférica (escape XUV)** — simula foto-evaporación
   atmosférica. Si la atmósfera se pierde durante la simulación, el MHI cae
