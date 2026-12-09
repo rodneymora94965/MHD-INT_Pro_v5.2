@@ -2,7 +2,7 @@
 numpy
 pandas
 plotly
-streamlit
+streamlit<1.69  # la app usa use_container_width; probado con 1.68 (dic-2026). Quitar el tope al migrar a width=.
 altair
 numba
 matplotlib>=3.7
