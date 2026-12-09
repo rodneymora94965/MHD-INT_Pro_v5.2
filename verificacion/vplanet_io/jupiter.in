@@ -1,0 +1,12 @@
+sName jupiter
+saModules eqtide
+dMass 1.89813e27
+dRadius 7.1492e7
+dRotPeriod 35730
+dObliquity 0
+dK2 1e-12
+dTidalQ 1e5
+sTideModel p2
+bForceEqSpin 0
+saTidePerts io
+saOutputOrder Time

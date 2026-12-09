@@ -125,6 +125,10 @@ GitHub Actions.
   is a **consistency check**, not an independent prediction. Each comparison
   now states its type and the initial value: today all 23 are *inputs*
   returned by the model, and there are **0 independent predictions**.
+- **Verification against another code:** Io's tidal heating and eccentricity
+  damping match VPLanet 2.5.36 (EqTide, CPL) within 0.04 % over 77,000 years
+  (`verificacion/vplanet_io/`, rerun in CI). This checks that the tidal theory is
+  implemented correctly, not that the model predicts the Solar System.
 - No exoplanet result has been validated quantitatively against observations.
 - The core thermal model is marked **EXPERIMENTAL** and is off by default.
 - Atmospheric escape is not coupled to the magnetic field strength: the MHI

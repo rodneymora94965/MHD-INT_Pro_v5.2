@@ -1,0 +1,16 @@
+sSystemName io
+iVerbose 0
+bOverwrite 1
+saBodyFiles jupiter.in io.in
+sUnitMass kg
+sUnitLength m
+sUnitTime sec
+sUnitAngle d
+bDoLog 1
+iDigits 8
+dMinValue 1e-12
+bDoForward 1
+bVarDt 1
+dEta 0.01
+dStopTime 2.416572e+12
+dOutputTime 2.416572e+11

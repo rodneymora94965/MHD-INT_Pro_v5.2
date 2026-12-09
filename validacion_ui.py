@@ -10,7 +10,7 @@
 import streamlit as st
 import pandas as pd
 
-from validacion import validar_todos, resumen_tipos
+from validacion import validar_todos, resumen_tipos, VERIFICACION_VPLANET
 from i18n import t
 
 _METRICAS = {
@@ -77,6 +77,23 @@ def render_validacion():
                     })
                 st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
 
+        _render_vplanet()
+
         with st.expander(t("val.json.titulo")):
             st.caption(t("val.json.caption"))
             st.json(resultados)
+
+
+def _render_vplanet():
+    """Verificación contra otro código (VPLanet): se muestra aparte porque no es una predicción."""
+    st.markdown("---")
+    st.markdown("#### " + t("val.vpl.titulo"))
+    st.caption(t("val.vpl.caption"))
+    filas = [{
+        t("val.vpl.col.magnitud"): t("val.vpl.m." + f["magnitud"]),
+        t("val.vpl.col.vplanet"): f["vplanet"],
+        t("val.vpl.col.mhdint"): t("val.vpl.igual") if f["mhdint"] == "=" else f["mhdint"],
+        t("val.vpl.col.dif"): f"{f['dif_max_pct']} %",
+    } for f in VERIFICACION_VPLANET["filas"]]
+    st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
+    st.info(t("val.vpl.aviso"))

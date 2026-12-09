@@ -62,6 +62,11 @@ la base completa; es lo esperado.
 actuales: es una **prueba de consistencia**, no una predicción independiente.
 Cada comparación muestra ahora su valor inicial y su tipo: hoy las 23 son
 *entradas* devueltas por el modelo y hay **0 predicciones independientes**.
+**Verificación contra otro código:** el calor de marea de Io y el amortiguamiento
+de su excentricidad coinciden con VPLanet 2.5.36 (EqTide, CPL) en 0,04 % o menos
+durante 77 mil años (`verificacion/vplanet_io/`, se corre en cada cambio). Eso
+comprueba que la teoría de mareas está bien programada, no que el modelo prediga
+el Sistema Solar.
 Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo
 térmico del núcleo está marcado como **EXPERIMENTAL**. El escape atmosférico
 no está acoplado a la intensidad del campo magnético: el MHI no debe leerse

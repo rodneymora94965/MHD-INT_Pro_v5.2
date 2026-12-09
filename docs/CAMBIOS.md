@@ -17,6 +17,14 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Verificación cruzada con VPLanet en el repositorio (9-dic-2026):** el caso
+  de Io (calor de marea y amortiguamiento de la excentricidad, VPLanet 2.5.36,
+  EqTide CPL) pasa a `verificacion/vplanet_io/`, con su prueba
+  (`tests/test_verificacion_vplanet.py`, se salta sin `vplanet`) y en la
+  integración continua. Repetido con el motor 5.2.3: 0,002 % en el calor
+  inicial, ≤ 0,013 % en la excentricidad y ≤ 0,037 % en el calor durante
+  77 mil años. La pantalla de validación lo muestra aparte, como verificación
+  de la implementación, no como predicción.
 - **Ruta de Aprendizaje:** 8 de las 15 etapas mandaban a módulos que solo
   están en STANDARD/PRO (Catálogo de Sistemas, N-cuerpos, Disco
   Protoplanetario, torque atmosférico de Venus). Se reemplazaron por

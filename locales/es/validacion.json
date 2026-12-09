@@ -28,5 +28,16 @@
   "val.v.prograde": "prógrado",
   "val.v.retrograde": "retrógrado",
   "val.json.titulo": "Ver datos técnicos completos (JSON)",
-  "val.json.caption": "Para revisión técnica o reportar un problema."
+  "val.json.caption": "Para revisión técnica o reportar un problema.",
+  "val.vpl.titulo": "🔁 Verificación contra otro código: VPLanet",
+  "val.vpl.caption": "La marea de Io se comparó con VPLanet 2.5.36 (EqTide, modelo CPL), un código de investigación de uso libre (Barnes et al. 2020). Mismo caso en los dos: Io alrededor de Júpiter, k2/Q = 0,015, e = 0,0041, rotación síncrona. Se repite con verificacion/vplanet_io/verificar_io.py.",
+  "val.vpl.aviso": "Esto verifica que la teoría de mareas está bien programada, no que el modelo prediga el Sistema Solar: no cuenta como predicción independiente.",
+  "val.vpl.col.magnitud": "Magnitud",
+  "val.vpl.col.vplanet": "VPLanet",
+  "val.vpl.col.mhdint": "MHD-INT",
+  "val.vpl.col.dif": "Diferencia máxima",
+  "val.vpl.m.calor_inicial": "Calor de marea inicial",
+  "val.vpl.m.excentricidad_77k": "Excentricidad en 77 mil años",
+  "val.vpl.m.calor_77k": "Calor de marea en 77 mil años",
+  "val.vpl.igual": "igual"
 }

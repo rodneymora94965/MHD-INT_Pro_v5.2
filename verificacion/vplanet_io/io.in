@@ -1,0 +1,12 @@
+sName io
+saModules eqtide
+dMass 8.9319e22
+dRadius 1.8216e6
+dSemi 4.217e8
+dEcc 0.0041
+dObliquity 0
+dK2 1.5
+dTidalQ 100
+bForceEqSpin 1
+saTidePerts jupiter
+saOutputOrder Time Ecce SemiMajorAxis PowerEqtide SurfEnFluxEqtide

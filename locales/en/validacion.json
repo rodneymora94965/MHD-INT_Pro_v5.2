@@ -28,5 +28,16 @@
   "val.v.prograde": "prograde",
   "val.v.retrograde": "retrograde",
   "val.json.titulo": "View full technical data (JSON)",
-  "val.json.caption": "For technical review or to report a problem."
+  "val.json.caption": "For technical review or to report a problem.",
+  "val.vpl.titulo": "🔁 Verification against another code: VPLanet",
+  "val.vpl.caption": "Io's tides were compared with VPLanet 2.5.36 (EqTide, CPL model), a freely available research code (Barnes et al. 2020). Same case in both: Io around Jupiter, k2/Q = 0.015, e = 0.0041, synchronous rotation. Rerun with verificacion/vplanet_io/verificar_io.py.",
+  "val.vpl.aviso": "This verifies that the tidal theory is programmed correctly, not that the model predicts the Solar System: it does not count as an independent prediction.",
+  "val.vpl.col.magnitud": "Quantity",
+  "val.vpl.col.vplanet": "VPLanet",
+  "val.vpl.col.mhdint": "MHD-INT",
+  "val.vpl.col.dif": "Maximum difference",
+  "val.vpl.m.calor_inicial": "Initial tidal heating",
+  "val.vpl.m.excentricidad_77k": "Eccentricity over 77 thousand years",
+  "val.vpl.m.calor_77k": "Tidal heating over 77 thousand years",
+  "val.vpl.igual": "same"
 }

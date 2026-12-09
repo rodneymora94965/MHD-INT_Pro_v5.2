@@ -85,6 +85,17 @@ DATOS_REALES = {
 }
 TOLERANCIA_DEFECTO = 0.05
 
+# Verificación contra OTRO CÓDIGO (no contra la naturaleza): la marea de Io comparada con VPLanet
+# 2.5.36 (EqTide, CPL). Medido el 9-dic-2026; se repite con verificacion/vplanet_io/verificar_io.py
+# y tests/test_verificacion_vplanet.py. Verifica la implementación de la teoría de mareas, no la física.
+VERIFICACION_VPLANET = {
+    "filas": [
+        {"magnitud": "calor_inicial", "vplanet": "9.333e13 W", "mhdint": "9.333e13 W", "dif_max_pct": 0.002},
+        {"magnitud": "excentricidad_77k", "vplanet": "0.00410 → 0.00249", "mhdint": "=", "dif_max_pct": 0.013},
+        {"magnitud": "calor_77k", "vplanet": "→ 3.4e13 W", "mhdint": "=", "dif_max_pct": 0.037},
+    ],
+}
+
 
 def valores_iniciales(nombre: str) -> dict:
     """Valores de entrada (database.py) en las mismas unidades que DATOS_REALES."""
