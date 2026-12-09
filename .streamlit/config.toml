@@ -3,3 +3,13 @@ toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+# La app está diseñada en tema claro (estilo_app.py / app_streamlit.py fuerzan fondos claros).
+# Sin esto, un celular o navegador en modo oscuro activa el tema oscuro de Streamlit:
+# texto casi blanco sobre la barra lateral clara, y no se leen las opciones.
+[theme]
+base = "light"
+primaryColor = "#2E5C8A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
+textColor = "#1A1A2E"
