@@ -17,6 +17,16 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Calibración comprobada Tierra-Luna (10-dic-2026):** se revisó si el
+  alejamiento de la Luna y el alargamiento del día servían como predicciones
+  independientes. No sirven: la fricción de marea de la Tierra (k2 = 0,3,
+  Q = 12) se fijó con el láser lunar, que mide justamente el alejamiento. La
+  pantalla de validación los muestra aparte como "calibración comprobada":
+  3,71 cm/año contra 3,82 (−3 %) y 2,31 ms/siglo por mareas (Luna 2,05 + Sol
+  0,26) contra 2,3; y como límite declarado, 2,31 contra 1,78 ms/siglo
+  observados (+30 %), porque el motor no modela el rebote posglacial ni el
+  acople núcleo-manto. Fuentes: Pavlov, Williams y Suvorkin 2016; Stephenson,
+  Morrison y Hohenkerk 2016. Prueba nueva: `tests/test_calibracion_tierra_luna.py`.
 - **Auditoría de datos contra la NASA, tanda 1 (10-dic-2026):** se compararon
   los planetas con el NASA Exoplanet Archive (tabla pscomppars: semieje, masa,
   radio y masa de la estrella, revisando los límites superiores). En esta

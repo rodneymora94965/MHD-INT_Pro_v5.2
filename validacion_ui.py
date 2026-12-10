@@ -10,7 +10,8 @@
 import streamlit as st
 import pandas as pd
 
-from validacion import validar_todos, resumen_tipos, VERIFICACION_VPLANET, validar_magnetopausa, FUENTE_MAGNETOPAUSA
+from validacion import (validar_todos, resumen_tipos, VERIFICACION_VPLANET, validar_magnetopausa, FUENTE_MAGNETOPAUSA,
+                        calibracion_tierra_luna, FUENTES_TIERRA_LUNA)
 from i18n import t
 
 _METRICAS = {
@@ -82,11 +83,31 @@ def render_validacion():
                 st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
 
         _render_magnetopausa(mp)
+        _render_calibracion()
         _render_vplanet()
 
         with st.expander(t("val.json.titulo")):
             st.caption(t("val.json.caption"))
             st.json(resultados)
+
+
+def _render_calibracion():
+    """Tierra-Luna: calibración comprobada (no predicción) y límite declarado (dic-2026)."""
+    filas = calibracion_tierra_luna()
+    detalle = next(f for f in filas if f["magnitud"] == "lod_detalle")
+    st.markdown("---")
+    st.markdown("#### " + t("val.cal.titulo"))
+    st.caption(t("val.cal.caption", fuente=FUENTES_TIERRA_LUNA))
+    tabla = [{
+        t("val.cal.col.magnitud"): t("val.cal.m." + f["magnitud"]),
+        t("val.cal.col.modelo"): f"{f['modelo']:g}",
+        t("val.cal.col.real"): f"{f['real']:g}",
+        t("val.cal.col.dif"): f"{f['error_relativo_pct']:+g} %",
+        t("val.cal.col.tipo"): t("val.cal.tipo." + f["tipo"]),
+    } for f in filas if f["magnitud"] != "lod_detalle"]
+    st.dataframe(pd.DataFrame(tabla), hide_index=True, use_container_width=True)
+    st.caption(t("val.cal.detalle", luna=format(detalle["luna"], "g"), sol=format(detalle["sol"], "g")))
+    st.info(t("val.cal.aviso"))
 
 
 def _render_vplanet():

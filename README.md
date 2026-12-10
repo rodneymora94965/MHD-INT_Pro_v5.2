@@ -140,6 +140,11 @@ GitHub Actions.
   damping match VPLanet 2.5.36 (EqTide, CPL) within 0.04 % over 77,000 years
   (`verificacion/vplanet_io/`, rerun in CI). This checks that the tidal theory is
   implemented correctly, not that the model predicts the Solar System.
+- **Calibration check, Earth-Moon:** the Moon's recession (3.71 cm/yr vs 3.82
+  from lunar laser ranging) and the tidal length-of-day increase (2.31 vs
+  2.3 ms/century) match, but they are not predictions: Earth's tidal friction was
+  set from the same laser data. The observed increase is 1.78 ms/century; the
+  engine gives 30% more because it does not model post-glacial rebound.
 - **Tidal locking:** the time for a planet to end up with the same face toward
   its star (TRAPPIST-1 e from a 24 h rotation) matches VPLanet within 0.05%,
   both with a closed formula using the engine's own torque and with the full

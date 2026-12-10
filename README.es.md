@@ -78,6 +78,11 @@ de su excentricidad coinciden con VPLanet 2.5.36 (EqTide, CPL) en 0,04 % o menos
 durante 77 mil años (`verificacion/vplanet_io/`, se corre en cada cambio). Eso
 comprueba que la teoría de mareas está bien programada, no que el modelo prediga
 el Sistema Solar.
+**Calibración comprobada, Tierra-Luna:** el alejamiento de la Luna (3,71 cm/año
+contra 3,82 del láser lunar) y el alargamiento del día por mareas (2,31 contra
+2,3 ms/siglo) coinciden, pero no son predicciones: la fricción de marea de la
+Tierra se fijó con esos mismos datos del láser. Lo observado es 1,78 ms/siglo;
+el motor da 30 % más porque no modela el rebote posglacial.
 **Bloqueo por mareas:** el tiempo hasta que un planeta queda con la misma cara
 hacia su estrella (TRAPPIST-1 e desde una rotación de 24 h) coincide con VPLanet en
 0,05 %, tanto con una fórmula cerrada con el mismo torque del motor como con la

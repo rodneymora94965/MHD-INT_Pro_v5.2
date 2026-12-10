@@ -147,6 +147,61 @@ def validar_magnetopausa(tolerancia: float = TOLERANCIA_MAGNETOPAUSA):
     return filas
 
 
+# ============================================================================
+# CALIBRACIÓN COMPROBADA, NO PREDICCIÓN (dic-2026): Tierra-Luna.
+# La fricción de marea de la Tierra que usa el motor (k2 = 0,3, Q = 12 en
+# database.LUNAS) se fijó con el láser lunar, que es la misma medición del
+# alejamiento de la Luna. Por eso estas comparaciones NO cuentan como
+# predicciones: comprueban que la calibración quedó bien puesta y que la
+# rotación de la Tierra responde al mismo torque (conservación del momento
+# angular). Se calculan con las mismas funciones del motor
+# (calcular_torque_lunar, calcular_recesion_lunar y el torque de marea del
+# Sol de numba_functions), en el estado de hoy, sin simular.
+# Fuentes: alejamiento 38,2 mm/año, láser lunar (Pavlov, Williams y Suvorkin
+# 2016, arXiv:1606.08376); duración del día +1,78 ms/siglo observada en
+# eclipses antiguos y +2,3 ms/siglo esperada solo por mareas (Stephenson,
+# Morrison y Hohenkerk 2016, Proc. R. Soc. A 472: 20160404).
+# Límite declarado: el motor solo tiene la parte de mareas; la diferencia con
+# lo observado se atribuye al rebote posglacial y al acople núcleo-manto, que
+# el motor no modela.
+# ============================================================================
+CALIBRACION_TIERRA_LUNA_REF = {
+    "recesion_luna_cm_anio": 3.82,
+    "lod_mareas_ms_siglo": 2.3,
+    "lod_observado_ms_siglo": 1.78,
+}
+FUENTES_TIERRA_LUNA = ("Pavlov, Williams y Suvorkin 2016 (láser lunar); "
+                       "Stephenson, Morrison y Hohenkerk 2016 (eclipses antiguos)")
+
+
+def calibracion_tierra_luna() -> list:
+    """Alejamiento de la Luna y alargamiento del día por mareas hoy, con las funciones del motor.
+    Tipo 'calibracion' (no cuenta como predicción) y 'limite' para lo observado."""
+    import numpy as np
+    from engine import MotorMHD, G
+    seg_anio = 3.15576e7
+    m = MotorMHD("Tierra")
+    luna = m.lunas[0]
+    a_luna = float(luna["a_luna_inicial"])
+    w = float(m.parametros["w_p_inicial"])
+    tau_luna = m.calcular_torque_lunar(luna, a_luna, w)
+    recesion = float(m.calcular_recesion_lunar(luna, a_luna, tau_luna)) * seg_anio * 100.0
+    a = float(m.parametros["a_inicial"])
+    tau_sol = -1.5 * m.k2_sobre_q * G * m.M_estrella ** 2 * m.R_p ** 5 / a ** 6   # frena: w > n
+    def dlod_ms_siglo(tau):
+        return float(-2 * np.pi / w ** 2 * (tau / m.I) * seg_anio * 100.0 * 1000.0)
+    lod_luna, lod_sol = dlod_ms_siglo(tau_luna), dlod_ms_siglo(tau_sol)
+    ref = CALIBRACION_TIERRA_LUNA_REF
+    def fila(magnitud, modelo, real, tipo):
+        return {"magnitud": magnitud, "modelo": round(modelo, 2), "real": real,
+                "error_relativo_pct": round((modelo / real - 1) * 100, 1), "tipo": tipo}
+    return [
+        fila("recesion_luna", recesion, ref["recesion_luna_cm_anio"], "calibracion"),
+        fila("lod_mareas", lod_luna + lod_sol, ref["lod_mareas_ms_siglo"], "calibracion"),
+        fila("lod_observado", lod_luna + lod_sol, ref["lod_observado_ms_siglo"], "limite"),
+    ] + [{"magnitud": "lod_detalle", "luna": round(lod_luna, 2), "sol": round(lod_sol, 2)}]
+
+
 def valores_iniciales(nombre: str) -> dict:
     """Valores de entrada (database.py) en las mismas unidades que DATOS_REALES."""
     from database import PLANETAS

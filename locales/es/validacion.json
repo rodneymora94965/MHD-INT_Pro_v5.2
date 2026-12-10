@@ -48,5 +48,19 @@
   "val.mp.col.medido": "Medido (radios)",
   "val.mp.col.dif": "Diferencia con el típico",
   "val.mp.col.aprueba": "¿Aprueba?",
-  "val.vpl.m.bloqueo_trappist1e": "Tiempo hasta el bloqueo, TRAPPIST-1 e"
+  "val.vpl.m.bloqueo_trappist1e": "Tiempo hasta el bloqueo, TRAPPIST-1 e",
+  "val.cal.titulo": "🌙 Calibración comprobada: la Luna y la duración del día",
+  "val.cal.caption": "La fricción de marea de la Tierra que usa el motor (k2 = 0,3, Q = 12) se fijó con el láser lunar, la misma medición del alejamiento de la Luna. Por eso esto NO cuenta como predicción: comprueba que la calibración está bien puesta y que la rotación de la Tierra responde al mismo torque. Valores de hoy, con las mismas funciones del motor. Fuentes: {fuente}.",
+  "val.cal.col.magnitud": "Magnitud",
+  "val.cal.col.modelo": "Motor",
+  "val.cal.col.real": "Medido",
+  "val.cal.col.dif": "Diferencia",
+  "val.cal.col.tipo": "Tipo",
+  "val.cal.m.recesion_luna": "Alejamiento de la Luna (cm/año)",
+  "val.cal.m.lod_mareas": "Alargamiento del día por mareas (ms/siglo)",
+  "val.cal.m.lod_observado": "Alargamiento del día observado (ms/siglo)",
+  "val.cal.tipo.calibracion": "calibración",
+  "val.cal.tipo.limite": "límite del modelo",
+  "val.cal.detalle": "Del alargamiento del día, {luna} ms/siglo vienen de la marea de la Luna y {sol} de la del Sol.",
+  "val.cal.aviso": "El día real se alarga menos (1,78 ms/siglo) que lo que dan las mareas solas porque la Tierra todavía se reacomoda tras el deshielo de la última glaciación (rebote posglacial) y por el acople entre el núcleo y el manto. El motor solo tiene la parte de mareas, así que da un 30 % más que lo observado."
 }

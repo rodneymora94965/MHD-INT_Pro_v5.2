@@ -48,5 +48,19 @@
   "val.mp.col.medido": "Measured (radii)",
   "val.mp.col.dif": "Difference from typical",
   "val.mp.col.aprueba": "Passes?",
-  "val.vpl.m.bloqueo_trappist1e": "Time to tidal locking, TRAPPIST-1 e"
+  "val.vpl.m.bloqueo_trappist1e": "Time to tidal locking, TRAPPIST-1 e",
+  "val.cal.titulo": "🌙 Calibration check: the Moon and the length of day",
+  "val.cal.caption": "The Earth's tidal friction used by the engine (k2 = 0.3, Q = 12) was set from lunar laser ranging, the same measurement as the Moon's recession. So this does NOT count as a prediction: it checks that the calibration is in place and that Earth's rotation responds to the same torque. Present-day values, computed with the engine's own functions. Sources: {fuente}.",
+  "val.cal.col.magnitud": "Quantity",
+  "val.cal.col.modelo": "Engine",
+  "val.cal.col.real": "Measured",
+  "val.cal.col.dif": "Difference",
+  "val.cal.col.tipo": "Type",
+  "val.cal.m.recesion_luna": "Moon's recession (cm/yr)",
+  "val.cal.m.lod_mareas": "Length-of-day increase from tides (ms/century)",
+  "val.cal.m.lod_observado": "Observed length-of-day increase (ms/century)",
+  "val.cal.tipo.calibracion": "calibration",
+  "val.cal.tipo.limite": "model limitation",
+  "val.cal.detalle": "Of the length-of-day increase, {luna} ms/century comes from the lunar tide and {sol} from the solar tide.",
+  "val.cal.aviso": "The real day lengthens less (1.78 ms/century) than tides alone would give, because the Earth is still readjusting after the last ice age melted (post-glacial rebound) and because of core-mantle coupling. The engine only has the tidal part, so it gives 30% more than observed."
 }
