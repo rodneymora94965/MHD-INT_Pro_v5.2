@@ -181,3 +181,16 @@ def test_tipos_de_prueba_entrada_y_prediccion():
     # Hoy todas las filas de la Tierra son entradas devueltas: si esto cambia, hay que
     # actualizar el aviso de la interfaz y los README ("0 predicciones independientes").
     assert rt["predicciones"] == 0
+
+
+def test_magnetopausa_predicciones_independientes():
+    # dic-2026: primeras predicciones independientes. Compara la R_m_norm del motor (la que usa el MHI)
+    # con el tamaño medido de la magnetosfera (Kivelson y Bagenal, Tabla 7.1). Criterio fijado antes:
+    # dentro del rango o a menos de 30 % del típico. Resultado medido el 10-dic-2026: 4 de 6
+    # (fallan Júpiter y Saturno, donde la fórmula subestima). Si cambia, actualizar textos y README.
+    from validacion import validar_magnetopausa
+    filas = {f["nombre"]: f for f in validar_magnetopausa()}
+    assert set(filas) == {"Mercurio", "Tierra", "Jupiter", "Saturno", "Urano", "Neptuno"}
+    assert all(f["tipo"] == "prediccion" for f in filas.values())
+    assert 8.0 <= filas["Tierra"]["modelo"] <= 12.0
+    assert [n for n, f in filas.items() if not f["aprueba"]] == ["Jupiter", "Saturno"]

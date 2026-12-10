@@ -12,8 +12,8 @@ import math
 #   - "prediccion": el valor inicial está lejos del real y el modelo tiene
 #     que llegar a él por su propia física. Solo eso cuenta como validación
 #     independiente.
-# Hoy las 6 filas son "entrada": MHD-INT no tiene todavía ninguna predicción
-# validada contra el Sistema Solar, y la interfaz lo dice así.
+# Las 23 comparaciones de validar_planeta son "entrada". Las predicciones
+# independientes están aparte, en validar_magnetopausa (dic-2026).
 # ============================================================================
 
 # ============================================================================
@@ -95,6 +95,54 @@ VERIFICACION_VPLANET = {
         {"magnitud": "calor_77k", "vplanet": "→ 3.4e13 W", "mhdint": "=", "dif_max_pct": 0.037},
     ],
 }
+
+
+# ============================================================================
+# PRIMERAS PREDICCIONES INDEPENDIENTES (dic-2026): tamaño de la magnetopausa
+# del lado diurno, el mismo radio R_m_norm que el motor calcula en cada paso
+# (calcular_radio_magnetosferico_numba + corrección óhmica) y que usan el MHI,
+# el detector de eventos y el Mapa MHI. NO se agregó una fórmula nueva ni se
+# tocó la física: solo se compara lo que el motor ya da contra lo medido.
+# Ninguna de estas mediciones entra en la simulación.
+# Fuente: Kivelson y Bagenal, "Planetary Magnetospheres", Encyclopedia of the
+# Solar System (3.ª ed., 2014), cap. 7, Tabla 7.1, fila "Observed size of
+# magnetosphere (R_planet)"; comprobada sobre el PDF el 10-dic-2026.
+# Criterio fijado ANTES de comparar: dentro del rango medido o a menos de 30 %
+# del valor típico (punto medio del rango).
+# Límite conocido (misma tabla): la fórmula subestima en los planetas
+# exteriores, sobre todo en Júpiter, donde el plasma interno infla la
+# magnetosfera. Nota: el motor usa 5e-21 kg/m3 a 1 UA (unos 3 amu/cm3); la
+# tabla usa 8 amu/cm3 como típico y dice que fluctúa un factor 5.
+# ============================================================================
+MAGNETOPAUSA_OBSERVADA = {
+    "Mercurio": (1.5, 1.5),
+    "Tierra": (8.0, 12.0),
+    "Jupiter": (63.0, 93.0),
+    "Saturno": (22.0, 27.0),
+    "Urano": (18.0, 18.0),
+    "Neptuno": (23.0, 26.0),
+}
+FUENTE_MAGNETOPAUSA = "Kivelson y Bagenal, Encyclopedia of the Solar System (2014), cap. 7, Tabla 7.1"
+TOLERANCIA_MAGNETOPAUSA = 0.30
+
+
+def validar_magnetopausa(tolerancia: float = TOLERANCIA_MAGNETOPAUSA):
+    """Radio de la magnetopausa del motor (en radios del planeta, al empezar la simulación)
+    frente al tamaño medido por naves. Devuelve una fila por planeta; tipo siempre 'prediccion'."""
+    filas = []
+    for nombre, (lo, hi) in MAGNETOPAUSA_OBSERVADA.items():
+        r = simular_planeta(nombre, t_max_gyr=1e-5, dt_yr=1000.0, incluir_serie=True)
+        if not r.es_valido() or r.serie is None or len(r.serie.R_m_norm) < 2:
+            filas.append({"nombre": nombre, "modelo": None, "min": lo, "max": hi, "tipico": (lo + hi) / 2,
+                          "error_relativo_pct": None, "aprueba": False, "tipo": "prediccion"})
+            continue
+        modelo = float(r.serie.R_m_norm[1])   # [0] es el valor de relleno del estado inicial
+        tipico = (lo + hi) / 2
+        err = (modelo - tipico) / tipico
+        aprueba = (lo <= modelo <= hi) or abs(err) <= tolerancia
+        filas.append({"nombre": nombre, "modelo": round(modelo, 2), "min": lo, "max": hi, "tipico": tipico,
+                      "error_relativo_pct": round(err * 100, 1), "aprueba": aprueba, "tipo": "prediccion"})
+    return filas
 
 
 def valores_iniciales(nombre: str) -> dict:

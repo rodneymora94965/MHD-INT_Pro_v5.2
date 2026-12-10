@@ -124,7 +124,15 @@ GitHub Actions.
   bodies against their present-day values. It starts from those values, so it
   is a **consistency check**, not an independent prediction. Each comparison
   now states its type and the initial value: today all 23 are *inputs*
-  returned by the model, and there are **0 independent predictions**.
+  returned by the model.
+- **First independent predictions (magnetopause):** the dayside magnetopause
+  radius the engine already computes (the one the MHI uses) is compared with the
+  magnetosphere sizes measured by spacecraft (Kivelson & Bagenal, Encyclopedia of
+  the Solar System, Table 7.1). None of those measurements goes into the
+  simulation. With a criterion set beforehand (inside the measured range or within
+  30% of the typical value), **4 of 6 pass**: Mercury, Earth, Uranus and Neptune.
+  Jupiter (35 vs 63–93 radii) and Saturn (16 vs 22–27) fail: the pressure-balance
+  formula underestimates there, as the same source warns.
 - **Verification against another code:** Io's tidal heating and eccentricity
   damping match VPLanet 2.5.36 (EqTide, CPL) within 0.04 % over 77,000 years
   (`verificacion/vplanet_io/`, rerun in CI). This checks that the tidal theory is

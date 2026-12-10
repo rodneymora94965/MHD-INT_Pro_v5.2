@@ -61,7 +61,15 @@ la base completa; es lo esperado.
 `validacion.py` compara 6 cuerpos del Sistema Solar partiendo de sus valores
 actuales: es una **prueba de consistencia**, no una predicción independiente.
 Cada comparación muestra ahora su valor inicial y su tipo: hoy las 23 son
-*entradas* devueltas por el modelo y hay **0 predicciones independientes**.
+*entradas* devueltas por el modelo.
+**Primeras predicciones independientes (magnetopausa):** el radio de la
+magnetopausa que el motor ya calcula (el mismo que usa el MHI) se compara con el
+tamaño de la magnetosfera medido por naves (Kivelson y Bagenal, Encyclopedia of the
+Solar System, Tabla 7.1). Ninguna de esas mediciones entra en la simulación. Con un
+criterio fijado antes (dentro del rango medido o a menos de 30 % del típico),
+**aprueban 4 de 6**: Mercurio, Tierra, Urano y Neptuno. Fallan Júpiter (35 frente
+a 63–93 radios) y Saturno (16 frente a 22–27), donde la fórmula subestima, como
+advierte la misma fuente.
 **Verificación contra otro código:** el calor de marea de Io y el amortiguamiento
 de su excentricidad coinciden con VPLanet 2.5.36 (EqTide, CPL) en 0,04 % o menos
 durante 77 mil años (`verificacion/vplanet_io/`, se corre en cada cambio). Eso

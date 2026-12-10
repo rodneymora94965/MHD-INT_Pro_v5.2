@@ -1,11 +1,11 @@
 {
   "val.titulo": "🧪 Prueba de consistencia contra valores actuales",
   "val.caption": "Cada simulación arranca con los valores de HOY de cada cuerpo (órbita, rotación y campo) y corre 4.500 millones de años. Esta prueba revisa que el motor no se aleje de esos valores (diferencia de 5 % o menos). Como el valor inicial ya es el real, NO es una predicción independiente.",
-  "val.aviso": "**Qué significa:** una fila de tipo «Entrada» compara el resultado con un dato que el modelo recibió al empezar; aprobarla muestra estabilidad, no capacidad de predecir. Solo las filas de tipo «Predicción» (el modelo llega al valor real por su propia física) cuentan como validación independiente. Hoy MHD-INT no tiene ninguna.",
+  "val.aviso": "**Qué significa:** una fila de tipo «Entrada» compara el resultado con un dato que el modelo recibió al empezar; aprobarla muestra estabilidad, no capacidad de predecir. Las predicciones independientes están más abajo, en la sección de la magnetopausa.",
   "val.boton": "Correr la prueba",
   "val.metrica.aprobados": "Cuerpos estables",
   "val.metrica.entradas": "Comparaciones con la entrada",
-  "val.metrica.predicciones": "Predicciones independientes",
+  "val.metrica.predicciones": "Predicciones independientes (aprobadas)",
   "val.error_sim": "La simulación no pudo completarse: {error}",
   "val.sin_metricas": "Sin métricas para este cuerpo.",
   "val.col.metrica": "Métrica",
@@ -39,5 +39,13 @@
   "val.vpl.m.calor_inicial": "Calor de marea inicial",
   "val.vpl.m.excentricidad_77k": "Excentricidad en 77 mil años",
   "val.vpl.m.calor_77k": "Calor de marea en 77 mil años",
-  "val.vpl.igual": "igual"
+  "val.vpl.igual": "igual",
+  "val.mp.titulo": "🛡️ Predicciones independientes: tamaño de la magnetopausa",
+  "val.mp.caption": "Radio de la magnetopausa del lado diurno que el motor ya calcula (el mismo que usa el índice MHI), comparado con el tamaño medido por naves espaciales. Ninguna de estas mediciones entra en la simulación. Fuente: {fuente}. Criterio fijado antes de comparar: dentro del rango medido o a menos de 30 % del valor típico.",
+  "val.mp.aviso": "La fórmula de equilibrio de presión subestima en los planetas exteriores, sobre todo en Júpiter, donde el plasma de su interior infla la magnetosfera; la misma fuente lo advierte. El motor usa una densidad del viento solar de unos 3 amu/cm³ a 1 UA; la fuente toma 8 como típico y dice que fluctúa un factor 5.",
+  "val.mp.col.planeta": "Planeta",
+  "val.mp.col.modelo": "Modelo (radios)",
+  "val.mp.col.medido": "Medido (radios)",
+  "val.mp.col.dif": "Diferencia con el típico",
+  "val.mp.col.aprueba": "¿Aprueba?"
 }

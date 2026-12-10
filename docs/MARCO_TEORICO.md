@@ -7,8 +7,9 @@ VERSIÓN: 5.2 (base teórica de 5.0 — núcleo térmico, atmósfera y oblicuida
         sobre v4.1 — más ajustes v5.2, ver §0)
 ESTADO: PRUEBA DE CONSISTENCIA — validar_todos() aprueba los 6 cuerpos del
         Sistema Solar, pero arrancando de sus valores ACTUALES: las 23
-        comparaciones son entradas devueltas y hay 0 predicciones
-        independientes (dic-2026; ver validacion.py). Los módulos
+        comparaciones son entradas devueltas. Aparte, la magnetopausa
+        se compara con tamaños medidos por naves: 4 de 6 predicciones
+        independientes aprueban (dic-2026; ver validacion.py). Los módulos
         térmico/atmósfera/oblicuidad están desactivados por defecto
 NOTA: Esta versión reemplaza a v4.1. Añade tres capacidades nuevas,
 opcionales y activables por separado: generación real de campo magnético
@@ -634,7 +635,12 @@ No se resuelve en v4.1; documentado para futura decisión de modelado.
     Marte, Júpiter, Urano, Neptuno) partiendo de sus valores ACTUALES: es
     una prueba de consistencia, no una predicción independiente (ver
     README). Desde dic-2026 cada comparación dice su tipo: las 23 son
-    «entrada» (el valor inicial ya es el real) y hay 0 «predicción». Ningún exoplaneta tiene validación cuantitativa contra datos
+    «entrada» (el valor inicial ya es el real). Las predicciones
+    independientes están en `validar_magnetopausa()`: el radio de la
+    magnetopausa del motor frente a la Tabla 7.1 de Kivelson y Bagenal
+    (Encyclopedia of the Solar System); aprueban Mercurio, Tierra, Urano y
+    Neptuno; fallan Júpiter y Saturno (la fórmula subestima donde hay
+    plasma interno). Ningún exoplaneta tiene validación cuantitativa contra datos
     observacionales.
   - El modelo no resuelve las ecuaciones de la magnetohidrodinámica
     (inducción + fluido): el campo es un modelo parametrizado de

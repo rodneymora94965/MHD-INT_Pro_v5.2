@@ -17,6 +17,20 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Primeras predicciones independientes: magnetopausa (10-dic-2026):** se
+  compara el radio de la magnetopausa que el motor YA calcula (R_m_norm, el
+  que usan el MHI, el detector de eventos y el Mapa MHI) con el tamaño de la
+  magnetosfera medido por naves (Kivelson y Bagenal, Encyclopedia of the Solar
+  System, Tabla 7.1, comprobada sobre el PDF). No se agregó fórmula nueva ni se
+  cambió ningún dato: un borrador externo proponía un módulo aparte con otro
+  número y escalar la densidad del viento, pero el motor ya la escala con la
+  distancia y eso habría duplicado la magnetopausa. Criterio fijado antes:
+  dentro del rango o a menos de 30 % del típico. Aprueban 4 de 6; fallan
+  Júpiter y Saturno. Pendiente de decisión: el factor de compresión f = 2 de
+  libro (subiría el radio 26 % y cambiaría el MHI y cifras publicadas), y el
+  valor de relleno 1,0 al inicio de la serie R_m_norm, que entra en el
+  promedio de tiempo protegido del MHI (efecto despreciable). Prueba nueva:
+  `test_magnetopausa_predicciones_independientes`.
 - **Verificación cruzada con VPLanet en el repositorio (9-dic-2026):** el caso
   de Io (calor de marea y amortiguamiento de la excentricidad, VPLanet 2.5.36,
   EqTide CPL) pasa a `verificacion/vplanet_io/`, con su prueba

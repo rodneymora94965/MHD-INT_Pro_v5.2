@@ -10,7 +10,7 @@
 import streamlit as st
 import pandas as pd
 
-from validacion import validar_todos, resumen_tipos, VERIFICACION_VPLANET
+from validacion import validar_todos, resumen_tipos, VERIFICACION_VPLANET, validar_magnetopausa, FUENTE_MAGNETOPAUSA
 from i18n import t
 
 _METRICAS = {
@@ -39,15 +39,19 @@ def render_validacion():
 
     if st.sidebar.button(t("val.boton")):
         st.session_state["resultados_validacion"] = validar_todos()
+        st.session_state["resultados_magnetopausa"] = validar_magnetopausa()
 
     if "resultados_validacion" in st.session_state:
         resultados = st.session_state["resultados_validacion"]
         n_aprobados = sum(1 for r in resultados if r["aprueba"])
         rt = resumen_tipos(resultados)
+        mp = st.session_state.get("resultados_magnetopausa") or []
         c1, c2, c3 = st.columns(3)
         c1.metric(t("val.metrica.aprobados"), f"{n_aprobados} / {len(resultados)}")
         c2.metric(t("val.metrica.entradas"), rt["entradas"])
-        c3.metric(t("val.metrica.predicciones"), f"{rt['predicciones_aprobadas']} / {rt['predicciones']}")
+        n_pred = rt["predicciones"] + len(mp)
+        n_pred_ok = rt["predicciones_aprobadas"] + sum(1 for f in mp if f["aprueba"])
+        c3.metric(t("val.metrica.predicciones"), f"{n_pred_ok} / {n_pred}")
         st.markdown("---")
 
         for r in resultados:
@@ -77,6 +81,7 @@ def render_validacion():
                     })
                 st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
 
+        _render_magnetopausa(mp)
         _render_vplanet()
 
         with st.expander(t("val.json.titulo")):
@@ -97,3 +102,24 @@ def _render_vplanet():
     } for f in VERIFICACION_VPLANET["filas"]]
     st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
     st.info(t("val.vpl.aviso"))
+
+
+def _render_magnetopausa(filas):
+    """Primeras predicciones independientes: magnetopausa del motor contra tamaños medidos por naves."""
+    if not filas:
+        return
+    st.markdown("---")
+    st.markdown("#### " + t("val.mp.titulo"))
+    st.caption(t("val.mp.caption", fuente=FUENTE_MAGNETOPAUSA))
+    tabla = []
+    for f in filas:
+        medido = f"{f['min']:g}" if f["min"] == f["max"] else f"{f['min']:g}–{f['max']:g}"
+        tabla.append({
+            t("val.mp.col.planeta"): f["nombre"],
+            t("val.mp.col.modelo"): "—" if f["modelo"] is None else f"{f['modelo']:g}",
+            t("val.mp.col.medido"): medido,
+            t("val.mp.col.dif"): "—" if f["error_relativo_pct"] is None else f"{f['error_relativo_pct']:+g} %",
+            t("val.mp.col.aprueba"): "✅" if f["aprueba"] else "❌",
+        })
+    st.dataframe(pd.DataFrame(tabla), hide_index=True, use_container_width=True)
+    st.info(t("val.mp.aviso"))

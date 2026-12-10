@@ -1,11 +1,11 @@
 {
   "val.titulo": "🧪 Consistency check against present-day values",
   "val.caption": "Each simulation starts from each body's PRESENT-DAY values (orbit, rotation and field) and runs for 4.5 billion years. This check verifies that the engine does not drift away from those values (5% or less). Since the starting value is already the real one, it is NOT an independent prediction.",
-  "val.aviso": "**What it means:** an \"Input\" row compares the result with a value the model received at the start; passing it shows stability, not predictive power. Only \"Prediction\" rows (the model reaches the real value through its own physics) count as independent validation. MHD-INT has none yet.",
+  "val.aviso": "**What it means:** an \"Input\" row compares the result with a value the model received at the start; passing it shows stability, not predictive power. The independent predictions are further down, in the magnetopause section.",
   "val.boton": "Run the check",
   "val.metrica.aprobados": "Stable bodies",
   "val.metrica.entradas": "Comparisons with the input",
-  "val.metrica.predicciones": "Independent predictions",
+  "val.metrica.predicciones": "Independent predictions (passed)",
   "val.error_sim": "The simulation could not be completed: {error}",
   "val.sin_metricas": "No metrics for this body.",
   "val.col.metrica": "Metric",
@@ -39,5 +39,13 @@
   "val.vpl.m.calor_inicial": "Initial tidal heating",
   "val.vpl.m.excentricidad_77k": "Eccentricity over 77 thousand years",
   "val.vpl.m.calor_77k": "Tidal heating over 77 thousand years",
-  "val.vpl.igual": "same"
+  "val.vpl.igual": "same",
+  "val.mp.titulo": "🛡️ Independent predictions: magnetopause size",
+  "val.mp.caption": "Dayside magnetopause radius that the engine already computes (the same one the MHI uses), compared with the size measured by spacecraft. None of these measurements goes into the simulation. Source: {fuente}. Criterion set before comparing: within the measured range or within 30% of the typical value.",
+  "val.mp.aviso": "The pressure-balance formula underestimates for the outer planets, especially Jupiter, where plasma from its interior inflates the magnetosphere; the same source warns about it. The engine uses a solar wind density of about 3 amu/cm³ at 1 AU; the source takes 8 as typical and says it varies by a factor of 5.",
+  "val.mp.col.planeta": "Planet",
+  "val.mp.col.modelo": "Model (radii)",
+  "val.mp.col.medido": "Measured (radii)",
+  "val.mp.col.dif": "Difference from typical",
+  "val.mp.col.aprueba": "Passes?"
 }
