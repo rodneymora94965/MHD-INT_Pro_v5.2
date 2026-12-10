@@ -44,7 +44,7 @@ metric in the literature, and it does not replace a habitability study (see
   **Simulation**, **Synthetic** (design your own planet), **MHI Map**,
   **Sensitivity** (Monte Carlo and parameter sweeps), **Validation**,
   **Photo Library** and **Glossary**.
-- A database of **47 bodies**: the 8 Solar System planets and 39 exoplanets
+- A database of **45 bodies**: the 8 Solar System planets and 37 exoplanets
   with mass, radius and orbit taken from their publications.
 - Automated tests (`tests/`).
 
@@ -149,8 +149,11 @@ GitHub Actions.
 - **Habitable zone:** from Kopparapu et al. (2014), using each star's measured
   temperature and luminosity (NASA Exoplanet Archive), not the engine's
   mass-based estimate. For the Sun it gives the published limits (0.95-1.676 AU).
-  The app warns when the database semi-major axis differs from NASA's and when a
-  planet is duplicated, refuted, or not listed in the archive.
+  The app warns when the database semi-major axis differs from NASA's.
+- **Data audit (Dec 2026):** the database was checked against the NASA Exoplanet
+  Archive. Two duplicates were removed (47 → 45 planets), and planets that are
+  refuted or not listed in the archive are kept but marked "unconfirmed"
+  (Tier C), with a warning in the app.
 - No exoplanet result has been validated quantitatively against observations.
 - The core thermal model is marked **EXPERIMENTAL** and is off by default.
 - Atmospheric escape is not coupled to the magnetic field strength: the MHI

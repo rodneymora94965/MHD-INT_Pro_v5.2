@@ -6,7 +6,7 @@ import os
 import pytest
 
 import database
-from zona_habitable import (ESTRELLAS_MEDIDAS, PLANETAS_NASA, AVISOS_DATOS, limites, s_eff,
+from zona_habitable import (ESTRELLAS_MEDIDAS, PLANETAS_NASA, limites, s_eff,
                             zona_habitable_planeta, tabla_zona_habitable)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,7 +69,8 @@ def test_avisa_cuando_el_semieje_de_la_base_difiere_de_la_nasa():
     r = zona_habitable_planeta("HD_40307g")
     assert r["difiere_semieje"] and r["clase"] == "caliente" and r["clase_nasa"] == "conservadora"
     assert not zona_habitable_planeta("Proxima_b")["difiere_semieje"]
-    assert zona_habitable_planeta("Barnard_b")["aviso_datos"] == "planeta_distinto"
+    assert zona_habitable_planeta("Barnard_b")["no_confirmado"]
+    assert zona_habitable_planeta("Barnard_b")["nasa"] is None   # el Barnard b de la NASA es otro planeta
 
 
 def test_flujo_con_semieje_nasa_concuerda_con_la_insolacion_publicada():
@@ -80,5 +81,5 @@ def test_flujo_con_semieje_nasa_concuerda_con_la_insolacion_publicada():
     assert len(dentro) / len(filas) >= 0.75
 
 
-def test_avisos_apuntan_a_planetas_que_existen():
-    assert set(AVISOS_DATOS) <= set(database.PLANETAS)
+def test_tablas_solo_tienen_planetas_de_la_base():
+    assert set(PLANETAS_NASA) <= set(database.PLANETAS)

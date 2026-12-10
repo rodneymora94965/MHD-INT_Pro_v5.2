@@ -17,5 +17,6 @@
   "motor.fuente.real": "real",
   "motor.fuente.estimado": "estimado",
   "motor.fuente.revisar_pendiente": "pendiente de revisar",
-  "motor.mapa.progreso": "Calculando MHI del punto {i}/{total} (a={a:.3f} UA, B={B:.3f} G)..."
+  "motor.mapa.progreso": "Calculando MHI del punto {i}/{total} (a={a:.3f} UA, B={B:.3f} G)...",
+  "motor.fuente.no_confirmado": "no confirmado"
 }

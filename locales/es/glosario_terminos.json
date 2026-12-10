@@ -35,7 +35,7 @@
   "glos.eps_conocido.t": "Oblicuidad conocida",
   "glos.eps_conocido.d": "Bandera que distingue una oblicuidad con respaldo observacional real de un valor interno del integrador sin ese respaldo. Cuando es falsa, MHD-INT lo aclara en vez de mostrar un dato como si fuera medido.",
   "glos.fuente_orbital.t": "Fuente orbital",
-  "glos.fuente_orbital.d": "Indica si los datos orbitales de un planeta son \"real\" (medidos), \"estimado\" o \"revisar_pendiente\". Es la base del sistema de Tiers de confianza.",
+  "glos.fuente_orbital.d": "Indica si los datos orbitales de un planeta son \"real\" (medidos), \"estimado\", \"revisar_pendiente\" o \"no_confirmado\" (el planeta no figura en el NASA Exoplanet Archive o fue refutado). Es la base del sistema de Tiers de confianza.",
   "glos.Tier_A_B_C.t": "Tiers de confianza (A/B/C)",
   "glos.Tier_A_B_C.d": "Clasificación de cada planeta según qué tan respaldados están sus datos: Tier A = datos orbitales y térmicos reales; Tier B = datos orbitales reales pero térmica estimada; Tier C = datos a revisar."
 }

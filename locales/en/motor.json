@@ -17,5 +17,6 @@
   "motor.fuente.real": "real",
   "motor.fuente.estimado": "estimated",
   "motor.fuente.revisar_pendiente": "pending review",
-  "motor.mapa.progreso": "Computing MHI for point {i}/{total} (a={a:.3f} AU, B={B:.3f} G)..."
+  "motor.mapa.progreso": "Computing MHI for point {i}/{total} (a={a:.3f} AU, B={B:.3f} G)...",
+  "motor.fuente.no_confirmado": "unconfirmed"
 }

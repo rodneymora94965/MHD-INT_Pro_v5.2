@@ -1,7 +1,7 @@
 {
   "libre.pagina": "MHD-INT v5.2.2 (free edition)",
   "libre.cabecera": "by Solaris Core · version {v}",
-  "libre.banner": "**MHD-INT free edition** (open source, AGPL-3.0): the same physics engine, with 47 planets. The STANDARD and PRO editions, with 300 planets, labs and exports, are available at [solariscore.com.co](https://solariscore.com.co).",
+  "libre.banner": "**MHD-INT free edition** (open source, AGPL-3.0): the same physics engine, with 45 planets. The STANDARD and PRO editions, with 298 planets, labs and exports, are available at [solariscore.com.co](https://solariscore.com.co).",
   "libre.termico": "Enable thermal model (Christensen 2009) · EXPERIMENTAL",
   "libre.termico.ayuda": "Energy balance of the core (Q_CMB, mantle). Off = empirical switch (v4.1). EXPERIMENTAL (Oct 2026 audit): the current thermal balance overestimates the dynamo in stagnant-lid planets (e.g. Mars ends up with a field). Use for exploration only; validated results use the default model.",
   "libre.atm.ayuda": "Simulates photo-evaporation of the atmosphere (Owen & Jackson 2012). If it is lost, the MHI will be 0.",
@@ -64,13 +64,15 @@
   "libre.zh.resultado": "With the simulation's semi-major axis ({a} AU) it receives {s} times the flux Earth receives: **{clase}**.",
   "libre.zh.bordes": "Conservative zone: {ci} to {ce} AU · optimistic zone: {oi} to {oe} AU.",
   "libre.zh.semieje": "⚠️ The database semi-major axis ({a} AU) does not match the NASA Exoplanet Archive ({an} AU, {d} difference). With NASA's value it would be **{clase}**. The simulation uses the database value; it is pending review.",
-  "libre.zh.dato.planeta_distinto": "⚠️ Data: this database planet is the 2018 candidate (about 233 days), which later studies refuted. The Barnard b confirmed in 2024 is a different planet, much closer to the star.",
-  "libre.zh.dato.duplicado": "⚠️ Data: this planet appears twice in the database under another name ({n} in the NASA archive).",
-  "libre.zh.dato.no_listado": "⚠️ Data: this planet is not listed in the NASA Exoplanet Archive (query of 10 Dec 2026); its existence is in doubt.",
   "libre.zh.no_rocoso": "This planet is not rocky. Kopparapu's model is for rocky planets with water: being in the zone does not mean it has a habitable surface.",
   "libre.zh.masa": "The planet's mass ({m} M⊕) is outside the model's range (0.1 to 5 M⊕); the inner edge of the nearest end is used.",
   "libre.zh.teff": "The star's temperature ({t} K) is outside the model's range (2600 to 7200 K); the result is an extrapolation.",
   "libre.zh.fuente": "Star: {teff} K and {L} solar luminosities, measured ({rt}; {rl}), taken from the NASA Exoplanet Archive. They are not the engine's, which estimates luminosity from mass.",
   "libre.zh.sin_datos": "There is no measured temperature or luminosity for this star, so its habitable zone is not computed.",
-  "libre.zh.fuente_sol": "Sun: 5772 K and 1 solar luminosity (IAU 2015 nominal values, Resolution B3)."
+  "libre.zh.fuente_sol": "Sun: 5772 K and 1 solar luminosity (IAU 2015 nominal values, Resolution B3).",
+  "libre.noconf.aviso": "⚠️ **Unconfirmed planet (Tier C).** {motivo} It stays in the database because it is part of simulations already published; read its results as an exercise, not as a real planet.",
+  "libre.noconf.Barnard_b": "This is the 2018 candidate (about 233 days), which later studies refuted. The Barnard b confirmed in 2024 is a different planet, much closer to the star (0.023 AU).",
+  "libre.noconf.Gliese_832c": "Not listed in the NASA Exoplanet Archive (query of 10 Dec 2026); the signal was attributed to stellar activity.",
+  "libre.noconf.Tau_Ceti_e": "Not listed in the NASA Exoplanet Archive (query of 10 Dec 2026).",
+  "libre.noconf.HD_85512b": "Neither the planet nor its star is listed in the NASA Exoplanet Archive (query of 10 Dec 2026)."
 }

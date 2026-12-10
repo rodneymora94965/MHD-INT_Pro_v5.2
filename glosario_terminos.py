@@ -101,8 +101,9 @@ GLOSARIO_TERMINOS = {
         "fuente_orbital": (
             "Fuente orbital",
             "Indica si los datos orbitales de un planeta son \"real\" "
-            "(medidos), \"estimado\" o \"revisar_pendiente\". Es la base del "
-            "sistema de Tiers de confianza.",
+            "(medidos), \"estimado\", \"revisar_pendiente\" o \"no_confirmado\" "
+            "(no figura en el NASA Exoplanet Archive o fue refutado). Es la base "
+            "del sistema de Tiers de confianza.",
         ),
         "Tier A/B/C": (
             "Tiers de confianza (A/B/C)",

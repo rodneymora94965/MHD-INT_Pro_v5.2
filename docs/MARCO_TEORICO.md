@@ -64,8 +64,8 @@ implícito):
      su efecto sobre el viento estelar, ahora conectada al bucle temporal.
 
 El código está escrito en Python, acelerado con Numba, con interfaz gráfica
-en Streamlit y Plotly. La base de datos incluye 47 planetas (8 del Sistema
-Solar + 39 exoplanetas) con excentricidades reales calibradas.
+en Streamlit y Plotly. La base de datos incluye 45 planetas (8 del Sistema
+Solar + 37 exoplanetas; eran 47 hasta dic-2026, cuando se quitaron 2 duplicados) con excentricidades reales calibradas.
 
 **Historial de versiones:**
 - v4.0 (2026-07-22): versión original, contenía varios desajustes entre
@@ -669,9 +669,11 @@ Kopparapu et al. (2014), Tabla 1:
     muestra también la clasificación con el de la NASA. Hallazgos que
     quedan pendientes de decidir (cambian simulaciones publicadas):
     semiejes de HD 40307 g, K2-3 d, GJ 180 b, GJ 422 b, Kepler-186 f y
-    Kepler-1649 c; duplicados Luyten_b (= GJ 273 b) y EPIC_201912552b
-    (= K2-18 b, con datos distintos); Barnard_b es el candidato refutado de
-    2018; Gliese 832 c, Tau Ceti e y HD 85512 b no figuran en el archivo.
+    Kepler-1649 c. Tanda 1 de la auditoría (10-dic-2026): se quitaron los
+    duplicados Luyten_b (= GJ 273 b) y EPIC_201912552b (= K2-18 b) y se
+    marcaron como "no_confirmado" (Tier C, con aviso en la app) Barnard_b
+    (candidato refutado de 2018), Gliese 832 c, Tau Ceti e y HD 85512 b,
+    que no figuran en el archivo.
   - Chequeo cruzado: L/a² con datos de la NASA coincide con la insolación
     publicada dentro de 10 % en 28 de 36 planetas; las diferencias vienen de
     que la tabla compuesta mezcla referencias (p. ej. Kepler-1649 c: 1,23

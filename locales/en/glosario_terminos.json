@@ -35,7 +35,7 @@
   "glos.eps_conocido.t": "Known obliquity",
   "glos.eps_conocido.d": "Flag that distinguishes an obliquity with real observational backing from an internal integrator value without that backing. When false, MHD-INT says so instead of showing a value as if it were measured.",
   "glos.fuente_orbital.t": "Orbital source",
-  "glos.fuente_orbital.d": "Indicates whether a planet's orbital data is \"real\" (measured), \"estimated\" or \"revisar_pendiente\" (pending review). It is the basis of the confidence Tier system.",
+  "glos.fuente_orbital.d": "Indicates whether a planet's orbital data is \"real\" (measured), \"estimated\", \"revisar_pendiente\" (pending review) or \"no_confirmado\" (the planet is not listed in the NASA Exoplanet Archive or was refuted). It is the basis of the confidence Tier system.",
   "glos.Tier_A_B_C.t": "Confidence Tiers (A/B/C)",
   "glos.Tier_A_B_C.d": "Classification of each planet by how well backed its data is: Tier A = real orbital and thermal data; Tier B = real orbital data but estimated thermal; Tier C = data to be reviewed."
 }

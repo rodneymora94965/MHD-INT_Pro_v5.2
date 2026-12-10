@@ -48,6 +48,15 @@ def _bloqueo_marea(resultado):
     st.caption(t(clave, kq=format(tb["k2_sobre_q"], "g")))
 
 
+def _aviso_no_confirmado(resultado):
+    """Auditoría de datos dic-2026: avisa si el planeta no figura en el NASA Exoplanet Archive o fue refutado."""
+    import database
+    p = database.PLANETAS.get(resultado.nombre_planeta, {})
+    if p.get("fuente_orbital") == "no_confirmado":
+        motivo = t("libre.noconf." + resultado.nombre_planeta, defecto=p.get("motivo_no_confirmado", ""))
+        st.warning(t("libre.noconf.aviso", motivo=motivo))
+
+
 def _fmt_flujo(s):
     return format(s, ".2f") if s < 100 else format(s, ",.0f")
 
@@ -68,10 +77,7 @@ def _zona_habitable(resultado):
                clase=t("libre.zh.clase." + zh["clase"])))
     st.caption(t("libre.zh.bordes", ci=format(ua["conservador_interno"], ".3g"), ce=format(ua["conservador_externo"], ".3g"),
                  oi=format(ua["optimista_interno"], ".3g"), oe=format(ua["optimista_externo"], ".3g")))
-    if zh["aviso_datos"]:
-        n = zh["nasa"]["nasa"] if zh["nasa"] else ""
-        st.warning(t("libre.zh.dato." + zh["aviso_datos"], n=n))
-    if zh["difiere_semieje"] and zh["aviso_datos"] != "planeta_distinto":
+    if zh["difiere_semieje"]:
         st.warning(t("libre.zh.semieje", a=format(zh["a_base_ua"], ".4g"), an=format(zh["nasa"]["a_ua"], ".4g"),
                      d=format(zh["dif_semieje"], "+.0%"), clase=t("libre.zh.clase." + zh["clase_nasa"])))
     if not zh["rocoso"]:
@@ -370,6 +376,7 @@ elif modo == "simulacion":
             m2.metric(t("rep.mhi.dinamo"), t("pdf.del_tiempo", v=format(mhi['campo_activo_pct'], ".1f")))
             m3.metric(t("libre.mhi.exc"), f"{mhi['e_promedio']:.4f}")
             m3.metric(t("libre.mhi.marea"), f"{mhi['q_promedio_w']:.2e} W")
+            _aviso_no_confirmado(resultado)
             _margen_escudo(mhi)
             _bloqueo_marea(resultado)
             _zona_habitable(resultado)
@@ -671,6 +678,7 @@ elif modo == "sintetico":
                 metric_categoria(cm1, "MHI Total", f"{mhi['mhi_total']:.1f} / 100", categoria_visible(mhi['mhi_total']), calidad_mhi(mhi['mhi_total']))
                 cm2.metric(t("rep.mhi.escudo"), f"{mhi['escudo_mag_pct']:.1f}%")
                 cm3.metric(t("pdf.c.campo"), f"{mhi['campo_activo_pct']:.1f}%")
+                _aviso_no_confirmado(resultado)
                 _margen_escudo(mhi)
                 _bloqueo_marea(resultado)
                 _zona_habitable(resultado)

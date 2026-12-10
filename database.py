@@ -1,6 +1,7 @@
-# VERSION PUBLICA (AGPL-3.0): base reducida a 47 planetas (8 del Sistema Solar + 39
-# exoplanetas con datos de publicaciones). La base completa de 300 planetas
-# esta en las versiones STANDARD y PRO (solariscore.com.co).
+# VERSION PUBLICA (AGPL-3.0): base reducida a 45 planetas (8 del Sistema Solar + 37
+# exoplanetas con datos de publicaciones; eran 47 hasta dic-2026, cuando se
+# quitaron 2 duplicados). La base completa esta en las versiones STANDARD y PRO
+# (solariscore.com.co).
 import numpy as np
 
 # ============================================================================
@@ -30,7 +31,6 @@ ESTRELLAS = {
     "Barnard": {"tipo_espectral": "M4V", "masa": 0.16 * 1.98847e30},
     "GJ_273": {"tipo_espectral": "M3.5V", "masa": 0.29 * 1.98847e30},
     "Teegarden": {"tipo_espectral": "M7V", "masa": 0.089 * 1.98847e30},
-    "Luyten": {"tipo_espectral": "M3.5V", "masa": 0.29 * 1.98847e30},
     "Wolf_1061": {"tipo_espectral": "M3V", "masa": 0.25 * 1.98847e30},
     "Gliese_667": {"tipo_espectral": "M2V", "masa": 0.33 * 1.98847e30},
     "Gliese_832": {"tipo_espectral": "M1.5V", "masa": 0.45 * 1.98847e30},
@@ -51,7 +51,6 @@ ESTRELLAS = {
     "WASP_17": {"tipo_espectral": "F6V", "masa": 1.20 * 1.98847e30},
     "WASP_39": {"tipo_espectral": "G8V", "masa": 0.93 * 1.98847e30},
     "CoRoT_7": {"tipo_espectral": "G9V", "masa": 0.91 * 1.98847e30},
-    "EPIC_201912552": {"tipo_espectral": "G5V", "masa": 0.95 * 1.98847e30},
     "K2_3": {"tipo_espectral": "M0V", "masa": 0.55 * 1.98847e30},
     "HD_219134": {"tipo_espectral": "K3V", "masa": 0.78 * 1.98847e30},
     "GJ_3293": {"tipo_espectral": "M2.5V", "masa": 0.40 * 1.98847e30},
@@ -116,7 +115,6 @@ PLANETAS = {
     "GJ_273b": {"M": 2.9 * 5.972e24, "R_p": 1.35 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8000.0, "difusividad": 1.6, "a_inicial": 0.09 * 1.495978707e11, "w_p_inicial": 7.0e-6, "B_p_inicial": 1.1e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SuperTierra", "descripcion": "GJ 273 - Planeta en zona habitable", "estrella": "GJ_273"},
     "Teegarden_b": {"M": 1.05 * 5.972e24, "R_p": 1.02 * 6.371e6, "inercia": 0.33, "densidad_nucleo": 7600.0, "difusividad": 1.5, "a_inicial": 0.025 * 1.495978707e11, "w_p_inicial": 1.0e-5, "B_p_inicial": 1.1e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "Terrestre", "descripcion": "Teegarden - Candidato habitable", "estrella": "Teegarden", "e_inicial": 0.030},
     "Teegarden_c": {"M": 1.11 * 5.972e24, "R_p": 1.04 * 6.371e6, "inercia": 0.33, "densidad_nucleo": 7700.0, "difusividad": 1.5, "a_inicial": 0.044 * 1.495978707e11, "w_p_inicial": 8.0e-6, "B_p_inicial": 1.0e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "Terrestre", "descripcion": "Teegarden - Segundo planeta", "estrella": "Teegarden", "e_inicial": 0.040},
-    "Luyten_b": {"M": 2.89 * 5.972e24, "R_p": 1.35 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8000.0, "difusividad": 1.6, "a_inicial": 0.09 * 1.495978707e11, "w_p_inicial": 7.0e-6, "B_p_inicial": 1.0e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SuperTierra", "descripcion": "Luyten - Candidato habitable", "estrella": "Luyten"},
     "Wolf_1061c": {"M": 4.3 * 5.972e24, "R_p": 1.5 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8400.0, "difusividad": 1.7, "a_inicial": 0.09 * 1.495978707e11, "w_p_inicial": 7.0e-6, "B_p_inicial": 1.2e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SuperTierra", "descripcion": "Wolf 1061 - Candidato habitable", "estrella": "Wolf_1061"},
     "Gliese_667Cc": {"M": 4.5 * 5.972e24, "R_p": 1.55 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8400.0, "difusividad": 1.7, "a_inicial": 0.12 * 1.495978707e11, "w_p_inicial": 6.5e-6, "B_p_inicial": 1.2e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SuperTierra", "descripcion": "Uno de los mejores candidatos habitables", "estrella": "Gliese_667"},
     "Gliese_832c": {"M": 5.4 * 5.972e24, "R_p": 1.65 * 6.371e6, "inercia": 0.31, "densidad_nucleo": 8500.0, "difusividad": 1.8, "a_inicial": 0.16 * 1.495978707e11, "w_p_inicial": 6.0e-6, "B_p_inicial": 1.3e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SuperTierra", "descripcion": "Gliese 832 - Super-Tierra en zona habitable", "estrella": "Gliese_832"},
@@ -138,7 +136,6 @@ PLANETAS = {
     "WASP_17b": {"M": 0.48 * 1.898e27, "R_p": 1.99 * 6.9911e7, "inercia": 0.24, "densidad_nucleo": 10000.0, "difusividad": 2.0, "a_inicial": 0.05 * 1.495978707e11, "w_p_inicial": 7.5e-5, "B_p_inicial": 3.5e-3, "rho_sw": 5.0e-19, "v_sw": 5.0e5, "w_estrella": 3.0e-6, "tipo_planeta": "Hot Jupiter", "descripcion": "Hot Jupiter - Órbita retrógrada", "estrella": "WASP_17", "e_inicial": 0.020},
     "WASP_39b": {"M": 0.28 * 1.898e27, "R_p": 1.27 * 6.9911e7, "inercia": 0.25, "densidad_nucleo": 10000.0, "difusividad": 2.0, "a_inicial": 0.05 * 1.495978707e11, "w_p_inicial": 7.0e-5, "B_p_inicial": 3.0e-3, "rho_sw": 5.0e-19, "v_sw": 5.0e5, "w_estrella": 3.0e-6, "tipo_planeta": "Hot Jupiter", "descripcion": "Hot Jupiter - Atmósfera con agua", "estrella": "WASP_39", "e_inicial": 0.010},
     "CoRoT_7b": {"M": 4.8 * 5.972e24, "R_p": 1.6 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8500.0, "difusividad": 1.7, "a_inicial": 0.017 * 1.495978707e11, "w_p_inicial": 1.2e-5, "B_p_inicial": 1.5e-4, "rho_sw": 5.0e-19, "v_sw": 4.0e5, "w_estrella": 2.9e-6, "tipo_planeta": "SuperTierra", "descripcion": "Super-Tierra - Lava en superficie", "estrella": "CoRoT_7"},
-    "EPIC_201912552b": {"M": 4.5 * 5.972e24, "R_p": 1.5 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8300.0, "difusividad": 1.7, "a_inicial": 0.02 * 1.495978707e11, "w_p_inicial": 1.1e-5, "B_p_inicial": 1.2e-4, "rho_sw": 5.0e-19, "v_sw": 4.0e5, "w_estrella": 2.9e-6, "tipo_planeta": "SuperTierra", "descripcion": "Sistema con tránsitos múltiples", "estrella": "EPIC_201912552"},
     "K2_3d": {"M": 2.0 * 5.972e24, "R_p": 1.2 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 7800.0, "difusividad": 1.6, "a_inicial": 0.12 * 1.495978707e11, "w_p_inicial": 6.5e-6, "B_p_inicial": 1.1e-4, "rho_sw": 1.0e-19, "v_sw": 3.5e5, "w_estrella": 2.5e-6, "tipo_planeta": "SuperTierra", "descripcion": "K2-3 - Zona habitable", "estrella": "K2_3", "e_inicial": 0.020},
     "HD_219134b": {"M": 4.74 * 5.972e24, "R_p": 1.6 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8500.0, "difusividad": 1.7, "a_inicial": 0.038 * 1.495978707e11, "w_p_inicial": 1.0e-5, "B_p_inicial": 1.5e-4, "rho_sw": 5.0e-19, "v_sw": 4.0e5, "w_estrella": 2.9e-6, "tipo_planeta": "SuperTierra", "descripcion": "Super-Tierra - Tránsito múltiple", "estrella": "HD_219134"},
     "GJ_3293b": {"M": 23.54 * 5.972e24, "R_p": 4.6 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8100.0, "difusividad": 1.6, "a_inicial": 0.14339 * 1.495978707e11, "w_p_inicial": 6.5e-6, "B_p_inicial": 1.2e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SubNeptuno", "descripcion": "GJ 3293 - Neptuno en zona habitable [M min y a reales, R estimado; corregido auditoria oct-2026]", "estrella": "GJ_3293"},
@@ -287,11 +284,11 @@ _FUENTE_ORBITAL_REAL_CONOCIDA = {
     "Mercurio", "Venus", "Tierra", "Marte", "Jupiter", "Saturno", "Urano", "Neptuno",
     "Proxima_b", "GJ_1132b", "WASP_12b", "TRAPPIST_1e", "Kepler_442b", "Kepler_452b",
     "GJ_581c", "HD_209458b", "HD_189733b", "Barnard_b", "GJ_273b", "Teegarden_b",
-    "Teegarden_c", "Luyten_b", "Wolf_1061c", "Gliese_667Cc", "Gliese_832c",
+    "Teegarden_c", "Wolf_1061c", "Gliese_667Cc", "Gliese_832c",
     "Kepler_186f", "Kepler_62f", "Kepler_69c", "Kepler_22b", "Kepler_1649c",
     "TOI_700d", "Tau_Ceti_e", "GJ_180_b", "GJ_422_b", "K2_18b", "K2_18c",
     "HD_40307g", "HD_85512b", "GJ_1214b", "55_Cancri_e", "WASP_17b", "WASP_39b",
-    "CoRoT_7b", "EPIC_201912552b", "K2_3d", "HD_219134b", "GJ_3293b",
+    "CoRoT_7b", "K2_3d", "HD_219134b", "GJ_3293b",
 }
 
 for nombre, datos in PLANETAS.items():
@@ -299,6 +296,32 @@ for nombre, datos in PLANETAS.items():
         datos.setdefault("fuente_orbital", "real")
     else:
         datos.setdefault("fuente_orbital", "revisar_pendiente")
+
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026: planetas que NO figuran en el NASA Exoplanet
+# Archive (tabla pscomppars, consulta del 10-dic-2026) o que fueron refutados.
+# No se borran (la base y las simulaciones publicadas los incluyen): se marcan
+# como "no_confirmado", con lo que calcular_tier() los deja en Tier C, y la app
+# avisa al simularlos. Detalle en docs/CAMBIOS.md.
+# ============================================================================
+PLANETAS_NO_CONFIRMADOS = {
+    "Barnard_b": "Candidato de 2018 (unos 233 días) refutado por estudios posteriores; el Barnard b confirmado en 2024 es otro planeta, a 0,023 UA.",
+    "Gliese_832c": "No figura en el NASA Exoplanet Archive (10-dic-2026); la señal se atribuyó a la actividad de la estrella.",
+    "Tau_Ceti_e": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "HD_85512b": "Ni el planeta ni su estrella figuran en el NASA Exoplanet Archive (10-dic-2026).",
+    "GJ_523b": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "Leo_Min_20b": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "Proxima_c": "No figura en el NASA Exoplanet Archive (10-dic-2026); candidato en disputa.",
+    "GJ_176b": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "HD_40307e": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "GJ_581d": "No figura en el NASA Exoplanet Archive (10-dic-2026); la señal se atribuyó a la actividad de la estrella.",
+    "Her14_c": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "G82_Eridani_c": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+}
+for nombre, motivo in PLANETAS_NO_CONFIRMADOS.items():
+    if nombre in PLANETAS:
+        PLANETAS[nombre]["fuente_orbital"] = "no_confirmado"
+        PLANETAS[nombre]["motivo_no_confirmado"] = motivo
 
 
 def calcular_tier(datos: dict) -> str:
@@ -311,8 +334,9 @@ def calcular_tier(datos: dict) -> str:
             termico estimado por categoria, por lo que caen en Tier B).
     Tier B: fuente_orbital real pero parametros termicos estimados por
             categoria (la mayoria de los exoplanetas actuales).
-    Tier C: fuente_orbital estimado o sin declarar (planetas nuevos sin
-            fuente confirmada).
+    Tier C: fuente_orbital estimado, sin declarar (planetas nuevos sin
+            fuente confirmada) o "no_confirmado" (planeta que no figura en el
+            NASA Exoplanet Archive o fue refutado; auditoría dic-2026).
     """
     fuente = datos.get("fuente_orbital", "revisar_pendiente")
     if fuente != "real":

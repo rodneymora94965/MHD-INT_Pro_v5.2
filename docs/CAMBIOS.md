@@ -17,6 +17,19 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Auditoría de datos contra la NASA, tanda 1 (10-dic-2026):** se compararon
+  los planetas con el NASA Exoplanet Archive (tabla pscomppars: semieje, masa,
+  radio y masa de la estrella, revisando los límites superiores). En esta
+  versión: se quitaron dos duplicados, Luyten_b (la estrella de Luyten es GJ 273,
+  mismo planeta que GJ_273b) y EPIC_201912552b (es K2-18 b, con semieje y
+  estrella equivocados), con sus estrellas; la base pasa de 47 a 45 planetas. Los
+  planetas que no figuran en el archivo o fueron refutados (Barnard_b, candidato
+  de 2018; Gliese_832c; Tau_Ceti_e; HD_85512b) NO se borran: quedan con
+  `fuente_orbital = "no_confirmado"` (Tier C), el motivo en
+  `PLANETAS_NO_CONFIRMADOS` y un aviso en la app. Los semiejes distintos a la
+  NASA (HD 40307 g, K2-3 d, GJ 180 b, GJ 422 b, K2-18 c, Kepler-186 f,
+  Kepler-1649 c) siguen sin cambiar hasta decidirlos uno por uno. Pruebas
+  nuevas: `tests/test_auditoria_datos_dic2026.py`.
 - **Zona habitable (10-dic-2026):** nuevo `zona_habitable.py` con Kopparapu
   et al. 2014 (bordes conservador y optimista; el interno depende de la masa del
   planeta). No toca la simulación ni el MHI. Usa Teff y L medidas del NASA

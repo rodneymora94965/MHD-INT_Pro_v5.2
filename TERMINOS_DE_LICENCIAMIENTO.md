@@ -62,7 +62,7 @@ Incluye el derecho a:
 **Lo que NO otorga:** exclusividad frente a terceros. El repositorio AGPL público sigue existiendo en paralelo — cualquier otra persona puede seguir usando, estudiando y modificando la versión pública bajo sus propias condiciones AGPL. Esta licencia exime únicamente al comprador de esas condiciones, no elimina la versión pública.
 
 Incluye además:
-- Base de datos curada de 47 planetas, con derechos de uso comercial.
+- Base de datos curada de 45 planetas, con derechos de uso comercial.
 - Certificado de validación firmado.
 
 ---

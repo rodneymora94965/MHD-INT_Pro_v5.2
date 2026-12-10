@@ -60,7 +60,6 @@ ESTRELLAS_MEDIDAS = {
     "Barnard": {"nasa": "Barnard's star", "teff": 3195.0, "L": 0.00355001, "ref_teff": "González Hernández et al. 2024", "ref_L": "González Hernández et al. 2024"},
     "GJ_273": {"nasa": "GJ 273", "teff": 3382.0, "L": 0.00879995, "ref_teff": "Astudillo-Defru et al. 2017", "ref_L": "Astudillo-Defru et al. 2017"},
     "Teegarden": {"nasa": "Teegarden's Star", "teff": 3034.0, "L": 0.000722005, "ref_teff": "Dreizler et al. 2024", "ref_L": "Dreizler et al. 2024"},
-    "Luyten": {"nasa": "GJ 273", "teff": 3382.0, "L": 0.00879995, "ref_teff": "Astudillo-Defru et al. 2017", "ref_L": "Astudillo-Defru et al. 2017"},
     "Wolf_1061": {"nasa": "Wolf 1061", "teff": 3342.0, "L": 0.0102, "ref_teff": "Astudillo-Defru et al. 2017", "ref_L": "Astudillo-Defru et al. 2017"},
     "Gliese_667": {"nasa": "GJ 667 C", "teff": 3350.0, "L": 0.0137088, "ref_teff": "Anglada-Escude et al. 2013", "ref_L": "Anglada-Escude et al. 2013"},
     "Gliese_832": {"nasa": "GJ 832", "teff": 3472.0, "L": 0.0260016, "ref_teff": "Xiao et al. 2023", "ref_L": "Wittenmyer et al. 2014"},
@@ -80,7 +79,6 @@ ESTRELLAS_MEDIDAS = {
     "WASP_17": {"nasa": "WASP-17", "teff": 6550.0, "L": 4.0994, "ref_teff": "Stassun et al. 2017", "ref_L": "Panek et al. 2023"},
     "WASP_39": {"nasa": "WASP-39", "teff": 5485.0, "L": 0.744869, "ref_teff": "Mancini et al. 2018", "ref_L": "Panek et al. 2023"},
     "CoRoT_7": {"nasa": "CoRoT-7", "teff": 5275.0, "L": 0.513594, "ref_teff": "Stassun et al. 2017", "ref_L": "Haywood et al. 2014"},
-    "EPIC_201912552": {"nasa": "K2-18", "teff": 3457.0, "L": 0.0253, "ref_teff": "Sarkis et al. 2018", "ref_L": "Benneke et al. 2019"},
     "K2_3": {"nasa": "K2-3", "teff": 3844.0, "L": 0.0587003, "ref_teff": "Diamond-Lowe et al. 2022", "ref_L": "Diamond-Lowe et al. 2022"},
     "HD_219134": {"nasa": "HD 219134", "teff": 4798.0, "L": 0.271, "ref_teff": "Bétrisey et al. 2026", "ref_L": "Bétrisey et al. 2026"},
     "GJ_3293": {"nasa": "GJ 3293", "teff": 3466.0, "L": 0.0219999, "ref_teff": "Astudillo-Defru et al. 2017", "ref_L": "Astudillo-Defru et al. 2017"},
@@ -98,11 +96,9 @@ PLANETAS_NASA = {
     "GJ_581c": {"nasa": "GJ 581 c", "a_ua": 0.0718, "insol": 2.3985},
     "HD_209458b": {"nasa": "HD 209458 b", "a_ua": 0.04707, "insol": 587.098},
     "HD_189733b": {"nasa": "HD 189733 b", "a_ua": 0.03126, "insol": 356},
-    "Barnard_b": {"nasa": "Barnard b", "a_ua": 0.0229, "insol": 6.76},
     "GJ_273b": {"nasa": "GJ 273 b", "a_ua": 0.091101, "insol": 1.06},
     "Teegarden_b": {"nasa": "Teegarden's Star b", "a_ua": 0.0259, "insol": 1.08},
     "Teegarden_c": {"nasa": "Teegarden's Star c", "a_ua": 0.0455, "insol": 0.35},
-    "Luyten_b": {"nasa": "GJ 273 b", "a_ua": 0.091101, "insol": 1.06},
     "Wolf_1061c": {"nasa": "Wolf 1061 c", "a_ua": 0.089, "insol": 1.3},
     "Gliese_667Cc": {"nasa": "GJ 667 C c", "a_ua": 0.125, "insol": 0.8774},
     "Kepler_186f": {"nasa": "Kepler-186 f", "a_ua": 0.432, "insol": 0.3},
@@ -121,21 +117,13 @@ PLANETAS_NASA = {
     "WASP_17b": {"nasa": "WASP-17 b", "a_ua": 0.0515, "insol": 1292.19},
     "WASP_39b": {"nasa": "WASP-39 b", "a_ua": 0.04828, "insol": 316.269},
     "CoRoT_7b": {"nasa": "CoRoT-7 b", "a_ua": 0.017016, "insol": 1773.8},
-    "EPIC_201912552b": {"nasa": "K2-18 b", "a_ua": 0.1429, "insol": 1.005},
     "K2_3d": {"nasa": "K2-3 d", "a_ua": 0.2014, "insol": 1.44},
     "HD_219134b": {"nasa": "HD 219134 b", "a_ua": 0.03754, "insol": 176.2},
     "GJ_3293b": {"nasa": "GJ 3293 b", "a_ua": 0.14339, "insol": 1.07},
 }
 
-# Hallazgos de calidad de datos (10-dic-2026). NO se corrige la base aquí: cambia simulaciones publicadas.
-AVISOS_DATOS = {
-    "Barnard_b": "planeta_distinto",      # la base describe el candidato de 2018 (~233 d), refutado; el Barnard b de la NASA (2024) es otro
-    "Luyten_b": "duplicado",              # la estrella de Luyten es GJ 273: mismo planeta que GJ_273b
-    "EPIC_201912552b": "duplicado",       # EPIC 201912552 b es K2-18 b, con semieje y estrella distintos en la base
-    "Gliese_832c": "no_listado",          # no figura en el archivo de la NASA
-    "Tau_Ceti_e": "no_listado",
-    "HD_85512b": "no_listado",            # ni el planeta ni la estrella figuran ya en el archivo
-}
+# Barnard_b no se compara: el de la base es el candidato refutado de 2018 y el "Barnard b" de la NASA
+# es otro planeta. Los planetas no confirmados están en database.PLANETAS_NO_CONFIRMADOS (Tier C).
 
 TIPOS_NO_ROCOSOS = {"Gigante gaseoso", "Gigante de hielo", "Hot Jupiter", "SubNeptuno"}
 
@@ -197,7 +185,7 @@ def zona_habitable_planeta(nombre: str):
         "nombre": nombre, "estrella": est, "masa_tierras": masa, "limites": lim,
         "a_base_ua": a_base, "S_base": S_base, "clase": clasificar_flujo(S_base, lim),
         "rocoso": p.get("tipo_planeta") not in TIPOS_NO_ROCOSOS,
-        "aviso_datos": AVISOS_DATOS.get(nombre), "nasa": PLANETAS_NASA.get(nombre),
+        "no_confirmado": p.get("fuente_orbital") == "no_confirmado", "nasa": PLANETAS_NASA.get(nombre),
         "difiere_semieje": False, "clase_nasa": None, "S_nasa": None,
     }
     n = r["nasa"]

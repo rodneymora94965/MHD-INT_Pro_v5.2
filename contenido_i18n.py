@@ -109,9 +109,7 @@ def tipo_visible(tipo):
 
 
 def fuente_orbital_visible(valor):
-    """Etiqueta visible de fuente_orbital (real / estimado)."""
-    if idioma_actual() == "es":
-        return valor
+    """Etiqueta visible de fuente_orbital (real / estimado / no confirmado)."""
     return _clave_o_valor(f"motor.fuente.{valor}", valor)
 
 
