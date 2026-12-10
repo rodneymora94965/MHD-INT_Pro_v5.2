@@ -27,6 +27,18 @@ del proyecto de no presentar precisión sin sustento verificable.
   observados (+30 %), porque el motor no modela el rebote posglacial ni el
   acople núcleo-manto. Fuentes: Pavlov, Williams y Suvorkin 2016; Stephenson,
   Morrison y Hohenkerk 2016. Prueba nueva: `tests/test_calibracion_tierra_luna.py`.
+- **Auditoría de datos contra la NASA, tanda 2 (10-dic-2026):** se corrigieron
+  al valor del NASA Exoplanet Archive los semiejes que diferían más de 25 %, más
+  Kepler-186 f y Kepler-1649 c. La corrección está escrita como tabla
+  (`SEMIEJES_CORREGIDOS_NASA`, valor viejo y nuevo) y cada planeta corregido
+  lleva `fuente_a`. En esta versión: HD 40307 g 0,22 → 0,60 UA (MHI 56 → 96),
+  K2-3 d 0,12 → 0,2014 (58,9 → 87,4), GJ 180 b 0,12 → 0,092, GJ 422 b 0,15 →
+  0,111, K2-18 c 0,15 → 0,060, Kepler-186 f 0,39 → 0,432 y Kepler-1649 c 0,06 →
+  0,0649 (estos cinco siguen en 56 y 96). Los cambios de MHI se deben a que la
+  magnetopausa cruza el umbral de 5 radios del término escudo. Con el semieje de
+  la NASA, GJ 180 b queda fuera de la zona habitable (demasiado caliente) y
+  HD 40307 g dentro de la conservadora. Pruebas actualizadas en
+  `tests/test_auditoria_datos_dic2026.py` y `tests/test_zona_habitable.py`.
 - **Auditoría de datos contra la NASA, tanda 1 (10-dic-2026):** se compararon
   los planetas con el NASA Exoplanet Archive (tabla pscomppars: semieje, masa,
   radio y masa de la estrella, revisando los límites superiores). En esta

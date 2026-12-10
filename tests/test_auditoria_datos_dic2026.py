@@ -26,3 +26,18 @@ def test_solo_los_no_confirmados_tienen_esa_marca():
 def test_toda_estrella_usada_existe():
     for n, p in database.PLANETAS.items():
         assert p["estrella"] in database.ESTRELLAS, n
+
+
+UA = 1.495978707e11
+
+
+def test_tanda2_semiejes_iguales_a_la_nasa():
+    for n, (_viejo, nasa) in database.SEMIEJES_CORREGIDOS_NASA.items():
+        if n in database.PLANETAS:
+            assert abs(database.PLANETAS[n]["a_inicial"] / UA / nasa - 1) < 1e-9, n
+            assert database.PLANETAS[n]["fuente_a"].startswith("NASA Exoplanet Archive")
+
+
+def test_tanda2_no_toca_otros_planetas():
+    corregidos = {n for n in database.SEMIEJES_CORREGIDOS_NASA if n in database.PLANETAS}
+    assert {n for n, p in database.PLANETAS.items() if "fuente_a" in p} == corregidos

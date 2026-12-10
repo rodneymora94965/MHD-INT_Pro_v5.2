@@ -317,11 +317,44 @@ PLANETAS_NO_CONFIRMADOS = {
     "GJ_581d": "No figura en el NASA Exoplanet Archive (10-dic-2026); la señal se atribuyó a la actividad de la estrella.",
     "Her14_c": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
     "G82_Eridani_c": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
+    "GJ_229Ab": "La NASA lo marca como controvertido (GJ 229 b: unas 15 masas terrestres a 1,09 UA); la base tenía datos de otro objeto (2511 masas terrestres a 0,34 UA).",
 }
 for nombre, motivo in PLANETAS_NO_CONFIRMADOS.items():
     if nombre in PLANETAS:
         PLANETAS[nombre]["fuente_orbital"] = "no_confirmado"
         PLANETAS[nombre]["motivo_no_confirmado"] = motivo
+
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026, tanda 2: semiejes que diferían más de 25 % del
+# NASA Exoplanet Archive (tabla pscomppars, 10-dic-2026), más Kepler-186 f y
+# Kepler-1649 c. planeta: (semieje viejo en UA, semieje NASA en UA). Se deja la
+# tabla a la vista para que el cambio sea trazable y reversible; el MHI de
+# antes y después está en docs/CAMBIOS.md.
+# ============================================================================
+SEMIEJES_CORREGIDOS_NASA = {
+    "HD_40307g": (0.22, 0.600),
+    "K2_3d": (0.12, 0.2014),
+    "GJ_180_b": (0.12, 0.092),
+    "GJ_422_b": (0.15, 0.111),
+    "K2_18c": (0.15, 0.060),
+    "Kepler_186f": (0.39, 0.432),
+    "Kepler_1649c": (0.06, 0.0649),
+    "Kepler_186c": (0.0574, 0.0451),
+    "G82_Eridani_d": (1.354, 0.3625),
+    "Kepler_80f": (0.0994, 0.0175),
+    "Kepler_419c": (2.85, 1.68),
+    "Wolf_1061d": (0.2015, 0.47),
+    "GJ_3323c": (0.067, 0.1264),
+    "Kepler_440b": (0.35, 0.242),
+}
+_UA_M = 1.495978707e11
+for nombre, (a_vieja, a_nasa) in SEMIEJES_CORREGIDOS_NASA.items():
+    if nombre in PLANETAS:
+        a_actual = PLANETAS[nombre]["a_inicial"] / _UA_M
+        if abs(a_actual / a_vieja - 1.0) > 0.01:
+            raise ValueError(f"{nombre}: semieje {a_actual} UA no es el esperado ({a_vieja} UA)")
+        PLANETAS[nombre]["a_inicial"] = a_nasa * _UA_M
+        PLANETAS[nombre]["fuente_a"] = "NASA Exoplanet Archive (pscomppars, 10-dic-2026)"
 
 
 def calcular_tier(datos: dict) -> str:

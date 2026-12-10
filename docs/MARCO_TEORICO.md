@@ -666,10 +666,11 @@ Kopparapu et al. (2014), Tabla 1:
     `verificacion/zona_habitable/`). No se usa `estimar_L_estrella()`: con
     la masa la luminosidad se equivoca de −54 % a +154 % según la estrella.
   - El semieje es el de la base. Si difiere más de 5 % del de la NASA se
-    muestra también la clasificación con el de la NASA. Hallazgos que
-    quedan pendientes de decidir (cambian simulaciones publicadas):
-    semiejes de HD 40307 g, K2-3 d, GJ 180 b, GJ 422 b, Kepler-186 f y
-    Kepler-1649 c. Tanda 1 de la auditoría (10-dic-2026): se quitaron los
+    muestra también la clasificación con el de la NASA. Tanda 2 de la
+    auditoría (10-dic-2026): los semiejes de HD 40307 g, K2-3 d, GJ 180 b,
+    GJ 422 b, K2-18 c, Kepler-186 f y Kepler-1649 c ya son los de la NASA
+    (tabla SEMIEJES_CORREGIDOS_NASA en database.py); hoy solo GJ 1214 b
+    difiere más de 5 % (−7 %). Tanda 1 de la auditoría (10-dic-2026): se quitaron los
     duplicados Luyten_b (= GJ 273 b) y EPIC_201912552b (= K2-18 b) y se
     marcaron como "no_confirmado" (Tier C, con aviso en la app) Barnard_b
     (candidato refutado de 2018), Gliese 832 c, Tau Ceti e y HD 85512 b,

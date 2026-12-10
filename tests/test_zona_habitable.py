@@ -66,8 +66,10 @@ def test_casos_de_control():
 
 
 def test_avisa_cuando_el_semieje_de_la_base_difiere_de_la_nasa():
-    r = zona_habitable_planeta("HD_40307g")
-    assert r["difiere_semieje"] and r["clase"] == "caliente" and r["clase_nasa"] == "conservadora"
+    r = zona_habitable_planeta("GJ_1214b")              # 0,014 UA en la base frente a 0,01505 (-7 %)
+    assert r["difiere_semieje"] and r["clase"] == r["clase_nasa"] == "caliente"
+    r = zona_habitable_planeta("HD_40307g")             # corregido en la tanda 2 (0,22 -> 0,60 UA)
+    assert not r["difiere_semieje"] and r["clase"] == "conservadora"
     assert not zona_habitable_planeta("Proxima_b")["difiere_semieje"]
     assert zona_habitable_planeta("Barnard_b")["no_confirmado"]
     assert zona_habitable_planeta("Barnard_b")["nasa"] is None   # el Barnard b de la NASA es otro planeta
