@@ -93,6 +93,8 @@ VERIFICACION_VPLANET = {
         {"magnitud": "calor_inicial", "vplanet": "9.333e13 W", "mhdint": "9.333e13 W", "dif_max_pct": 0.002},
         {"magnitud": "excentricidad_77k", "vplanet": "0.00410 → 0.00249", "mhdint": "=", "dif_max_pct": 0.013},
         {"magnitud": "calor_77k", "vplanet": "→ 3.4e13 W", "mhdint": "=", "dif_max_pct": 0.037},
+        # dic-2026: bloqueo por mareas, TRAPPIST-1 e (verificacion/vplanet_bloqueo/)
+        {"magnitud": "bloqueo_trappist1e", "vplanet": "2168.0 a", "mhdint": "2169.0 a", "dif_max_pct": 0.05},
     ],
 }
 

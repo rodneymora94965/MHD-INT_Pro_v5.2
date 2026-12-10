@@ -1,0 +1,16 @@
+sSystemName trappist
+iVerbose 0
+bOverwrite 1
+saBodyFiles estrella.in planeta.in
+sUnitMass kg
+sUnitLength m
+sUnitTime sec
+sUnitAngle d
+bDoLog 1
+iDigits 10
+dMinValue 1e-14
+bDoForward 1
+bVarDt 1
+dEta 0.001
+dStopTime 1.5779e11
+dOutputTime 1.5779e8

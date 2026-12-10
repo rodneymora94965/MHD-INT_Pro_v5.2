@@ -78,6 +78,12 @@ de su excentricidad coinciden con VPLanet 2.5.36 (EqTide, CPL) en 0,04 % o menos
 durante 77 mil años (`verificacion/vplanet_io/`, se corre en cada cambio). Eso
 comprueba que la teoría de mareas está bien programada, no que el modelo prediga
 el Sistema Solar.
+**Bloqueo por mareas:** el tiempo hasta que un planeta queda con la misma cara
+hacia su estrella (TRAPPIST-1 e desde una rotación de 24 h) coincide con VPLanet en
+0,05 %, tanto con una fórmula cerrada con el mismo torque del motor como con la
+simulación completa (`verificacion/vplanet_bloqueo/`). La app muestra el tiempo
+para varias rotaciones iniciales, porque la de ningún exoplaneta se conoce, y la
+fricción de marea (k2/Q) es un valor genérico, no medido.
 Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo
 térmico del núcleo está marcado como **EXPERIMENTAL**. El escape atmosférico
 no está acoplado a la intensidad del campo magnético: el MHI no debe leerse

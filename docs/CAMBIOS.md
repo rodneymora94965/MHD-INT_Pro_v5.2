@@ -17,6 +17,18 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Bloqueo por mareas (10-dic-2026):** nuevo `bloqueo_marea.py`, sin física
+  nueva: usa el mismo torque de marea estelar del motor (Hut 1981, CPL de
+  magnitud fija) y su misma regla de bloqueo. Da el tiempo hasta el bloqueo con
+  la fórmula cerrada t = I·|ω0 − n|/τ0 para la rotación de la base, 10 h y 24 h,
+  y detecta el bloqueo en la simulación. Verificado contra VPLanet 2.5.36 (EqTide,
+  CPL) en TRAPPIST-1 e desde 24 h: 2168,0 años VPLanet, 2168,6 la fórmula y 2169,0
+  el motor (`verificacion/vplanet_bloqueo/`). En 5 Gyr se bloquean 40 de los 47
+  planetas (los 6 más cercanos a su estrella, a su órbita final porque migra).
+  Cuidados declarados en la app: k2/Q genérico (0,015 rocosos, 1e-5 gigantes) y
+  rotación inicial de los exoplanetas supuesta en `database.py`; Mercurio tiene
+  la marea apagada a propósito (resonancia 3:2 no modelada). Pruebas nuevas:
+  `tests/test_bloqueo_marea.py`.
 - **Margen al umbral del escudo del MHI (10-dic-2026):** al medir el factor de
   compresión f = 2 en los 47 planetas (sube el radio de la magnetopausa 26 %)
   se vio que el término escudo del MHI es un escalón en 5 R_p: 40 planetas no

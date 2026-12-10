@@ -44,5 +44,16 @@
   "libre.u.ua": "UA",
   "libre.ninguna": "(ninguna)",
   "libre.mhi.margen": "Magnetopausa típica: {r} radios del planeta (umbral del escudo: {u}).",
-  "libre.mhi.cerca": "⚠️ Está cerca del umbral del escudo: con un cambio de 26 % en el radio de la magnetopausa este planeta podría ganar o perder hasta 40 puntos de MHI. Leé su puntaje con cuidado."
+  "libre.mhi.cerca": "⚠️ Está cerca del umbral del escudo: con un cambio de 26 % en el radio de la magnetopausa este planeta podría ganar o perder hasta 40 puntos de MHI. Leé su puntaje con cuidado.",
+  "libre.bloq.titulo": "#### 🔒 Bloqueo por mareas: ¿muestra siempre la misma cara a su estrella?",
+  "libre.bloq.si": "En esta simulación queda con la misma cara hacia su estrella hacia los {t} años (precisión de la serie: ±{r} años).",
+  "libre.bloq.no": "En esta simulación no queda bloqueado.",
+  "libre.bloq.tabla": "Tiempo hasta el bloqueo según la rotación inicial (fórmula con el mismo torque de marea de la estrella que usa el motor; no incluye lunas, campo magnético ni cambios de la órbita; periodo orbital {p} días):",
+  "libre.bloq.col.inicio": "Rotación inicial",
+  "libre.bloq.col.t": "Tiempo hasta el bloqueo",
+  "libre.bloq.base": "la de la base ({h} h)",
+  "libre.bloq.nunca": "no se bloquea",
+  "libre.bloq.supuesto": "La rotación inicial de este planeta no se conoce: la de la base es un supuesto. El tiempo de bloqueo depende de ella y de la fricción de marea (k2/Q = {kq}), que es un valor genérico, no medido. Lo que sí está verificado es el cálculo: coincide con VPLanet en 0,05 %.",
+  "libre.bloq.medida": "La fricción de marea (k2/Q = {kq}) es un valor genérico, no medido para este planeta. El cálculo coincide con VPLanet en 0,05 %.",
+  "libre.bloq.cero": "El motor apaga la marea de este planeta a propósito: Mercurio está en una resonancia 3:2 (tres vueltas por cada dos órbitas) que el modelo no representa."
 }

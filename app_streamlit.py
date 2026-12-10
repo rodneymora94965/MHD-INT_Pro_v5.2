@@ -14,6 +14,38 @@ def _margen_escudo(mhi):
     st.caption(t("libre.mhi.margen", r=format(mhi["r_mp_mediana"], ".1f"), u=format(mhi["umbral_r_mp"], ".0f")))
     if mhi.get("cerca_umbral_escudo"):
         st.warning(t("libre.mhi.cerca"))
+
+
+def _fmt_anios(x):
+    if x == float("inf"):
+        return t("libre.bloq.nunca")
+    if x < 1e4:
+        return f"{x:,.0f}".replace(",", " ")
+    exp = int(f"{x:e}".split("e")[1]); sup = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+    return f"{x / 10 ** exp:.2g} × 10{str(exp).translate(sup)}"
+
+
+def _bloqueo_marea(resultado):
+    """Bloqueo por mareas (dic-2026): resultado de la simulación + tabla por rotación inicial, con supuestos a la vista."""
+    from bloqueo_marea import tabla_bloqueo, bloqueo_en_simulacion
+    st.markdown(t("libre.bloq.titulo"))
+    b = bloqueo_en_simulacion(resultado)
+    if b:
+        st.write(t("libre.bloq.si", t=_fmt_anios(b["t_anios"]), r=_fmt_anios(b["resolucion_anios"])))
+    else:
+        st.write(t("libre.bloq.no"))
+    tb = tabla_bloqueo(resultado.nombre_planeta)
+    st.caption(t("libre.bloq.tabla", p=format(tb["P_orb_dias"], ".2f")))
+    filas = []
+    for f in tb["filas"]:
+        inicio = t("libre.bloq.base", h=format(f["P0_horas"], ".1f")) if f["caso"] == "base" else f["caso"]
+        filas.append({t("libre.bloq.col.inicio"): inicio, t("libre.bloq.col.t"): _fmt_anios(f["t_bloqueo_anios"])})
+    st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
+    if tb["k2_sobre_q"] == 0:
+        st.caption(t("libre.bloq.cero"))
+        return
+    clave = "libre.bloq.medida" if tb["rotacion_medida"] else "libre.bloq.supuesto"
+    st.caption(t(clave, kq=format(tb["k2_sobre_q"], "g")))
 from habitabilidad import calcular_mhi, categoria_mhi
 from estilo_app import metric_categoria, calidad_mhi
 from mapa_mhi import generar_mapa_mhi
@@ -300,6 +332,7 @@ elif modo == "simulacion":
             m3.metric(t("libre.mhi.exc"), f"{mhi['e_promedio']:.4f}")
             m3.metric(t("libre.mhi.marea"), f"{mhi['q_promedio_w']:.2e} W")
             _margen_escudo(mhi)
+            _bloqueo_marea(resultado)
         # ====================================================================
 
         # ==================== NUEVO v4.2: estado térmico del núcleo ====================
@@ -599,6 +632,7 @@ elif modo == "sintetico":
                 cm2.metric(t("rep.mhi.escudo"), f"{mhi['escudo_mag_pct']:.1f}%")
                 cm3.metric(t("pdf.c.campo"), f"{mhi['campo_activo_pct']:.1f}%")
                 _margen_escudo(mhi)
+                _bloqueo_marea(resultado)
 
                 serie = resultado.serie
                 df_s = pd.DataFrame({"t_Gyr": serie.tiempos, "a_ua": serie.a_ua, "B_gauss": serie.B_p_gauss})

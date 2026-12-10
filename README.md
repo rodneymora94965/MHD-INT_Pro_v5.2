@@ -140,6 +140,12 @@ GitHub Actions.
   damping match VPLanet 2.5.36 (EqTide, CPL) within 0.04 % over 77,000 years
   (`verificacion/vplanet_io/`, rerun in CI). This checks that the tidal theory is
   implemented correctly, not that the model predicts the Solar System.
+- **Tidal locking:** the time for a planet to end up with the same face toward
+  its star (TRAPPIST-1 e from a 24 h rotation) matches VPLanet within 0.05%,
+  both with a closed formula using the engine's own torque and with the full
+  simulation (`verificacion/vplanet_bloqueo/`). The app shows the locking time
+  for several initial rotations, because no exoplanet's initial rotation is
+  known, and the tidal friction (k2/Q) is a generic value, not measured.
 - No exoplanet result has been validated quantitatively against observations.
 - The core thermal model is marked **EXPERIMENTAL** and is off by default.
 - Atmospheric escape is not coupled to the magnetic field strength: the MHI

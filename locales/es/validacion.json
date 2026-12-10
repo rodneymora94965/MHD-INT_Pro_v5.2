@@ -30,7 +30,7 @@
   "val.json.titulo": "Ver datos técnicos completos (JSON)",
   "val.json.caption": "Para revisión técnica o reportar un problema.",
   "val.vpl.titulo": "🔁 Verificación contra otro código: VPLanet",
-  "val.vpl.caption": "La marea de Io se comparó con VPLanet 2.5.36 (EqTide, modelo CPL), un código de investigación de uso libre (Barnes et al. 2020). Mismo caso en los dos: Io alrededor de Júpiter, k2/Q = 0,015, e = 0,0041, rotación síncrona. Se repite con verificacion/vplanet_io/verificar_io.py.",
+  "val.vpl.caption": "La marea se comparó con VPLanet 2.5.36 (EqTide, modelo CPL), un código de investigación de uso libre (Barnes et al. 2020), en dos casos: el calor de marea de Io alrededor de Júpiter (k2/Q = 0,015, e = 0,0041, rotación síncrona; verificacion/vplanet_io/) y el tiempo hasta el bloqueo de TRAPPIST-1 e desde una rotación de 24 h (verificacion/vplanet_bloqueo/).",
   "val.vpl.aviso": "Esto verifica que la teoría de mareas está bien programada, no que el modelo prediga el Sistema Solar: no cuenta como predicción independiente.",
   "val.vpl.col.magnitud": "Magnitud",
   "val.vpl.col.vplanet": "VPLanet",
@@ -47,5 +47,6 @@
   "val.mp.col.modelo": "Modelo (radios)",
   "val.mp.col.medido": "Medido (radios)",
   "val.mp.col.dif": "Diferencia con el típico",
-  "val.mp.col.aprueba": "¿Aprueba?"
+  "val.mp.col.aprueba": "¿Aprueba?",
+  "val.vpl.m.bloqueo_trappist1e": "Tiempo hasta el bloqueo, TRAPPIST-1 e"
 }

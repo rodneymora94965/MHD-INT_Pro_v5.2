@@ -44,5 +44,16 @@
   "libre.u.ua": "AU",
   "libre.ninguna": "(none)",
   "libre.mhi.margen": "Typical magnetopause: {r} planetary radii (shield threshold: {u}).",
-  "libre.mhi.cerca": "⚠️ It is close to the shield threshold: a 26% change in the magnetopause radius could raise or lower this planet's MHI by up to 40 points. Read its score with care."
+  "libre.mhi.cerca": "⚠️ It is close to the shield threshold: a 26% change in the magnetopause radius could raise or lower this planet's MHI by up to 40 points. Read its score with care.",
+  "libre.bloq.titulo": "#### 🔒 Tidal locking: does it always show the same face to its star?",
+  "libre.bloq.si": "In this simulation it ends up with the same face toward its star at about {t} years (series resolution: ±{r} years).",
+  "libre.bloq.no": "In this simulation it does not become locked.",
+  "libre.bloq.tabla": "Time to locking by initial rotation (formula with the same stellar tidal torque the engine uses; it leaves out moons, magnetic field and orbital changes; orbital period {p} days):",
+  "libre.bloq.col.inicio": "Initial rotation",
+  "libre.bloq.col.t": "Time to locking",
+  "libre.bloq.base": "database value ({h} h)",
+  "libre.bloq.nunca": "never",
+  "libre.bloq.supuesto": "This planet's initial rotation is not known: the database value is an assumption. The locking time depends on it and on the tidal friction (k2/Q = {kq}), which is a generic value, not measured. What is verified is the calculation: it matches VPLanet within 0.05%.",
+  "libre.bloq.medida": "The tidal friction (k2/Q = {kq}) is a generic value, not measured for this planet. The calculation matches VPLanet within 0.05%.",
+  "libre.bloq.cero": "The engine switches off this planet's tides on purpose: Mercury is in a 3:2 resonance (three spins per two orbits) that the model does not represent."
 }

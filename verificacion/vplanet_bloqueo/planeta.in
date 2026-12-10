@@ -1,0 +1,14 @@
+sName planeta
+saModules eqtide
+dMass 4.598444e24
+dRadius 5.86132e6
+dRadGyra 0.574456264653803
+dSemi 4.375737717975e9
+dEcc 1e-6
+dObliquity 0
+dRotPeriod 86400
+dK2 0.3
+dTidalQ 20
+dMaxLockDiff 0.001
+saTidePerts estrella
+saOutputOrder Time RotPer OrbPer SemiMajorAxis
