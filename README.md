@@ -146,6 +146,11 @@ GitHub Actions.
   simulation (`verificacion/vplanet_bloqueo/`). The app shows the locking time
   for several initial rotations, because no exoplanet's initial rotation is
   known, and the tidal friction (k2/Q) is a generic value, not measured.
+- **Habitable zone:** from Kopparapu et al. (2014), using each star's measured
+  temperature and luminosity (NASA Exoplanet Archive), not the engine's
+  mass-based estimate. For the Sun it gives the published limits (0.95-1.676 AU).
+  The app warns when the database semi-major axis differs from NASA's and when a
+  planet is duplicated, refuted, or not listed in the archive.
 - No exoplanet result has been validated quantitatively against observations.
 - The core thermal model is marked **EXPERIMENTAL** and is off by default.
 - Atmospheric escape is not coupled to the magnetic field strength: the MHI

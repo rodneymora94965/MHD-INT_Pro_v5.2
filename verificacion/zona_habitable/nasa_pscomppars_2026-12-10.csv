@@ -1,0 +1,37 @@
+pl_name,hostname,st_teff,st_lum,st_mass,st_spectype,pl_orbsmax,pl_insol,st_teff_reflink,st_lum_reflink
+55 Cnc e,55 Cnc,5172.00,-0.19695,0.905000,G8 V,0.0154400000,2657.8322,Bourrier et al. 2018,Knapp et al. 2020
+Barnard b,Barnard's star,3195.00,-2.44977,0.162000,M3.5-4 V,0.0229000000,6.7600,González Hernández et al. 2024,González Hernández et al. 2024
+CoRoT-7 b,CoRoT-7,5275.00,-0.28938,0.820000,G9 V,0.0170160000,1773.7952,Stassun et al. 2017,Haywood et al. 2014
+GJ 1132 b,GJ 1132,3229.00,-2.32148,0.194500,M4.5 V,0.0157000000,19.3000,Xue et al. 2024,Xue et al. 2024
+GJ 1214 b,GJ 1214,3101.00,-2.40894,0.182000,M4 V,0.0150500000,17.2000,Mahajan et al. 2024,Mahajan et al. 2024
+GJ 180 b,GJ 180,3371.00,-1.88606,0.430000,M3,0.0920000000,1.5359,Tuomi et al. 2014,Tuomi et al. 2014
+GJ 273 b,GJ 273,3382.00,-2.05552,0.290000,M3.5,0.0911010000,1.0600,Astudillo-Defru et al. 2017,Astudillo-Defru et al. 2017
+GJ 3293 b,GJ 3293,3466.00,-1.65758,0.420000,M2.5,0.1433900000,1.0700,Astudillo-Defru et al. 2017,Astudillo-Defru et al. 2017
+GJ 422 b,GJ 422,3323.00,-1.95861,0.350000,M3.5 V,0.1110000000,0.8928,Tuomi et al. 2014,Tuomi et al. 2014
+GJ 581 c,GJ 581,3500.00,-1.90781,0.295000,M3.0 V,0.0718000000,2.3985,von Stauffenberg et al. 2024,von Stauffenberg et al. 2024
+GJ 667 C c,GJ 667 C,3350.00,-1.86300,0.330000,M1.5 V,0.1250000000,0.8774,Anglada-Escude et al. 2013,Anglada-Escude et al. 2013
+GJ 832 b,GJ 832,3472.00,-1.58500,0.450000,,3.7000000000,0.0019,Xiao et al. 2023,Wittenmyer et al. 2014
+HD 189733 b,HD 189733,5052.00,-0.46119,0.790000,K2 V,0.0312600000,356.0000,Stassun et al. 2017,Barstow et al. 2017
+HD 209458 b,HD 209458,6091.00,0.23086,1.230000,G0 V,0.0470700000,587.0980,Stassun et al. 2017,Barstow et al. 2017
+HD 219134 b,HD 219134,4798.00,-0.56703,0.779000,K3 V,0.0375400000,176.2000,Bétrisey et al. 2026,Bétrisey et al. 2026
+HD 40307 g,HD 40307,4956.00,-0.63900,0.770000,K2.5 V,0.6000000000,0.6378,Tuomi et al. 2013,Tuomi et al. 2013
+K2-18 b,K2-18,3457.00,-1.59688,0.359000,M2.5 V,0.1429000000,1.0050,Sarkis et al. 2018,Benneke et al. 2019
+K2-18 c,K2-18,3457.00,-1.59688,0.359000,,0.0600000000,7.0278,Sarkis et al. 2018,Benneke et al. 2019
+K2-3 d,K2-3,3844.00,-1.23136,0.549000,M V,0.2014000000,1.4400,Diamond-Lowe et al. 2022,Diamond-Lowe et al. 2022
+Kepler-1649 c,Kepler-1649,3240.00,-2.28735,0.197700,,0.0649000000,0.7500,Vanderburg et al. 2020,Vanderburg et al. 2020
+Kepler-186 f,Kepler-186,3755.00,-1.26000,0.544000,M1,0.4320000000,0.3000,Torres et al. 2015,Torres et al. 2015
+Kepler-22 b,Kepler-22,5596.00,-0.19024,0.857000,G5 V,0.8120000000,1.0130,Bonomo et al. 2023,Q1-Q17 DR25 Supplemental KOI Table
+Kepler-442 b,Kepler-442,4402.00,-0.93200,0.609000,,0.4090000000,0.6600,Torres et al. 2015,Torres et al. 2015
+Kepler-452 b,Kepler-452,5757.00,0.08448,1.037000,G2,1.0460000000,1.1000,Jenkins et al. 2015,Q1-Q17 DR25 Supplemental KOI Table
+Kepler-62 f,Kepler-62,4925.00,-0.67800,0.690000,K2 V,0.7180000000,0.5000,Borucki et al. 2013,Borucki et al. 2013
+Kepler-69 c,Kepler-69,5638.00,-0.09700,0.810000,G4 V,0.6400000000,2.6870,Barclay et al. 2013,Barclay et al. 2013
+Proxima Cen b,Proxima Cen,2900.00,-2.82102,0.122100,M5.5 V,0.0484800000,0.6410,Suárez Mascareño et al. 2025,Suárez Mascareño et al. 2025
+TOI-700 d,TOI-700,3459.00,-1.63264,0.417000,M2.5 V,0.1642000000,0.8500,Gilbert et al. 2023,Kokori et al. 2023
+TRAPPIST-1 e,TRAPPIST-1,2566.00,-3.25727,0.089800,M8.0 V,0.0292500000,0.6460,Agol et al. 2021,Agol et al. 2021
+Teegarden's Star b,Teegarden's Star,3034.00,-3.14146,0.097000,M7.0 V,0.0259000000,1.0800,Dreizler et al. 2024,Dreizler et al. 2024
+Teegarden's Star c,Teegarden's Star,3034.00,-3.14146,0.097000,M7.0 V,0.0455000000,0.3500,Dreizler et al. 2024,Dreizler et al. 2024
+WASP-12 b,WASP-12,6265.00,0.59711,1.325000,,0.0234000000,8220.5840,Leonardi et al. 2024,Barstow et al. 2017
+WASP-17 b,WASP-17,6550.00,0.61272,2.280000,F4,0.0515000000,1292.1900,Stassun et al. 2017,Panek et al. 2023
+WASP-39 b,WASP-39,5485.00,-0.12792,0.913000,,0.0482800000,316.2690,Mancini et al. 2018,Panek et al. 2023
+Wolf 1061 c,Wolf 1061,3342.00,-1.99140,0.294000,M3.5,0.0890000000,1.3000,Astudillo-Defru et al. 2017,Astudillo-Defru et al. 2017
+tau Cet f,tau Cet,5310.00,-0.30539,0.783000,,1.3340000000,0.2782,Sousa et al. 2008,Sousa et al. 2008

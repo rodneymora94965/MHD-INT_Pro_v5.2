@@ -55,5 +55,22 @@
   "libre.bloq.nunca": "never",
   "libre.bloq.supuesto": "This planet's initial rotation is not known: the database value is an assumption. The locking time depends on it and on the tidal friction (k2/Q = {kq}), which is a generic value, not measured. What is verified is the calculation: it matches VPLanet within 0.05%.",
   "libre.bloq.medida": "The tidal friction (k2/Q = {kq}) is a generic value, not measured for this planet. The calculation matches VPLanet within 0.05%.",
-  "libre.bloq.cero": "The engine switches off this planet's tides on purpose: Mercury is in a 3:2 resonance (three spins per two orbits) that the model does not represent."
+  "libre.bloq.cero": "The engine switches off this planet's tides on purpose: Mercury is in a 3:2 resonance (three spins per two orbits) that the model does not represent.",
+  "libre.zh.titulo": "#### 🌍 Habitable zone (Kopparapu et al. 2014)",
+  "libre.zh.clase.conservadora": "inside the conservative habitable zone",
+  "libre.zh.clase.optimista": "inside the optimistic habitable zone, but outside the conservative one",
+  "libre.zh.clase.caliente": "closer to the star than the habitable zone (too hot)",
+  "libre.zh.clase.fria": "farther from the star than the habitable zone (too cold)",
+  "libre.zh.resultado": "With the simulation's semi-major axis ({a} AU) it receives {s} times the flux Earth receives: **{clase}**.",
+  "libre.zh.bordes": "Conservative zone: {ci} to {ce} AU · optimistic zone: {oi} to {oe} AU.",
+  "libre.zh.semieje": "⚠️ The database semi-major axis ({a} AU) does not match the NASA Exoplanet Archive ({an} AU, {d} difference). With NASA's value it would be **{clase}**. The simulation uses the database value; it is pending review.",
+  "libre.zh.dato.planeta_distinto": "⚠️ Data: this database planet is the 2018 candidate (about 233 days), which later studies refuted. The Barnard b confirmed in 2024 is a different planet, much closer to the star.",
+  "libre.zh.dato.duplicado": "⚠️ Data: this planet appears twice in the database under another name ({n} in the NASA archive).",
+  "libre.zh.dato.no_listado": "⚠️ Data: this planet is not listed in the NASA Exoplanet Archive (query of 10 Dec 2026); its existence is in doubt.",
+  "libre.zh.no_rocoso": "This planet is not rocky. Kopparapu's model is for rocky planets with water: being in the zone does not mean it has a habitable surface.",
+  "libre.zh.masa": "The planet's mass ({m} M⊕) is outside the model's range (0.1 to 5 M⊕); the inner edge of the nearest end is used.",
+  "libre.zh.teff": "The star's temperature ({t} K) is outside the model's range (2600 to 7200 K); the result is an extrapolation.",
+  "libre.zh.fuente": "Star: {teff} K and {L} solar luminosities, measured ({rt}; {rl}), taken from the NASA Exoplanet Archive. They are not the engine's, which estimates luminosity from mass.",
+  "libre.zh.sin_datos": "There is no measured temperature or luminosity for this star, so its habitable zone is not computed.",
+  "libre.zh.fuente_sol": "Sun: 5772 K and 1 solar luminosity (IAU 2015 nominal values, Resolution B3)."
 }

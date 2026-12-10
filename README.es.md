@@ -84,6 +84,11 @@ hacia su estrella (TRAPPIST-1 e desde una rotación de 24 h) coincide con VPLane
 simulación completa (`verificacion/vplanet_bloqueo/`). La app muestra el tiempo
 para varias rotaciones iniciales, porque la de ningún exoplaneta se conoce, y la
 fricción de marea (k2/Q) es un valor genérico, no medido.
+**Zona habitable:** según Kopparapu et al. (2014), con la temperatura y la
+luminosidad medidas de cada estrella (NASA Exoplanet Archive), no con la que el
+motor estima por masa. Con el Sol da los límites publicados (0,95-1,676 UA). La
+app avisa cuando el semieje de la base no coincide con el de la NASA y cuando un
+planeta está repetido, fue refutado o no figura en el archivo.
 Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo
 térmico del núcleo está marcado como **EXPERIMENTAL**. El escape atmosférico
 no está acoplado a la intensidad del campo magnético: el MHI no debe leerse

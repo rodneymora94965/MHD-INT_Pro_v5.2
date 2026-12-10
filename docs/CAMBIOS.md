@@ -17,6 +17,16 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Zona habitable (10-dic-2026):** nuevo `zona_habitable.py` con Kopparapu
+  et al. 2014 (bordes conservador y optimista; el interno depende de la masa del
+  planeta). No toca la simulación ni el MHI. Usa Teff y L medidas del NASA
+  Exoplanet Archive, con referencia por estrella, en vez de la luminosidad que
+  el motor estima por masa (error de −54 % a +154 %). Comprobado con el Sol
+  (0,95-1,676 UA, lo publicado) y con la dependencia de masa del resumen del
+  artículo. La app avisa cuando el semieje de la base difiere del de la NASA y
+  señala duplicados, el Barnard b refutado y planetas que no figuran en el
+  archivo; la base NO se corrigió (decisión pendiente, cambia resultados
+  publicados). Pruebas nuevas: `tests/test_zona_habitable.py`.
 - **Bloqueo por mareas (10-dic-2026):** nuevo `bloqueo_marea.py`, sin física
   nueva: usa el mismo torque de marea estelar del motor (Hut 1981, CPL de
   magnitud fija) y su misma regla de bloqueo. Da el tiempo hasta el bloqueo con

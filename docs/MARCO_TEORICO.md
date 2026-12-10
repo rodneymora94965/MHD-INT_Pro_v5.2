@@ -647,6 +647,38 @@ No se resuelve en v4.1; documentado para futura decisión de modelado.
     decaimiento con interruptor de dínamo (§4.4) o un balance térmico
     de primer orden (§4.5).
 
+## 8.4 Zona habitable (dic-2026, `zona_habitable.py`)
+
+Cálculo aparte, fuera de la simulación (no cambia ninguna serie ni el MHI).
+Kopparapu et al. (2014), Tabla 1:
+
+    S_eff = S0 + a·T + b·T² + c·T³ + d·T⁴,   T = Teff − 5780 K
+    d = (L / S_eff)^0,5  UA          (válido para 2600 ≤ Teff ≤ 7200 K)
+
+  - Conservadora: entre el invernadero desbocado (0,1 / 1 / 5 M⊕; entre
+    esas masas se interpola en log10 M, elección nuestra) y el máximo
+    invernadero. Optimista: entre Venus reciente y Marte temprano.
+  - Comprobación: con el Sol da 0,95-1,676 UA (conservadora) y 0,75-1,77 UA
+    (optimista), los valores publicados; a 0,1 y 5 M⊕ el borde interno
+    cambia −10 % y +7 % en flujo, como dice el resumen del artículo.
+  - Teff y L de cada estrella son MEDIDAS, con referencia, del NASA
+    Exoplanet Archive (pscomppars, 10-dic-2026; copia en
+    `verificacion/zona_habitable/`). No se usa `estimar_L_estrella()`: con
+    la masa la luminosidad se equivoca de −54 % a +154 % según la estrella.
+  - El semieje es el de la base. Si difiere más de 5 % del de la NASA se
+    muestra también la clasificación con el de la NASA. Hallazgos que
+    quedan pendientes de decidir (cambian simulaciones publicadas):
+    semiejes de HD 40307 g, K2-3 d, GJ 180 b, GJ 422 b, Kepler-186 f y
+    Kepler-1649 c; duplicados Luyten_b (= GJ 273 b) y EPIC_201912552b
+    (= K2-18 b, con datos distintos); Barnard_b es el candidato refutado de
+    2018; Gliese 832 c, Tau Ceti e y HD 85512 b no figuran en el archivo.
+  - Chequeo cruzado: L/a² con datos de la NASA coincide con la insolación
+    publicada dentro de 10 % en 28 de 36 planetas; las diferencias vienen de
+    que la tabla compuesta mezcla referencias (p. ej. Kepler-1649 c: 1,23
+    contra 0,75 S⊕).
+  - Límite: Kopparapu describe planetas rocosos con agua; en gigantes y
+    subneptunos la posición se informa, pero no implica superficie habitable.
+
 =============================================================================
 9. RESUMEN DEL MODELO ACOPLADO (v4.1)
 =============================================================================
@@ -688,6 +720,9 @@ Implementado en `MotorMHD._paso_temporal()` y funciones Numba en
 =============================================================================
 REFERENCIAS CLAVE
 =============================================================================
+
+Kopparapu, R.K. et al. (2014). Habitable zones around main-sequence stars:
+dependence on planetary mass. ApJL, 787, L29. — Zona habitable (§8.4).
 
 Darwin, G.H. (1879). On the bodily tides of viscous and semi-elastic
 spheroids. Phil. Trans. R. Soc. Lond.

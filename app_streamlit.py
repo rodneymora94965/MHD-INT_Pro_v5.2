@@ -46,6 +46,45 @@ def _bloqueo_marea(resultado):
         return
     clave = "libre.bloq.medida" if tb["rotacion_medida"] else "libre.bloq.supuesto"
     st.caption(t(clave, kq=format(tb["k2_sobre_q"], "g")))
+
+
+def _fmt_flujo(s):
+    return format(s, ".2f") if s < 100 else format(s, ",.0f")
+
+
+def _zona_habitable(resultado):
+    """Zona habitable de Kopparapu et al. 2014 con Teff y L medidas (dic-2026); avisa los problemas de datos."""
+    from zona_habitable import zona_habitable_planeta
+    st.markdown(t("libre.zh.titulo"))
+    try:
+        zh = zona_habitable_planeta(resultado.nombre_planeta)
+    except KeyError:
+        zh = None
+    if zh is None:
+        st.caption(t("libre.zh.sin_datos"))
+        return
+    ua = zh["limites"]["UA"]
+    st.write(t("libre.zh.resultado", a=format(zh["a_base_ua"], ".4g"), s=_fmt_flujo(zh["S_base"]),
+               clase=t("libre.zh.clase." + zh["clase"])))
+    st.caption(t("libre.zh.bordes", ci=format(ua["conservador_interno"], ".3g"), ce=format(ua["conservador_externo"], ".3g"),
+                 oi=format(ua["optimista_interno"], ".3g"), oe=format(ua["optimista_externo"], ".3g")))
+    if zh["aviso_datos"]:
+        n = zh["nasa"]["nasa"] if zh["nasa"] else ""
+        st.warning(t("libre.zh.dato." + zh["aviso_datos"], n=n))
+    if zh["difiere_semieje"] and zh["aviso_datos"] != "planeta_distinto":
+        st.warning(t("libre.zh.semieje", a=format(zh["a_base_ua"], ".4g"), an=format(zh["nasa"]["a_ua"], ".4g"),
+                     d=format(zh["dif_semieje"], "+.0%"), clase=t("libre.zh.clase." + zh["clase_nasa"])))
+    if not zh["rocoso"]:
+        st.caption(t("libre.zh.no_rocoso"))
+    if zh["limites"]["masa_fuera_de_rango"] and zh["rocoso"]:
+        st.caption(t("libre.zh.masa", m=format(zh["masa_tierras"], ".2g")))
+    if zh["limites"]["teff_fuera_de_rango"]:
+        st.caption(t("libre.zh.teff", t=format(zh["estrella"]["teff"], ".0f")))
+    e = zh["estrella"]
+    if e["nasa"] == "Sol":
+        st.caption(t("libre.zh.fuente_sol"))
+        return
+    st.caption(t("libre.zh.fuente", teff=format(e["teff"], ".0f"), L=format(e["L"], ".3g"), rt=e["ref_teff"], rl=e["ref_L"]))
 from habitabilidad import calcular_mhi, categoria_mhi
 from estilo_app import metric_categoria, calidad_mhi
 from mapa_mhi import generar_mapa_mhi
@@ -333,6 +372,7 @@ elif modo == "simulacion":
             m3.metric(t("libre.mhi.marea"), f"{mhi['q_promedio_w']:.2e} W")
             _margen_escudo(mhi)
             _bloqueo_marea(resultado)
+            _zona_habitable(resultado)
         # ====================================================================
 
         # ==================== NUEVO v4.2: estado térmico del núcleo ====================
@@ -633,6 +673,7 @@ elif modo == "sintetico":
                 cm3.metric(t("pdf.c.campo"), f"{mhi['campo_activo_pct']:.1f}%")
                 _margen_escudo(mhi)
                 _bloqueo_marea(resultado)
+                _zona_habitable(resultado)
 
                 serie = resultado.serie
                 df_s = pd.DataFrame({"t_Gyr": serie.tiempos, "a_ua": serie.a_ua, "B_gauss": serie.B_p_gauss})
