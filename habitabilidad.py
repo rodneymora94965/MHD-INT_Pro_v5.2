@@ -31,6 +31,9 @@ PESO_CAMPO = 0.30
 PESO_MAREA = 0.10
 
 UMBRAL_B_CAMPO_ACTIVO_GAUSS = 0.3
+# Margen de sensibilidad del escudo: 4**(1/6) ~ 1,26, el factor que cambiaría el radio de la
+# magnetopausa si se usara la compresión f = 2 de los libros (ver validacion.py y docs/CAMBIOS.md).
+FACTOR_SENSIBILIDAD_R_MP = 4 ** (1 / 6)
 
 
 def _validar_resultado(resultado: ResultadoSimulacion):
@@ -49,6 +52,15 @@ def calcular_mhi(resultado: ResultadoSimulacion) -> dict:
 
     r_mp = np.array(serie.R_m_norm)
     tiempo_protegido = float(np.mean(r_mp >= UMBRAL_R_MP_PROTEGIDO) * 100.0)
+    # NUEVO dic-2026: margen al umbral del escudo. El término escudo es un escalón
+    # (R_m >= 5 R_p o no): un planeta con la magnetopausa cerca de 5 radios puede
+    # cambiar ~40 puntos de MHI con un cambio de ~26 % en el radio (medido al
+    # evaluar el factor de compresión f = 2 en los 47 planetas). Se informa la
+    # mediana (sin el valor de relleno inicial) y si está dentro de ese margen.
+    r_mp_util = r_mp[1:] if len(r_mp) > 1 else r_mp
+    r_mp_mediana = float(np.median(r_mp_util))
+    cerca_umbral = bool(UMBRAL_R_MP_PROTEGIDO / FACTOR_SENSIBILIDAD_R_MP <= r_mp_mediana
+                        <= UMBRAL_R_MP_PROTEGIDO * FACTOR_SENSIBILIDAD_R_MP)
 
     e_arr = np.array(serie.e) if serie.e else np.array([resultado.e_inicial])
     e_promedio = float(np.mean(e_arr))
@@ -118,6 +130,9 @@ def calcular_mhi(resultado: ResultadoSimulacion) -> dict:
         "estabilidad_orb": score_orbital,
         "campo_activo_pct": tiempo_campo_activo,
         "score_marea": score_marea,
+        "r_mp_mediana": r_mp_mediana,
+        "umbral_r_mp": UMBRAL_R_MP_PROTEGIDO,
+        "cerca_umbral_escudo": cerca_umbral,
         "e_promedio": e_promedio,
         "q_promedio_w": q_promedio,
         "se_estrello": resultado.se_estrello,

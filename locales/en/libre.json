@@ -42,5 +42,7 @@
   "libre.mapa.estrellados": "💥 Crashed: {e} / {n} combinations ({pct}%)",
   "libre.sens.fallidas": "{n} of {m} runs did not give a valid result (see the 'error' column).",
   "libre.u.ua": "AU",
-  "libre.ninguna": "(none)"
+  "libre.ninguna": "(none)",
+  "libre.mhi.margen": "Typical magnetopause: {r} planetary radii (shield threshold: {u}).",
+  "libre.mhi.cerca": "⚠️ It is close to the shield threshold: a 26% change in the magnetopause radius could raise or lower this planet's MHI by up to 40 points. Read its score with care."
 }

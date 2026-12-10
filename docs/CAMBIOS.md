@@ -17,6 +17,16 @@ del proyecto de no presentar precisión sin sustento verificable.
   la pantalla se llama «Prueba de consistencia» y dice que hay 0
   predicciones independientes. No cambia ningún cálculo del motor. Prueba
   nueva: `test_tipos_de_prueba_entrada_y_prediccion`.
+- **Margen al umbral del escudo del MHI (10-dic-2026):** al medir el factor de
+  compresión f = 2 en los 47 planetas (sube el radio de la magnetopausa 26 %)
+  se vio que el término escudo del MHI es un escalón en 5 R_p: 40 planetas no
+  cambian, pero 6 exoplanetas con la magnetopausa entre 4 y 5 radios (K2-18 b,
+  K2-18 c, HD 40307 g, HD 85512 b, K2-3 d y Barnard b) saltarían de 56 a 93-99
+  puntos. Decisión: NO aplicar f = 2 (cambiaría cifras publicadas sin una mejora
+  concluyente en la validación) y mostrar la sensibilidad: `calcular_mhi()`
+  devuelve `r_mp_mediana`, `umbral_r_mp` y `cerca_umbral_escudo`, y la app
+  muestra la magnetopausa típica y un aviso para esos planetas. No cambia
+  ningún puntaje. Pruebas nuevas: `tests/test_mhi_margen.py`.
 - **Primeras predicciones independientes: magnetopausa (10-dic-2026):** se
   compara el radio de la magnetopausa que el motor YA calcula (R_m_norm, el
   que usan el MHI, el detector de eventos y el Mapa MHI) con el tamaño de la

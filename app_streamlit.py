@@ -7,6 +7,13 @@ from engine import simular_planeta, UA, M_SOL, R_TIERRA
 from database import PLANETAS
 from sensibilidad_runner import analisis_sensibilidad, analisis_sensibilidad_extendido
 from validacion_ui import render_validacion
+
+
+def _margen_escudo(mhi):
+    """Muestra la magnetopausa típica frente al umbral del escudo y avisa si el MHI es sensible (dic-2026)."""
+    st.caption(t("libre.mhi.margen", r=format(mhi["r_mp_mediana"], ".1f"), u=format(mhi["umbral_r_mp"], ".0f")))
+    if mhi.get("cerca_umbral_escudo"):
+        st.warning(t("libre.mhi.cerca"))
 from habitabilidad import calcular_mhi, categoria_mhi
 from estilo_app import metric_categoria, calidad_mhi
 from mapa_mhi import generar_mapa_mhi
@@ -292,6 +299,7 @@ elif modo == "simulacion":
             m2.metric(t("rep.mhi.dinamo"), t("pdf.del_tiempo", v=format(mhi['campo_activo_pct'], ".1f")))
             m3.metric(t("libre.mhi.exc"), f"{mhi['e_promedio']:.4f}")
             m3.metric(t("libre.mhi.marea"), f"{mhi['q_promedio_w']:.2e} W")
+            _margen_escudo(mhi)
         # ====================================================================
 
         # ==================== NUEVO v4.2: estado térmico del núcleo ====================
@@ -590,6 +598,7 @@ elif modo == "sintetico":
                 metric_categoria(cm1, "MHI Total", f"{mhi['mhi_total']:.1f} / 100", categoria_visible(mhi['mhi_total']), calidad_mhi(mhi['mhi_total']))
                 cm2.metric(t("rep.mhi.escudo"), f"{mhi['escudo_mag_pct']:.1f}%")
                 cm3.metric(t("pdf.c.campo"), f"{mhi['campo_activo_pct']:.1f}%")
+                _margen_escudo(mhi)
 
                 serie = resultado.serie
                 df_s = pd.DataFrame({"t_Gyr": serie.tiempos, "a_ua": serie.a_ua, "B_gauss": serie.B_p_gauss})

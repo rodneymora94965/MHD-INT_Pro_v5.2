@@ -42,5 +42,7 @@
   "libre.mapa.estrellados": "💥 Se estrellaron: {e} / {n} combinaciones ({pct}%)",
   "libre.sens.fallidas": "{n} de {m} corridas no dieron resultado válido (ver columna 'error').",
   "libre.u.ua": "UA",
-  "libre.ninguna": "(ninguna)"
+  "libre.ninguna": "(ninguna)",
+  "libre.mhi.margen": "Magnetopausa típica: {r} radios del planeta (umbral del escudo: {u}).",
+  "libre.mhi.cerca": "⚠️ Está cerca del umbral del escudo: con un cambio de 26 % en el radio de la magnetopausa este planeta podría ganar o perder hasta 40 puntos de MHI. Leé su puntaje con cuidado."
 }

@@ -70,6 +70,9 @@ criterio fijado antes (dentro del rango medido o a menos de 30 % del típico),
 **aprueban 4 de 6**: Mercurio, Tierra, Urano y Neptuno. Fallan Júpiter (35 frente
 a 63–93 radios) y Saturno (16 frente a 22–27), donde la fórmula subestima, como
 advierte la misma fuente.
+El término «escudo» del MHI es un escalón en 5 radios: los planetas con la
+magnetopausa cerca de ese valor (hoy 6 exoplanetas, entre ellos K2-18 b) pueden
+cambiar hasta 40 puntos con un cambio de 26 % en el radio; la app lo avisa.
 **Verificación contra otro código:** el calor de marea de Io y el amortiguamiento
 de su excentricidad coinciden con VPLanet 2.5.36 (EqTide, CPL) en 0,04 % o menos
 durante 77 mil años (`verificacion/vplanet_io/`, se corre en cada cambio). Eso

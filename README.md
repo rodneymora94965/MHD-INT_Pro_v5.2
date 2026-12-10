@@ -133,6 +133,9 @@ GitHub Actions.
   30% of the typical value), **4 of 6 pass**: Mercury, Earth, Uranus and Neptune.
   Jupiter (35 vs 63–93 radii) and Saturn (16 vs 22–27) fail: the pressure-balance
   formula underestimates there, as the same source warns.
+- The MHI "shield" term is a step at 5 planetary radii: planets whose
+  magnetopause sits near that value (6 exoplanets today, including K2-18 b) can
+  move by up to 40 points with a 26% change in the radius; the app flags them.
 - **Verification against another code:** Io's tidal heating and eccentricity
   damping match VPLanet 2.5.36 (EqTide, CPL) within 0.04 % over 77,000 years
   (`verificacion/vplanet_io/`, rerun in CI). This checks that the tidal theory is
