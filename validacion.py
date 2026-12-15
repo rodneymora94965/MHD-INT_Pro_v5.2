@@ -202,6 +202,51 @@ def calibracion_tierra_luna() -> list:
     ] + [{"magnitud": "lod_detalle", "luna": round(lod_luna, 2), "sol": round(lod_sol, 2)}]
 
 
+# ============================================================================
+# ESCAPE POR VIENTO ESTELAR (Gunell et al. 2018), dic-2026
+# El módulo escape_viento_estelar.py NO está conectado al motor ni al MHI: se
+# muestra solo aquí. Las tasas de hoy de Venus, la Tierra y Marte son
+# CALIBRACIÓN (el modelo se armó para reproducirlas). La Tierra sin campo y la
+# posición del pico de las cúspides son VERIFICACIÓN de que reproducimos el
+# artículo. NO se muestra la curva completa: el salto al magnetizarse cae en
+# otro momento magnético que en la Fig. 2a del artículo (consulta enviada al
+# autor, 15-dic-2026); ver la nota en escape_viento_estelar.py.
+# ============================================================================
+ESCAPE_TEXTO_KG_S = {               # tasas de hoy citadas en el texto del artículo
+    ("Venus", "alta"): 0.5, ("Tierra", "alta"): 1.4,
+    ("Marte", "baja"): 0.7, ("Marte", "alta"): 2.1,
+}
+ESCAPE_TIERRA_SIN_CAMPO_FIG2A = 1.14  # kg/s, leído de la Fig. 2a (meseta sin campo)
+ESCAPE_PICO_CUSPIDES_TEXTO = 2.5e24   # A m^2, texto del artículo
+FUENTE_ESCAPE = ("Gunell et al. 2018, Astronomy & Astrophysics 614, L3 "
+                 "(doi:10.1051/0004-6361/201832934), Apéndice A, Tabla A.1 y Fig. 2a")
+M_TIERRA_HOY = 7.77e22               # A m^2, Tabla A.1
+M_SIN_CAMPO = 1e18
+
+
+def calibracion_escape() -> list:
+    """Tasas de escape del módulo contra el artículo: hoy (calibración), Tierra sin campo y
+    posición del pico de las cúspides (verificación)."""
+    import numpy as np
+    from escape_viento_estelar import tasas_escape
+
+    def fila(caso, modelo, real, tipo, dec=2):
+        return {"caso": caso, "modelo": float(f"{modelo:.{dec + 1}g}"), "real": real,
+                "error_relativo_pct": round((modelo / real - 1) * 100, 1), "tipo": tipo}
+    filas = []
+    for (planeta, recomb), real in ESCAPE_TEXTO_KG_S.items():
+        m = M_TIERRA_HOY if planeta == "Tierra" else M_SIN_CAMPO
+        filas.append(fila(f"{planeta}_{recomb}", tasas_escape(planeta, m, recomb)["masa_kg_s"],
+                          real, "calibracion"))
+    filas.append(fila("Tierra_sin_campo", tasas_escape("Tierra", M_SIN_CAMPO)["masa_kg_s"],
+                      ESCAPE_TIERRA_SIN_CAMPO_FIG2A, "verificacion"))
+    momentos = np.logspace(23, 26, 121)
+    kg = [tasas_escape("Tierra", float(m))["masa_kg_s"] for m in momentos]
+    filas.append(fila("pico_cuspides", float(momentos[int(np.argmax(kg))]),
+                      ESCAPE_PICO_CUSPIDES_TEXTO, "verificacion"))
+    return filas
+
+
 def valores_iniciales(nombre: str) -> dict:
     """Valores de entrada (database.py) en las mismas unidades que DATOS_REALES."""
     from database import PLANETAS

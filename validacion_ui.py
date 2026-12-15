@@ -11,7 +11,8 @@ import streamlit as st
 import pandas as pd
 
 from validacion import (validar_todos, resumen_tipos, VERIFICACION_VPLANET, validar_magnetopausa, FUENTE_MAGNETOPAUSA,
-                        calibracion_tierra_luna, FUENTES_TIERRA_LUNA)
+                        calibracion_tierra_luna, FUENTES_TIERRA_LUNA,
+                        calibracion_escape, FUENTE_ESCAPE)
 from i18n import t
 
 _METRICAS = {
@@ -84,6 +85,7 @@ def render_validacion():
 
         _render_magnetopausa(mp)
         _render_calibracion()
+        _render_escape()
         _render_vplanet()
 
         with st.expander(t("val.json.titulo")):
@@ -108,6 +110,22 @@ def _render_calibracion():
     st.dataframe(pd.DataFrame(tabla), hide_index=True, use_container_width=True)
     st.caption(t("val.cal.detalle", luna=format(detalle["luna"], "g"), sol=format(detalle["sol"], "g")))
     st.info(t("val.cal.aviso"))
+
+
+def _render_escape():
+    """Escape por viento estelar (Gunell et al. 2018): calibración y verificación, fuera del motor (dic-2026)."""
+    st.markdown("---")
+    st.markdown("#### " + t("val.esc.titulo"))
+    st.caption(t("val.esc.caption", fuente=FUENTE_ESCAPE))
+    tabla = [{
+        t("val.esc.col.caso"): t("val.esc.c." + f["caso"]),
+        t("val.esc.col.modelo"): f"{f['modelo']:g}",
+        t("val.esc.col.real"): f"{f['real']:g}",
+        t("val.esc.col.dif"): f"{f['error_relativo_pct']:+g} %",
+        t("val.esc.col.tipo"): t("val.esc.tipo." + f["tipo"]),
+    } for f in calibracion_escape()]
+    st.dataframe(pd.DataFrame(tabla), hide_index=True, use_container_width=True)
+    st.info(t("val.esc.aviso"))
 
 
 def _render_vplanet():

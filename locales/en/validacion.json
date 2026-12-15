@@ -62,5 +62,21 @@
   "val.cal.tipo.calibracion": "calibration",
   "val.cal.tipo.limite": "model limitation",
   "val.cal.detalle": "Of the length-of-day increase, {luna} ms/century comes from the lunar tide and {sol} from the solar tide.",
-  "val.cal.aviso": "The real day lengthens less (1.78 ms/century) than tides alone would give, because the Earth is still readjusting after the last ice age melted (post-glacial rebound) and because of core-mantle coupling. The engine only has the tidal part, so it gives 30% more than observed."
+  "val.cal.aviso": "The real day lengthens less (1.78 ms/century) than tides alone would give, because the Earth is still readjusting after the last ice age melted (post-glacial rebound) and because of core-mantle coupling. The engine only has the tidal part, so it gives 30% more than observed.",
+  "val.esc.titulo": "💨 Atmospheric escape driven by the solar wind (Gunell et al. 2018)",
+  "val.esc.caption": "Module for ion and atom escape as a function of the planet's magnetic moment, implemented following the paper's appendix. It is NOT yet connected to the engine or the MHI: it is shown only here. Present-day rates are calibration, because the paper built its model to reproduce them. The unmagnetised Earth and the position of the cusp peak check that we reproduce the paper. Source: {fuente}.",
+  "val.esc.col.caso": "Case",
+  "val.esc.col.modelo": "Module",
+  "val.esc.col.real": "Paper",
+  "val.esc.col.dif": "Difference",
+  "val.esc.col.tipo": "Type",
+  "val.esc.c.Venus_alta": "Venus today (kg/s)",
+  "val.esc.c.Tierra_alta": "Earth today (kg/s)",
+  "val.esc.c.Marte_baja": "Mars today, low estimate (kg/s)",
+  "val.esc.c.Marte_alta": "Mars today, high estimate (kg/s)",
+  "val.esc.c.Tierra_sin_campo": "Earth without a magnetic field (kg/s)",
+  "val.esc.c.pico_cuspides": "Magnetic moment of the cusp peak (A m²)",
+  "val.esc.tipo.calibracion": "calibration",
+  "val.esc.tipo.verificacion": "reproduces the paper",
+  "val.esc.aviso": "The paper's conclusion: a magnetic field changes HOW a planet loses its air, not necessarily HOW MUCH. Without a field, Earth would lose 1.15 kg/s; with today's field it loses 1.44 kg/s, because air escapes through the polar caps and cusps. Limits: valid for today's Sun and for planets like Venus, Earth and Mars. We do not show the full curve yet: right where a planet starts to be magnetised, our calculation places the jump at a different magnetic moment than the paper's figure, and we have asked the author."
 }
