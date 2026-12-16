@@ -208,9 +208,9 @@ def calibracion_tierra_luna() -> list:
 # muestra solo aquí. Las tasas de hoy de Venus, la Tierra y Marte son
 # CALIBRACIÓN (el modelo se armó para reproducirlas). La Tierra sin campo y la
 # posición del pico de las cúspides son VERIFICACIÓN de que reproducimos el
-# artículo. NO se muestra la curva completa: el salto al magnetizarse cae en
-# otro momento magnético que en la Fig. 2a del artículo (consulta enviada al
-# autor, 15-dic-2026); ver la nota en escape_viento_estelar.py.
+# artículo. Desde el 16-dic-2026 el módulo sigue el código del autor y el salto
+# al magnetizarse cae donde lo muestra la Fig. 2a; ver la nota en
+# escape_viento_estelar.py.
 # ============================================================================
 ESCAPE_TEXTO_KG_S = {               # tasas de hoy citadas en el texto del artículo
     ("Venus", "alta"): 0.5, ("Tierra", "alta"): 1.4,

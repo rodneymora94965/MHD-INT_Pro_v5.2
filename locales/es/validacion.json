@@ -64,7 +64,7 @@
   "val.cal.detalle": "Del alargamiento del día, {luna} ms/siglo vienen de la marea de la Luna y {sol} de la del Sol.",
   "val.cal.aviso": "El día real se alarga menos (1,78 ms/siglo) que lo que dan las mareas solas porque la Tierra todavía se reacomoda tras el deshielo de la última glaciación (rebote posglacial) y por el acople entre el núcleo y el manto. El motor solo tiene la parte de mareas, así que da un 30 % más que lo observado.",
   "val.esc.titulo": "💨 Escape de la atmósfera por el viento solar (Gunell et al. 2018)",
-  "val.esc.caption": "Módulo de escape de iones y átomos según el momento magnético del planeta, programado siguiendo el apéndice del artículo. Todavía NO está conectado al motor ni al MHI: se muestra solo aquí. Las tasas de hoy son calibración, porque el artículo armó su modelo para reproducirlas. La Tierra sin campo y la posición del pico de las cúspides comprueban que reproducimos el artículo. Fuente: {fuente}.",
+  "val.esc.caption": "Módulo de escape de iones y átomos según el momento magnético del planeta, programado siguiendo el apéndice del artículo y el código con el que el autor (H. Gunell) hizo sus figuras. Todavía NO está conectado al motor ni al MHI: se muestra solo aquí. Las tasas de hoy son calibración, porque el artículo armó su modelo para reproducirlas. La Tierra sin campo y la posición del pico de las cúspides comprueban que reproducimos el artículo. Fuente: {fuente}.",
   "val.esc.col.caso": "Caso",
   "val.esc.col.modelo": "Módulo",
   "val.esc.col.real": "Artículo",
@@ -78,5 +78,5 @@
   "val.esc.c.pico_cuspides": "Momento magnético del pico de las cúspides (A m²)",
   "val.esc.tipo.calibracion": "calibración",
   "val.esc.tipo.verificacion": "verifica el artículo",
-  "val.esc.aviso": "Conclusión del artículo: el campo magnético cambia CÓMO pierde aire un planeta, no necesariamente CUÁNTO. Sin campo, la Tierra perdería 1,15 kg/s; con su campo de hoy pierde 1,44 kg/s, porque el aire escapa por los polos y las cúspides. Límites: vale para el Sol de hoy y planetas como Venus, la Tierra y Marte. No mostramos todavía la curva completa: justo cuando un planeta empieza a tener campo, nuestro cálculo pone el salto en otro momento magnético que la figura del artículo, y lo consultamos con el autor."
+  "val.esc.aviso": "Conclusión del artículo: el campo magnético cambia CÓMO pierde aire un planeta, no necesariamente CUÁNTO. Sin campo, la Tierra perdería 1,14 kg/s; con su campo de hoy pierde 1,44 kg/s, porque el aire escapa por los polos y las cúspides. Límites: vale para el Sol de hoy y planetas como Venus, la Tierra y Marte. Todavía no mostramos la curva completa en esta pantalla."
 }
