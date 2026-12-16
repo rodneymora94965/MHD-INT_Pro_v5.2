@@ -78,5 +78,13 @@
   "val.esc.c.pico_cuspides": "Momento magnético del pico de las cúspides (A m²)",
   "val.esc.tipo.calibracion": "calibración",
   "val.esc.tipo.verificacion": "verifica el artículo",
-  "val.esc.aviso": "Conclusión del artículo: el campo magnético cambia CÓMO pierde aire un planeta, no necesariamente CUÁNTO. Sin campo, la Tierra perdería 1,14 kg/s; con su campo de hoy pierde 1,44 kg/s, porque el aire escapa por los polos y las cúspides. Límites: vale para el Sol de hoy y planetas como Venus, la Tierra y Marte. Todavía no mostramos la curva completa en esta pantalla."
+  "val.esc.aviso": "Conclusión del artículo: el campo magnético cambia CÓMO pierde aire un planeta, no necesariamente CUÁNTO. Sin campo, la Tierra perdería 1,14 kg/s; con su campo de hoy pierde 1,44 kg/s, porque el aire escapa por los polos y las cúspides. Límites: vale para el Sol de hoy y planetas como Venus, la Tierra y Marte.",
+  "val.esc.g.Venus": "Como Venus",
+  "val.esc.g.Tierra": "Como la Tierra",
+  "val.esc.g.Marte": "Como Marte (recombinación alta)",
+  "val.esc.g.marca.Tierra": "Tierra hoy",
+  "val.esc.g.marca.Jupiter": "Júpiter",
+  "val.esc.g.x": "Momento magnético (A m²)",
+  "val.esc.g.y": "Escape total (kg/s)",
+  "val.esc.g.caption": "Curva completa del módulo, comparable con la Fig. 2a del artículo. El salto ocurre cuando el campo empieza a formar una magnetosfera: se abren los casquetes polares y las cúspides. Con campos muy fuertes el escape vuelve a niveles parecidos a los de un planeta sin campo."
 }

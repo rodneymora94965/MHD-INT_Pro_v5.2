@@ -33,3 +33,18 @@ def test_sin_campo_pierde_menos_que_hoy():
 
 def test_ninguna_fila_es_prediccion():
     assert all(f["tipo"] != "prediccion" for f in calibracion_escape())
+
+
+def test_curva_escape_como_fig_2a():
+    """La curva de la pantalla: Tierra hoy ~1,44 kg/s, primer pico ~3,4 y salto entre 3e20 y 6e20 A m^2."""
+    import numpy as np
+    from validacion import curva_escape
+    c = curva_escape()
+    m = np.array(c["momentos"])
+    tierra = np.array(c["planetas"]["Tierra"])
+    assert set(c["planetas"]) == {"Venus", "Tierra", "Marte"}
+    assert np.interp(np.log10(7.77e22), np.log10(m), tierra) == pytest.approx(1.44, rel=0.05)
+    zona = (m > 1e20) & (m < 3e21)
+    assert tierra[zona].max() == pytest.approx(3.4, rel=0.1)
+    salto = m[np.argmax(np.diff(tierra) > 0.5)]
+    assert 3e20 < salto < 6e20

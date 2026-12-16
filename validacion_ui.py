@@ -12,7 +12,7 @@ import pandas as pd
 
 from validacion import (validar_todos, resumen_tipos, VERIFICACION_VPLANET, validar_magnetopausa, FUENTE_MAGNETOPAUSA,
                         calibracion_tierra_luna, FUENTES_TIERRA_LUNA,
-                        calibracion_escape, FUENTE_ESCAPE)
+                        calibracion_escape, curva_escape, FUENTE_ESCAPE)
 from i18n import t
 
 _METRICAS = {
@@ -125,7 +125,33 @@ def _render_escape():
         t("val.esc.col.tipo"): t("val.esc.tipo." + f["tipo"]),
     } for f in calibracion_escape()]
     st.dataframe(pd.DataFrame(tabla), hide_index=True, use_container_width=True)
+    _grafico_escape()
     st.info(t("val.esc.aviso"))
+
+
+@st.cache_data(show_spinner=False)
+def _curva_escape_cache():
+    return curva_escape()
+
+
+def _grafico_escape():
+    """Curva completa (como la Fig. 2a del artículo): escape total contra el momento magnético."""
+    import plotly.graph_objects as go
+    c = _curva_escape_cache()
+    colores = {"Venus": "#1f77b4", "Tierra": "#2a2a2a", "Marte": "#d62728"}
+    fig = go.Figure()
+    for p, kg in c["planetas"].items():
+        fig.add_trace(go.Scatter(x=c["momentos"], y=kg, mode="lines", name=t("val.esc.g." + p),
+                                 line={"color": colores[p], "width": 2}))
+    for nombre, m in c["marcas"].items():
+        fig.add_vline(x=m, line_dash="dot", line_color="gray",
+                      annotation_text=t("val.esc.g.marca." + nombre), annotation_position="top")
+    fig.update_xaxes(type="log", title=t("val.esc.g.x"), exponentformat="power")
+    fig.update_yaxes(title=t("val.esc.g.y"), rangemode="tozero")
+    fig.update_layout(height=420, margin={"l": 10, "r": 10, "t": 40, "b": 10},
+                      legend={"orientation": "h", "y": -0.25})
+    st.plotly_chart(fig, use_container_width=True)
+    st.caption(t("val.esc.g.caption"))
 
 
 def _render_vplanet():

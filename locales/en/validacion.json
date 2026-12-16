@@ -78,5 +78,13 @@
   "val.esc.c.pico_cuspides": "Magnetic moment of the cusp peak (A m²)",
   "val.esc.tipo.calibracion": "calibration",
   "val.esc.tipo.verificacion": "reproduces the paper",
-  "val.esc.aviso": "The paper's conclusion: a magnetic field changes HOW a planet loses its air, not necessarily HOW MUCH. Without a field, Earth would lose 1.14 kg/s; with today's field it loses 1.44 kg/s, because air escapes through the polar caps and cusps. Limits: valid for today's Sun and for planets like Venus, Earth and Mars. The full curve is not shown on this screen yet."
+  "val.esc.aviso": "The paper's conclusion: a magnetic field changes HOW a planet loses its air, not necessarily HOW MUCH. Without a field, Earth would lose 1.14 kg/s; with today's field it loses 1.44 kg/s, because air escapes through the polar caps and cusps. Limits: valid for today's Sun and for planets like Venus, Earth and Mars.",
+  "val.esc.g.Venus": "Venus-like",
+  "val.esc.g.Tierra": "Earth-like",
+  "val.esc.g.Marte": "Mars-like (high recombination)",
+  "val.esc.g.marca.Tierra": "Earth today",
+  "val.esc.g.marca.Jupiter": "Jupiter",
+  "val.esc.g.x": "Magnetic moment (A m²)",
+  "val.esc.g.y": "Total escape (kg/s)",
+  "val.esc.g.caption": "Full curve from the module, comparable with Fig. 2a of the paper. The jump happens when the field starts to form a magnetosphere: the polar caps and cusps open. With very strong fields the escape returns to levels similar to those of an unmagnetised planet."
 }

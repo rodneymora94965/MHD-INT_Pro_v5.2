@@ -247,6 +247,18 @@ def calibracion_escape() -> list:
     return filas
 
 
+def curva_escape(n: int = 221) -> dict:
+    """Escape total (kg/s) contra el momento magnético para planetas como Venus, la Tierra y Marte
+    (recombinación alta), como la Fig. 2a de Gunell et al. 2018."""
+    import numpy as np
+    from escape_viento_estelar import tasas_escape
+    momentos = np.logspace(17, 28, n)
+    return {"momentos": momentos.tolist(),
+            "planetas": {p: [tasas_escape(p, float(m))["masa_kg_s"] for m in momentos]
+                         for p in ("Venus", "Tierra", "Marte")},
+            "marcas": {"Tierra": M_TIERRA_HOY, "Jupiter": 1.56e27}}
+
+
 def valores_iniciales(nombre: str) -> dict:
     """Valores de entrada (database.py) en las mismas unidades que DATOS_REALES."""
     from database import PLANETAS
