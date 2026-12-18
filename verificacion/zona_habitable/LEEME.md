@@ -17,3 +17,5 @@ where pl_name in (...)   -- los planetas de database.py
 `st_lum` es log10(L/L_sol). Para Tau Ceti y GJ 832 se tomó la estrella desde otro de
 sus planetas (tau Cet f, GJ 832 b), porque Tau Ceti e y Gliese 832 c no figuran en el
 archivo. HD 85512 (estrella y planeta) ya no figura: queda sin zona habitable.
+Las dos últimas filas (Gliese 12 b y LHS 1140 b) se agregaron con la misma consulta el
+18-dic-2026, cuando esos planetas entraron a la versión libre.

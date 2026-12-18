@@ -1,6 +1,6 @@
-# VERSION PUBLICA (AGPL-3.0): base reducida a 45 planetas (8 del Sistema Solar + 37
-# exoplanetas con datos de publicaciones; eran 47 hasta dic-2026, cuando se
-# quitaron 2 duplicados). La base completa esta en las versiones STANDARD y PRO
+# VERSION PUBLICA (AGPL-3.0): base reducida a 47 planetas (8 del Sistema Solar + 39
+# exoplanetas con datos de publicaciones). En dic-2026 se quitaron 2 duplicados
+# y se agregaron Gliese 12 b y LHS 1140 b con datos del NASA Exoplanet Archive. La base completa esta en las versiones STANDARD y PRO
 # (solariscore.com.co).
 import numpy as np
 
@@ -54,6 +54,8 @@ ESTRELLAS = {
     "K2_3": {"tipo_espectral": "M0V", "masa": 0.55 * 1.98847e30},
     "HD_219134": {"tipo_espectral": "K3V", "masa": 0.78 * 1.98847e30},
     "GJ_3293": {"tipo_espectral": "M2.5V", "masa": 0.40 * 1.98847e30},
+    "Gliese_12": {"tipo_espectral": "M4V", "masa": 0.255 * 1.98847e30},
+    "LHS_1140": {"tipo_espectral": "M4.5V", "masa": 0.1844 * 1.98847e30},
     "HD_40307": {"tipo_espectral": "K2.5V", "masa": 0.77 * 1.98847e30},
     "GJ_581": {"tipo_espectral": "M3V", "masa": 0.31 * 1.98847e30},
 }
@@ -139,6 +141,9 @@ PLANETAS = {
     "K2_3d": {"M": 2.0 * 5.972e24, "R_p": 1.2 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 7800.0, "difusividad": 1.6, "a_inicial": 0.12 * 1.495978707e11, "w_p_inicial": 6.5e-6, "B_p_inicial": 1.1e-4, "rho_sw": 1.0e-19, "v_sw": 3.5e5, "w_estrella": 2.5e-6, "tipo_planeta": "SuperTierra", "descripcion": "K2-3 - Zona habitable", "estrella": "K2_3", "e_inicial": 0.020},
     "HD_219134b": {"M": 4.74 * 5.972e24, "R_p": 1.6 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8500.0, "difusividad": 1.7, "a_inicial": 0.038 * 1.495978707e11, "w_p_inicial": 1.0e-5, "B_p_inicial": 1.5e-4, "rho_sw": 5.0e-19, "v_sw": 4.0e5, "w_estrella": 2.9e-6, "tipo_planeta": "SuperTierra", "descripcion": "Super-Tierra - Tránsito múltiple", "estrella": "HD_219134"},
     "GJ_3293b": {"M": 23.54 * 5.972e24, "R_p": 4.6 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8100.0, "difusividad": 1.6, "a_inicial": 0.14339 * 1.495978707e11, "w_p_inicial": 6.5e-6, "B_p_inicial": 1.2e-4, "rho_sw": 2.0e-18, "v_sw": 3.0e5, "w_estrella": 4.0e-6, "tipo_planeta": "SubNeptuno", "descripcion": "GJ 3293 - Neptuno en zona habitable [M min y a reales, R estimado; corregido auditoria oct-2026]", "estrella": "GJ_3293"},
+    # Agregados el 18-dic-2026 (de 45 a 47): datos del NASA Exoplanet Archive (pscomppars).
+    "Gliese_12b": {"M": 0.95 * 5.972e24, "R_p": 0.93 * 6.371e6, "inercia": 0.33, "densidad_nucleo": 10000.0, "difusividad": 1.2, "a_inicial": 0.067 * 1.495978707e11, "w_p_inicial": 5.6986e-06, "B_p_inicial": 1.0e-4, "rho_sw": 1.0e-18, "v_sw": 3.5e5, "w_estrella": 3.0e-6, "tipo_planeta": "Terrestre", "descripcion": "Gliese 12 b - Terrestre templado a 40 años luz, estudiado por JWST [NASA Exoplanet Archive dic-2026; e poco restringida]", "estrella": "Gliese_12", "e_inicial": 0.24, "fuente_orbital": "real"},
+    "LHS_1140b": {"M": 5.60 * 5.972e24, "R_p": 1.73 * 6.371e6, "inercia": 0.32, "densidad_nucleo": 8200.0, "difusividad": 1.7, "a_inicial": 0.0946 * 1.495978707e11, "w_p_inicial": 7.0e-6, "B_p_inicial": 1.1e-4, "rho_sw": 1.0e-18, "v_sw": 3.5e5, "w_estrella": 3.0e-6, "tipo_planeta": "SuperTierra", "descripcion": "LHS 1140 b - Supertierra templada, posible océano, estudiada por JWST [NASA Exoplanet Archive dic-2026]", "estrella": "LHS_1140", "e_inicial": 0.043, "fuente_orbital": "real"},
 }
 
 # ============================================================================
@@ -288,7 +293,7 @@ _FUENTE_ORBITAL_REAL_CONOCIDA = {
     "Kepler_186f", "Kepler_62f", "Kepler_69c", "Kepler_22b", "Kepler_1649c",
     "TOI_700d", "Tau_Ceti_e", "GJ_180_b", "GJ_422_b", "K2_18b", "K2_18c",
     "HD_40307g", "HD_85512b", "GJ_1214b", "55_Cancri_e", "WASP_17b", "WASP_39b",
-    "CoRoT_7b", "K2_3d", "HD_219134b", "GJ_3293b",
+    "CoRoT_7b", "K2_3d", "HD_219134b", "GJ_3293b", "Gliese_12b", "LHS_1140b",
 }
 
 for nombre, datos in PLANETAS.items():

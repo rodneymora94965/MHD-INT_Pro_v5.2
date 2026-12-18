@@ -24,7 +24,7 @@ No es una herramienta de predicción. El Índice de Habitabilidad Magnética (MH
   `termica.py`, `stellar_evolution.py`, `habitabilidad.py`).
 - La interfaz básica (`app_streamlit.py`): Simulación, Modo Sintético, Mapa MHI,
   Sensibilidad, Validación, Educación, Ruta de Aprendizaje y Biblioteca de Fotos.
-- Una base de datos de **45 planetas**: los 8 del Sistema Solar y 37 exoplanetas
+- Una base de datos de **47 planetas**: los 8 del Sistema Solar y 39 exoplanetas
   con masa, radio y órbita tomados de sus publicaciones.
 - Las pruebas automáticas (`tests/`).
 
@@ -94,7 +94,8 @@ luminosidad medidas de cada estrella (NASA Exoplanet Archive), no con la que el
 motor estima por masa. Con el Sol da los límites publicados (0,95-1,676 UA). La
 app avisa cuando el semieje de la base no coincide con el de la NASA.
 **Auditoría de datos (dic-2026):** la base se comparó con el NASA Exoplanet
-Archive. Se quitaron dos duplicados (de 47 a 45 planetas) y los planetas
+Archive. Se quitaron dos duplicados y se agregaron dos planetas bien medidos
+(Gliese 12 b y LHS 1140 b), así que siguen siendo 47; los planetas
 refutados o que no figuran en el archivo se mantienen, marcados como «no
 confirmados» (Tier C), con un aviso en la app.
 Ningún exoplaneta tiene validación cuantitativa contra observaciones. El modelo

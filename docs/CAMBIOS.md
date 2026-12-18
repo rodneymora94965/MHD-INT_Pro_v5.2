@@ -8,6 +8,13 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
 
+- **Dos planetas nuevos: la base vuelve a 47 (18-dic-2026):** se agregaron Gliese 12 b y
+  LHS 1140 b, con sus estrellas, tomados del NASA Exoplanet Archive (tabla pscomppars,
+  18-dic-2026): masa, radio, semieje y excentricidad del planeta; masa, Teff y
+  luminosidad de la estrella. Reponen los 2 duplicados quitados en la auditoría. Gliese 12 b
+  (0,95 M⊕, 0,93 R⊕, 1,62 veces la insolación terrestre) cae en la zona "caliente"; LHS 1140 b
+  (5,6 M⊕, 1,73 R⊕, 0,43) en la conservadora. La excentricidad de Gliese 12 b (0,24) está poco
+  restringida. Las pruebas existentes pasan con los dos planetas (118 pasan, 8 se saltan).
 - **Validación separada en entradas y predicciones (9-dic-2026):** una
   revisión tipo consultor señaló que la tabla de validación mezclaba
   datos de entrada con predicciones. Las condiciones iniciales de

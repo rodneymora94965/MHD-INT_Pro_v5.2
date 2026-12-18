@@ -82,6 +82,8 @@ ESTRELLAS_MEDIDAS = {
     "K2_3": {"nasa": "K2-3", "teff": 3844.0, "L": 0.0587003, "ref_teff": "Diamond-Lowe et al. 2022", "ref_L": "Diamond-Lowe et al. 2022"},
     "HD_219134": {"nasa": "HD 219134", "teff": 4798.0, "L": 0.271, "ref_teff": "Bétrisey et al. 2026", "ref_L": "Bétrisey et al. 2026"},
     "GJ_3293": {"nasa": "GJ 3293", "teff": 3466.0, "L": 0.0219999, "ref_teff": "Astudillo-Defru et al. 2017", "ref_L": "Astudillo-Defru et al. 2017"},
+    "Gliese_12": {"nasa": "Gliese 12", "teff": 3328.0, "L": 0.0072800, "ref_teff": "Turner et al. 2026", "ref_L": "Kuzuhara et al. 2024"},
+    "LHS_1140": {"nasa": "LHS 1140", "teff": 3096.0, "L": 0.0038000, "ref_teff": "Cadieux et al. 2024", "ref_L": "Cadieux et al. 2024"},
 }
 # HD_85512 no tiene datos: HD 85512 y su planeta ya no están en el archivo de la NASA (10-dic-2026).
 
@@ -120,6 +122,8 @@ PLANETAS_NASA = {
     "K2_3d": {"nasa": "K2-3 d", "a_ua": 0.2014, "insol": 1.44},
     "HD_219134b": {"nasa": "HD 219134 b", "a_ua": 0.03754, "insol": 176.2},
     "GJ_3293b": {"nasa": "GJ 3293 b", "a_ua": 0.14339, "insol": 1.07},
+    "Gliese_12b": {"nasa": "Gliese 12 b", "a_ua": 0.067, "insol": 1.62},
+    "LHS_1140b": {"nasa": "LHS 1140 b", "a_ua": 0.0946, "insol": 0.43},
 }
 
 # Barnard_b no se compara: el de la base es el candidato refutado de 2018 y el "Barnard b" de la NASA

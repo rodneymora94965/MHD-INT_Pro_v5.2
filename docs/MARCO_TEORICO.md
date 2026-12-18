@@ -64,8 +64,8 @@ implícito):
      su efecto sobre el viento estelar, ahora conectada al bucle temporal.
 
 El código está escrito en Python, acelerado con Numba, con interfaz gráfica
-en Streamlit y Plotly. La base de datos incluye 45 planetas (8 del Sistema
-Solar + 37 exoplanetas; eran 47 hasta dic-2026, cuando se quitaron 2 duplicados) con excentricidades reales calibradas.
+en Streamlit y Plotly. La base de datos incluye 47 planetas (8 del Sistema
+Solar + 39 exoplanetas; en dic-2026 se quitaron 2 duplicados y se agregaron Gliese 12 b y LHS 1140 b) con excentricidades reales calibradas.
 
 **Historial de versiones:**
 - v4.0 (2026-07-22): versión original, contenía varios desajustes entre
