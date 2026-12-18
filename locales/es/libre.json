@@ -1,7 +1,7 @@
 {
   "libre.pagina": "MHD-INT v5.2.2 (versión libre)",
   "libre.cabecera": "by Solaris Core · versión {v}",
-  "libre.banner": "**MHD-INT versión libre** (código abierto, AGPL-3.0): el mismo motor físico, con 47 planetas. Las versiones STANDARD y PRO, con 298 planetas, laboratorios y exportaciones, están en [solariscore.com.co](https://solariscore.com.co).",
+  "libre.banner": "**MHD-INT versión libre** (código abierto, AGPL-3.0): el mismo motor físico, con 47 planetas. Las versiones STANDARD y PRO, con 300 planetas, laboratorios y exportaciones, están en [solariscore.com.co](https://solariscore.com.co).",
   "libre.termico": "Activar modelo térmico (Christensen 2009) · EXPERIMENTAL",
   "libre.termico.ayuda": "Balance energético del núcleo (Q_CMB, manto). Desactivado = interruptor empírico (v4.1). EXPERIMENTAL (auditoria oct-2026): el balance termico actual sobreestima el dinamo en planetas con tapa estancada (p. ej. Marte queda con campo). Usar solo como exploracion; los resultados validados usan el modelo por defecto.",
   "libre.atm.ayuda": "Simula la foto-evaporación de la atmósfera (Owen & Jackson 2012). Si se pierde, el MHI será 0.",

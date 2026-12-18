@@ -1,7 +1,7 @@
 {
   "libre.pagina": "MHD-INT v5.2.2 (free edition)",
   "libre.cabecera": "by Solaris Core · version {v}",
-  "libre.banner": "**MHD-INT free edition** (open source, AGPL-3.0): the same physics engine, with 47 planets. The STANDARD and PRO editions, with 298 planets, labs and exports, are available at [solariscore.com.co](https://solariscore.com.co).",
+  "libre.banner": "**MHD-INT free edition** (open source, AGPL-3.0): the same physics engine, with 47 planets. The STANDARD and PRO editions, with 300 planets, labs and exports, are available at [solariscore.com.co](https://solariscore.com.co).",
   "libre.termico": "Enable thermal model (Christensen 2009) · EXPERIMENTAL",
   "libre.termico.ayuda": "Energy balance of the core (Q_CMB, mantle). Off = empirical switch (v4.1). EXPERIMENTAL (Oct 2026 audit): the current thermal balance overestimates the dynamo in stagnant-lid planets (e.g. Mars ends up with a field). Use for exploration only; validated results use the default model.",
   "libre.atm.ayuda": "Simulates photo-evaporation of the atmosphere (Owen & Jackson 2012). If it is lost, the MHI will be 0.",
