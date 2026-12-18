@@ -361,6 +361,33 @@ for nombre, (a_vieja, a_nasa) in SEMIEJES_CORREGIDOS_NASA.items():
         PLANETAS[nombre]["a_inicial"] = a_nasa * _UA_M
         PLANETAS[nombre]["fuente_a"] = "NASA Exoplanet Archive (pscomppars, 10-dic-2026)"
 
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026, tanda 4: radios de planetas que TRANSITAN (radio
+# medido), distintos del NASA Exoplanet Archive (pscomppars, 18-dic-2026).
+# planeta: (radio viejo, radio NASA) en radios terrestres. Los planetas que no
+# transitan tienen radio estimado en la base y en la NASA: no se tocan. MHI
+# antes y después en auditoria_datos_planetas/tanda4_antes_despues.csv: no cambia
+# (la magnetopausa se mide en radios del planeta y no depende de su tamaño).
+# Sí cambian las mareas, que dependen del radio. Los parámetros térmicos por
+# categoría se calcularon con el radio viejo (el modelo térmico está apagado
+# por defecto). Tipos que quedan por revisar con el radio nuevo: K2_141c,
+# Kepler_80b y Kepler_22b.
+# ============================================================================
+RADIOS_CORREGIDOS_NASA = {
+    "HD_110067g": (2.02, 2.607), "K2_141c": (1.735, 7.0), "K2_72c": (0.86, 1.16),
+    "Kepler_138c": (1.2, 1.51), "Kepler_1410b": (1.39, 1.78), "Kepler_22b": (1.32, 2.1),
+    "Kepler_448b": (19.64, 13.78707), "Kepler_56b": (8.07, 6.51), "Kepler_69c": (1.35, 1.71),
+    "Kepler_80b": (2.03, 2.67), "Kepler_80e": (1.13, 1.6), "TOI_1266c": (1.56, 1.98),
+}
+_R_TIERRA = 6.371e6
+for nombre, (r_viejo, r_nasa) in RADIOS_CORREGIDOS_NASA.items():
+    if nombre in PLANETAS:
+        r_actual = PLANETAS[nombre]["R_p"] / _R_TIERRA
+        if abs(r_actual / r_viejo - 1.0) > 0.01:
+            raise ValueError(f"{nombre}: radio {r_actual} R_T no es el esperado ({r_viejo} R_T)")
+        PLANETAS[nombre]["R_p"] = r_nasa * _R_TIERRA
+        PLANETAS[nombre]["fuente_R"] = "NASA Exoplanet Archive (pscomppars, 18-dic-2026)"
+
 
 def calcular_tier(datos: dict) -> str:
     """Calcula el tier de confianza de un planeta a partir de flags YA

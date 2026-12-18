@@ -8,6 +8,10 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
 
+- **Auditoría de datos, tanda 4: radios (18-dic-2026):** Kepler 22 b (1,32 -> 2,1 R⊕) y Kepler 69 c
+  (1,35 -> 1,71 R⊕), que transitan, pasan al radio del NASA Exoplanet Archive (tabla
+  RADIOS_CORREGIDOS_NASA en database.py). El MHI no cambia: la magnetopausa se mide en radios del
+  planeta. Sí cambian las mareas. Pruebas: 118 pasan, 8 se saltan.
 - **Dos planetas nuevos: la base vuelve a 47 (18-dic-2026):** se agregaron Gliese 12 b y
   LHS 1140 b, con sus estrellas, tomados del NASA Exoplanet Archive (tabla pscomppars,
   18-dic-2026): masa, radio, semieje y excentricidad del planeta; masa, Teff y
