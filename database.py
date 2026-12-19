@@ -320,7 +320,6 @@ PLANETAS_NO_CONFIRMADOS = {
     "GJ_176b": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
     "HD_40307e": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
     "GJ_581d": "No figura en el NASA Exoplanet Archive (10-dic-2026); la señal se atribuyó a la actividad de la estrella.",
-    "Her14_c": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
     "G82_Eridani_c": "No figura en el NASA Exoplanet Archive (10-dic-2026).",
     "GJ_229Ab": "La NASA lo marca como controvertido (GJ 229 b: unas 15 masas terrestres a 1,09 UA); la base tenía datos de otro objeto (2511 masas terrestres a 0,34 UA).",
 }
@@ -387,6 +386,33 @@ for nombre, (r_viejo, r_nasa) in RADIOS_CORREGIDOS_NASA.items():
             raise ValueError(f"{nombre}: radio {r_actual} R_T no es el esperado ({r_viejo} R_T)")
         PLANETAS[nombre]["R_p"] = r_nasa * _R_TIERRA
         PLANETAS[nombre]["fuente_R"] = "NASA Exoplanet Archive (pscomppars, 18-dic-2026)"
+
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026, tanda 5 (18-dic-2026). (1) Tipo según el radio
+# medido: por encima de 1,75 R_T (valle de radios, Fulton et al. 2017) pasan a
+# SubNeptuno. (2) Her14_c está confirmado: el NASA Exoplanet Archive lo lista
+# como "HD 145675 c"; semieje al valor de pscomppars (poco restringido). MHI
+# antes y después en auditoria_datos_planetas/tipos_her14c_antes_despues.csv:
+# no cambia.
+# ============================================================================
+TIPOS_CORREGIDOS_RADIO = {
+    "K2_141c": ("SuperTierra", "SubNeptuno"), "Kepler_80b": ("SuperTierra", "SubNeptuno"),
+    "Kepler_22b": ("SuperTierra", "SubNeptuno"),
+}
+for nombre, (t_viejo, t_nuevo) in TIPOS_CORREGIDOS_RADIO.items():
+    if nombre in PLANETAS:
+        if PLANETAS[nombre]["tipo_planeta"] != t_viejo:
+            raise ValueError(f"{nombre}: tipo {PLANETAS[nombre]['tipo_planeta']} no es el esperado ({t_viejo})")
+        PLANETAS[nombre]["tipo_planeta"] = t_nuevo
+if "Her14_c" in PLANETAS:
+    _a = PLANETAS["Her14_c"]["a_inicial"] / _UA_M
+    if abs(_a / 9.0 - 1.0) > 0.01:
+        raise ValueError(f"Her14_c: semieje {_a} UA no es el esperado (9.0 UA)")
+    PLANETAS["Her14_c"]["a_inicial"] = 20.0 * _UA_M
+    PLANETAS["Her14_c"]["fuente_a"] = "NASA Exoplanet Archive, HD 145675 c (pscomppars, 18-dic-2026)"
+    if PLANETAS["Her14_c"].get("fuente_orbital") == "no_confirmado":
+        PLANETAS["Her14_c"]["fuente_orbital"] = "estimado"
+        PLANETAS["Her14_c"].pop("motivo_no_confirmado", None)
 
 
 def calcular_tier(datos: dict) -> str:
