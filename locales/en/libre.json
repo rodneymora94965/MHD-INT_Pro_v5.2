@@ -1,5 +1,5 @@
 {
-  "libre.pagina": "MHD-INT v5.2.2 (free edition)",
+  "libre.pagina": "MHD-INT v{v} (free edition)",
   "libre.cabecera": "by Solaris Core · version {v}",
   "libre.banner": "**MHD-INT free edition** (open source, AGPL-3.0): the same physics engine, with 47 planets. The STANDARD and PRO editions, with 300 planets, labs and exports, are available at [solariscore.com.co](https://solariscore.com.co).",
   "libre.termico": "Enable thermal model (Christensen 2009) · EXPERIMENTAL",

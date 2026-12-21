@@ -1,5 +1,5 @@
 {
-  "libre.pagina": "MHD-INT v5.2.2 (versión libre)",
+  "libre.pagina": "MHD-INT v{v} (versión libre)",
   "libre.cabecera": "by Solaris Core · versión {v}",
   "libre.banner": "**MHD-INT versión libre** (código abierto, AGPL-3.0): el mismo motor físico, con 47 planetas. Las versiones STANDARD y PRO, con 300 planetas, laboratorios y exportaciones, están en [solariscore.com.co](https://solariscore.com.co).",
   "libre.termico": "Activar modelo térmico (Christensen 2009) · EXPERIMENTAL",
