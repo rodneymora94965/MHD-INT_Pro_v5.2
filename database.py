@@ -541,6 +541,66 @@ for _est, (_nombre_nasa, _r) in RADIOS_ESTRELLAS_NASA.items():
         ESTRELLAS[_est]["fuente_radio"] = f"NASA Exoplanet Archive (pscomppars, st_rad de {_nombre_nasa}, 21-dic-2026)"
 
 
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026, tanda 8: MASA (y radio) de 7 estrellas cuya masa en la base difería más
+# de 15 % de la NASA (revisión del 21-dic-2026 después de la tanda 7). Regla: masa y radio de UNA misma
+# solución publicada (consultada en la tabla ps del NASA Exoplanet Archive, 21-dic-2026). En los planetas
+# de esas estrellas el semieje se recalcula con la 3.ª ley de Kepler a partir del PERÍODO MEDIDO, porque
+# el motor saca el período del semieje y de la masa de la estrella: así el período del motor sigue siendo
+# el medido. Casos:
+# - WASP_17: la solución por defecto de la NASA (Stassun et al. 2017: 2,28 ± 0,99 masas solares) está
+#   fuera de todas las demás (1,20-1,35); se usa Anderson et al. 2011 (1,306 y 1,572), que además coincide
+#   con la masa del planeta de la base. Reemplaza el radio de la tanda 7 (1,49, de Stassun et al. 2017).
+# - WASP_43: la masa de la base (0,717) y la del planeta son de Bonomo et al. 2017; se deja la masa y se
+#   toma el radio de esa misma solución (0,667) en vez del de la tanda 7 (0,60, de otra solución). El
+#   semieje ya era el de esa solución.
+# - Kepler_440 (Torres et al. 2015), Kepler_1410 (Morton et al. 2016), TOI_654 (Ikuta et al. 2025),
+#   TOI_3785 (Powers et al. 2023) y GJ_1214 (Mahajan et al. 2024): solución por defecto de la NASA.
+#   Kepler-440 b: el semieje de Torres et al. (0,242 UA) no cumple la ley de Kepler con su propio período y
+#   masa; con el período medido sale 0,353 UA (el catálogo DR25 de Kepler da 0,355).
+# - GJ_1214 b: también la masa del planeta, de la misma solución (6,6 -> 8,41 masas terrestres).
+# - Kepler_16 (binaria) sigue fuera.
+# estrella: (masa vieja, masa nueva, radio nuevo, fuente), en masas y radios solares
+# ============================================================================
+CORRECCIONES_ESTRELLAS_TANDA8 = {
+    "WASP_17": (1.20, 1.306, 1.572, "Anderson et al. 2011"),
+    "WASP_43": (0.717, 0.717, 0.667, "Bonomo et al. 2017"),
+    "Kepler_440": (0.75, 0.575, 0.559, "Torres et al. 2015"),
+    "Kepler_1410": (0.96, 0.63, 0.60, "Morton et al. 2016"),
+    "TOI_654": (0.30, 0.419, 0.43, "Ikuta et al. 2025"),
+    "TOI_3785": (0.40, 0.52, 0.50, "Powers et al. 2023"),
+    "GJ_1214": (0.15, 0.182, 0.2162, "Mahajan et al. 2024"),
+}
+# planeta: (período medido en días, (masa vieja, masa nueva) en masas terrestres o None)
+PERIODOS_TANDA8 = {
+    "WASP_17b": (3.735438, None), "Kepler_440b": (101.11141, None), "Kepler_1410b": (60.866168, None),
+    "TOI_654b": (1.527561, None), "TOI_3785b": (4.6747373, None), "GJ_1214b": (1.580404531, (6.6, 8.41)),
+}
+import math as _math_t8
+_G_T8 = 6.67430e-11
+_M_SOL_T8, _M_T_T8 = 1.98847e30, 5.972e24
+for _est, (_m_vieja, _m_nueva, _r_nuevo, _fuente) in CORRECCIONES_ESTRELLAS_TANDA8.items():
+    if _est not in ESTRELLAS:
+        continue
+    _m_actual = ESTRELLAS[_est]["masa"] / _M_SOL_T8
+    if abs(_m_actual / _m_vieja - 1.0) > 0.01:
+        raise ValueError(f"{_est}: masa {_m_actual} M_sol no es la esperada ({_m_vieja})")
+    ESTRELLAS[_est]["masa"] = _m_nueva * _M_SOL_T8
+    ESTRELLAS[_est]["radio"] = _r_nuevo * _R_SOL_M
+    ESTRELLAS[_est]["fuente_masa"] = ESTRELLAS[_est]["fuente_radio"] = f"{_fuente} (NASA Exoplanet Archive, tabla ps, 21-dic-2026)"
+for _pl, (_p_dias, _masas) in PERIODOS_TANDA8.items():
+    if _pl not in PLANETAS:
+        continue
+    _p = PLANETAS[_pl]
+    if _masas is not None:
+        if abs(_p["M"] / _M_T_T8 / _masas[0] - 1.0) > 0.01:
+            raise ValueError(f"{_pl}: masa {_p['M'] / _M_T_T8} M_T no es la esperada ({_masas[0]})")
+        _p["M"] = _masas[1] * _M_T_T8
+        _p["fuente_M"] = "Mahajan et al. 2024 (NASA Exoplanet Archive, 21-dic-2026)"
+    _m_est = ESTRELLAS[_p["estrella"]]["masa"]
+    _p["a_inicial"] = (_G_T8 * _m_est * (_p_dias * 86400.0) ** 2 / (4 * _math_t8.pi ** 2)) ** (1 / 3)
+    _p["fuente_a"] = "3.ª ley de Kepler con el período medido y la masa de la estrella (tanda 8, 21-dic-2026)"
+
 LUNAS = {
     "Tierra": [
         {"nombre": "Luna", "masa": 7.342e22, "a_luna_inicial": 3.844e8, "k2": 0.3, "Q_p": 12},

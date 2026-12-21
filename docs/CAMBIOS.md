@@ -8,6 +8,16 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
 
+- **Auditoría de datos, tanda 8: masa y radio de WASP-17 y GJ 1214 (21-dic-2026):**
+  después de la tanda 7 se revisaron las estrellas cuya masa difería más de 15 % de
+  la NASA. Regla: masa y radio de UNA misma solución publicada. WASP-17: la solución
+  por defecto de la NASA (2,28 ± 0,99 masas solares) está fuera de todas las demás;
+  se usa Anderson et al. 2011 (1,306 y 1,572). GJ 1214: Mahajan et al. 2024 (0,182 y
+  0,2162), y también la masa del planeta de esa solución (6,6 → 8,41 masas
+  terrestres). El semieje de WASP-17 b y GJ 1214 b se recalcula con la ley de Kepler
+  a partir del período medido, para que el período del motor siga siendo el medido
+  (GJ 1214 b: 0,014 → 0,01505 UA, igual que la NASA). El MHI no cambia. Prueba nueva:
+  `test_tanda8_periodo_del_motor_igual_al_medido`.
 - **Auditoría de datos, tanda 7: radio medido de las estrellas (21-dic-2026):**
   una prueba prerregistrada del decaimiento orbital de júpiteres calientes
   (criterio fijado antes de calcular; ver `decaimiento_orbital/` en la carpeta

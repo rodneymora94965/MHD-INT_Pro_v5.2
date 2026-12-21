@@ -40,4 +40,19 @@ def test_tanda2_semiejes_iguales_a_la_nasa():
 
 def test_tanda2_no_toca_otros_planetas():
     corregidos = {n for n in database.SEMIEJES_CORREGIDOS_NASA if n in database.PLANETAS}
+    # tanda 8 (21-dic-2026): semieje recalculado con Kepler en los planetas de las estrellas corregidas
+    corregidos |= {n for n in database.PERIODOS_TANDA8 if n in database.PLANETAS}
     assert {n for n, p in database.PLANETAS.items() if "fuente_a" in p} == corregidos
+
+
+def test_tanda8_periodo_del_motor_igual_al_medido():
+    """Tanda 8: con la masa corregida de la estrella, el semieje sale de Kepler y el período del motor
+    es el medido."""
+    import math
+    for n, (p_dias, _m) in database.PERIODOS_TANDA8.items():
+        if n not in database.PLANETAS:
+            continue
+        p = database.PLANETAS[n]
+        m_est = database.ESTRELLAS[p["estrella"]]["masa"]
+        periodo = 2 * math.pi * math.sqrt(p["a_inicial"] ** 3 / (6.67430e-11 * m_est)) / 86400.0
+        assert abs(periodo / p_dias - 1) < 1e-9, n
