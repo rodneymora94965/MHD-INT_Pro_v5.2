@@ -361,6 +361,7 @@ class MotorMHD:
             tipo = estrella.get("tipo_espectral", "G2V")
             self.parametros["B_estrella"] = estimar_B_estrella(tipo)
             self.parametros["M_estrella"] = estrella.get("masa", M_SOL)
+            self.parametros["_R_estrella_db"] = estrella.get("radio")   # tanda 7: radio medido (NASA)
             self.parametros["_tipo_espectral_estrella"] = tipo
         else:
             warnings.warn(f"Estrella '{nombre_estrella}' no encontrada; usando Sol.")
@@ -380,7 +381,10 @@ class MotorMHD:
         # AUDITORIA oct-2026 (bug de migracion): decaimiento orbital por la
         # marea que el PLANETA levanta en la ESTRELLA (Q' estelar), no por la
         # marea del planeta. Ver _evolucion_orbital_marea_estelar().
-        self.R_estrella = float(self.parametros.get("R_estrella_m", estimar_R_estrella(self.M_estrella)))
+        # tanda 7 (21-dic-2026): radio MEDIDO de la estrella si la base lo trae (NASA st_rad); si no,
+        # el estimado por la masa. R_estrella_m (modo sintético) tiene prioridad.
+        _r_db = self.parametros.get("_R_estrella_db")
+        self.R_estrella = float(self.parametros.get("R_estrella_m") or _r_db or estimar_R_estrella(self.M_estrella))
         self.Q_estrella = float(self.parametros.get("Q_estrella", Q_ESTRELLA_DEFECTO))
 
     def _evolucion_orbital_marea_estelar(self, a: float, dt: float, w_estrella: float):

@@ -8,6 +8,24 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
 
+- **Auditoría de datos, tanda 7: radio medido de las estrellas (21-dic-2026):**
+  una prueba prerregistrada del decaimiento orbital de júpiteres calientes
+  (criterio fijado antes de calcular; ver `decaimiento_orbital/` en la carpeta
+  de trabajo) mostró que el motor estimaba el radio de cada estrella con la masa
+  (relación de secuencia principal) y que eso falla en estrellas F o algo
+  evolucionadas: WASP-12 daba 1,19 radios solares contra 1,69 medido, y como la
+  marea sobre la estrella va con el radio a la quinta potencia, quedaba 5,8 veces
+  corta. Ahora `database.py` guarda el radio medido (NASA Exoplanet Archive,
+  pscomppars, `st_rad`, 21-dic-2026) en `RADIOS_ESTRELLAS_NASA` y el motor lo usa;
+  si no hay radio, sigue estimándolo. Sin radio en la NASA quedan 10 estrellas;
+  Kepler-16 (binaria) y Leo_Min_20 quedan fuera a propósito. Resultado de la prueba
+  (mismo criterio, antes y después): aprueban 3 de 4 en los dos casos; WASP-12 b
+  sigue fallando con Q'* = 10^7, pero con el radio medido el Q'* que iguala lo
+  observado pasa de 3,6×10^4 a 2,1×10^5, el rango de la literatura (1,5-2,1×10^5).
+  El Q'* NO se ajustó: WASP-18 b, sin cambio medido, exige Q'* ≥ 7×10^6, así que
+  ningún valor único sirve para todas las estrellas. En la versión libre no
+  cambia el MHI de ningún planeta (el único que cambia, Kepler-10 b, está solo en
+  la base Pro). Las pruebas siguen pasando.
 - **Tanda 6 de datos y dínamo observado (21-dic-2026), a partir del Atlas de 30 astros:**
   (1) Proxima b (masa 1,172 -> 1,055 M⊕, mínima, Suárez Mascareño et al. 2025), TRAPPIST-1 e (masa
   0,77 -> 0,692 M⊕, Agol et al. 2021) y K2-18 b (radio 2,6 -> 2,37 R⊕) pasan al valor medido del

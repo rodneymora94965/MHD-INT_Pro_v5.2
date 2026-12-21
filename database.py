@@ -474,6 +474,73 @@ for nombre in DINAMO_OBSERVADO_HOY:
         PLANETAS[nombre]["dinamo_observado"] = True
 
 
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026, tanda 7: RADIO MEDIDO DE LAS ESTRELLAS (NASA Exoplanet Archive,
+# pscomppars, columna st_rad, 21-dic-2026). Antes el motor estimaba el radio con la masa (relación
+# de secuencia principal) y eso falla en estrellas F o algo evolucionadas: WASP-12 daba 1,19 radios
+# solares contra 1,69 medido, y la marea sobre la estrella (que va con el radio a la quinta) quedaba
+# 5,8 veces corta. Hallado en la prueba prerregistrada de decaimiento orbital (decaimiento_orbital/).
+# Sin radio en la NASA (quedan estimados): Gliese_667, HD_85512, GJ_523, GJ_1137, Kepler_90, GJ_49,
+# GJ_176, Kepler_448, GJ_686, GJ_229A. Excluidas a propósito: Kepler_16 (binaria: el motor usa la
+# masa del par y la NASA da el radio de la principal) y Leo_Min_20 (nombre sin equivalente seguro).
+# estrella: (nombre en la NASA, radio en radios solares)
+# ============================================================================
+RADIOS_ESTRELLAS_NASA = {
+    "Próxima_Centauri": ("Proxima Cen", 0.141), "GJ_1132": ("GJ 1132", 0.226), "WASP_12": ("WASP-12", 1.69),
+    "TRAPPIST_1": ("TRAPPIST-1", 0.1192), "Kepler_442": ("Kepler-442", 0.598), "Kepler_452": ("Kepler-452", 1.11),
+    "GJ_581": ("GJ 581", 0.302), "HD_209458": ("HD 209458", 1.19), "HD_189733": ("HD 189733", 0.75),
+    "Barnard": ("Barnard's star", 0.185), "GJ_273": ("GJ 273", 0.293), "Teegarden": ("Teegarden's Star", 0.12),
+    "Wolf_1061": ("Wolf 1061", 0.307), "Gliese_832": ("GJ 832", 0.441557), "Kepler_186": ("Kepler-186", 0.523),
+    "Kepler_62": ("Kepler-62", 0.64), "Kepler_69": ("Kepler-69", 0.93), "Kepler_22": ("Kepler-22", 0.869),
+    "Kepler_1649": ("Kepler-1649", 0.2317), "TOI_700": ("TOI-700", 0.4104), "Tau_Ceti": ("tau Cet", 0.83),
+    "GJ_180": ("GJ 180", 0.413049), "GJ_422": ("GJ 422", 0.370328), "K2_18": ("K2-18", 0.411),
+    "HD_40307": ("HD 40307", 0.716684), "GJ_1214": ("GJ 1214", 0.2162), "55_Cancri": ("55 Cnc", 0.98),
+    "WASP_17": ("WASP-17", 1.49), "WASP_39": ("WASP-39", 0.939), "CoRoT_7": ("CoRoT-7", 0.864273),
+    "K2_3": ("K2-3", 0.546), "HD_219134": ("HD 219134", 0.77), "GJ_3293": ("GJ 3293", 0.404),
+    "TOI_4616": ("TOI-4616", 0.1889), "TOI_2431": ("TOI-2431", 0.651), "TOI_1243_host": ("TOI-1243", 0.511),
+    "TOI_3862": ("TOI-3862", 0.92), "TOI_3785": ("TOI-3785", 0.5), "TOI_3568": ("TOI-3568", 0.719),
+    "TOI_4495": ("TOI-4495", 1.309), "TOI_654": ("TOI-654", 0.43), "GJ_887": ("GJ 887", 0.468),
+    "GJ_3090": ("GJ 3090", 0.516), "GJ_4274": ("GJ 4274", 0.19), "Gliese_12": ("Gliese 12", 0.265),
+    "Kepler_725": ("Kepler-725", 0.88), "Gliese_514": ("GJ 514", 0.5), "Gliese_1002": ("GJ 1002", 0.137),
+    "Gliese_3929": ("GJ 3929", 0.32), "HD_3167": ("HD 3167", 0.871), "Gaia_1": ("Gaia-1", 0.952),
+    "Gaia_2": ("Gaia-2", 1.064), "G82_Eridani": ("HD 20794", 0.93), "K2_72": ("K2-72", 0.330989),
+    "Kepler_283": ("Kepler-283", 0.566), "Gaia_4": ("Gaia-4", 0.641), "HD_28185": ("HD 28185", 1.048),
+    "Kepler_11": ("Kepler-11", 1.065), "Cnc55": ("55 Cnc", 0.98), "Kepler_20": ("Kepler-20", 0.9639),
+    "HD_110067": ("HD 110067", 0.788), "LHS_1140": ("LHS 1140", 0.2159), "LP_791_18": ("LP 791-18", 0.182),
+    "LTT_1445A": ("LTT 1445 A", 0.271), "LHS_475": ("LHS 475", 0.2789), "LHS_3154": ("LHS 3154", 0.1405),
+    "GJ_367": ("GJ 367", 0.458), "TOI_270": ("TOI-270", 0.38), "GJ_3470": ("GJ 3470", 0.547),
+    "GJ_486": ("GJ 486", 0.3243), "GJ_357": ("GJ 357", 0.337), "WASP_18": ("WASP-18", 1.319),
+    "WASP_19": ("WASP-19", 1.006), "WASP_43": ("WASP-43", 0.6), "WASP_76": ("WASP-76", 1.756),
+    "WASP_121": ("WASP-121", 1.461), "WASP_127": ("WASP-127", 1.333), "WASP_6": ("WASP-6", 0.79),
+    "WASP_31": ("WASP-31", 1.252), "WASP_96": ("WASP-96", 1.05), "HD_149026": ("HD 149026", 1.41),
+    "HD_80606": ("HD 80606", 1.05), "HD_17156": ("HD 17156", 1.517), "YZ_Ceti": ("YZ Cet", 0.157),
+    "GJ_1061": ("GJ 1061", 0.156), "TOI_561": ("TOI-561", 0.843), "K2_141": ("K2-141", 0.681),
+    "TOI_1231": ("TOI-1231", 0.476), "TOI_1266": ("TOI-1266", 0.4232), "Kepler_9": ("Kepler-9", 1.02),
+    "Kepler_10": ("Kepler-10", 1.065), "Kepler_36": ("Kepler-36", 1.634), "Kepler_37": ("Kepler-37", 0.789),
+    "Kepler_42": ("Kepler-42", 0.17), "Kepler_444": ("Kepler-444", 0.752), "Kepler_80": ("Kepler-80", 0.678),
+    "Kepler_102": ("Kepler-102", 0.724), "Kepler_138": ("Kepler-138", 0.535), "GJ_15A": ("GJ 15 A", 0.38),
+    "GJ_179": ("GJ 179", 0.38), "GJ_3512": ("GJ 3512", 0.139), "Ross_128": ("Ross 128", 0.1967),
+    "Vir61": ("61 Vir", 0.963), "HR_858": ("HR 858", 1.258), "Kepler_1544": ("Kepler-1544", 0.74),
+    "Kepler_1652": ("Kepler-1652", 0.382), "Kepler_1638": ("Kepler-1638", 0.95), "Kepler_1606": ("Kepler-1606", 0.86),
+    "Kepler_1090": ("Kepler-1090", 1.013), "tauBoo": ("tau Boo", 1.42588), "UpsAnd": ("ups And", 1.56),
+    "UMa47": ("47 UMa", 1.21334), "HD_69830": ("HD 69830", 0.886947), "Her14": ("14 Her", 0.93),
+    "HD_216435": ("HD 216435", 1.800029), "HD_154345": ("HD 154345", 0.85), "HD_190360": ("HD 190360", 1.14),
+    "HD_128311": ("HD 128311", 0.76), "HD_108874": ("HD 108874", 1.05), "HD_74156": ("HD 74156", 1.510576),
+    "HD_183263": ("HD 183263", 1.23), "HD_187123": ("HD 187123", 1.15043), "HD_12661": ("HD 12661", 1.2),
+    "HD_217107": ("HD 217107", 1.2245), "HD_168443": ("HD 168443", 1.711479), "Cyg16B": ("16 Cyg B", 1.13),
+    "Kepler_56": ("Kepler-56", 4.23), "Kepler_419": ("Kepler-419", 1.74), "GJ_1148": ("GJ 1148", 0.358519),
+    "GJ_3323": ("GJ 3323", 0.119), "GJ_96": ("GJ 96", 0.580612), "GJ_625": ("GJ 625", 0.31),
+    "Sex24": ("24 Sex", 4.9), "HD_27894": ("HD 27894", 0.891767), "HD_37124": ("HD 37124", 0.949168),
+    "Kepler_296": ("Kepler-296", 0.48), "Kepler_440": ("Kepler-440", 0.559), "Kepler_61": ("Kepler-61", 0.62),
+    "Kepler_298": ("Kepler-298", 0.582), "Kepler_1410": ("Kepler-1410", 0.6), "Kepler_1229": ("Kepler-1229", 0.51),
+}
+_R_SOL_M = 6.957e8
+for _est, (_nombre_nasa, _r) in RADIOS_ESTRELLAS_NASA.items():
+    if _est in ESTRELLAS:
+        ESTRELLAS[_est]["radio"] = _r * _R_SOL_M
+        ESTRELLAS[_est]["fuente_radio"] = f"NASA Exoplanet Archive (pscomppars, st_rad de {_nombre_nasa}, 21-dic-2026)"
+
+
 LUNAS = {
     "Tierra": [
         {"nombre": "Luna", "masa": 7.342e22, "a_luna_inicial": 3.844e8, "k2": 0.3, "Q_p": 12},
