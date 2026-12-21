@@ -751,6 +751,11 @@ class MotorMHD:
         # pero evita el colapso artificial de campos con dínamo activo.
         # --------------------------------------------------------------
         factor_dinamo = float(np.clip(E_p / E_P_REFERENCIA_DINAMO_ACTIVO, 0.0, 1.0))
+        # dic-2026 (tanda 6): los cuerpos con campo global MEDIDO hoy tienen un
+        # dínamo activo observado; el interruptor de Elsasser con el campo de
+        # superficie los daba por apagados (Saturno, Urano, Neptuno, Mercurio).
+        if self.parametros.get("dinamo_observado"):
+            factor_dinamo = 1.0
         tasa_efectiva = TASA_DECAIMIENTO_B_BASE * (1.0 - factor_dinamo * 0.99)
 
         # ============================================================

@@ -8,6 +8,18 @@ del proyecto de no presentar precisión sin sustento verificable.
 
 ## Sin publicar — versión libre completa y documentación en inglés (dic-2026)
 
+- **Tanda 6 de datos y dínamo observado (21-dic-2026), a partir del Atlas de 30 astros:**
+  (1) Proxima b (masa 1,172 -> 1,055 M⊕, mínima, Suárez Mascareño et al. 2025), TRAPPIST-1 e (masa
+  0,77 -> 0,692 M⊕, Agol et al. 2021) y K2-18 b (radio 2,6 -> 2,37 R⊕) pasan al valor medido del
+  NASA Exoplanet Archive (pscomppars, 21-dic-2026), tabla CORRECCIONES_TANDA6 en database.py. El MHI
+  cambia menos de 0,1 puntos. La verificación contra VPLanet del bloqueo de TRAPPIST-1 e se repitió con
+  la masa nueva (1948,5 años VPLanet, 1949,0 la fórmula y el motor: 0,02-0,03 %).
+  (2) Dínamo observado: Mercurio, Tierra, Júpiter, Saturno, Urano y Neptuno tienen campo global medido
+  hoy. El interruptor de Elsasser con el campo de superficie (calibrado con la Tierra) daba por apagados
+  a Mercurio, Saturno, Urano y Neptuno y hacía caer su campo a ~1 % en 5 Gyr sin razón física. Con
+  "dinamo_observado" el motor los trata como dínamo activo (supuesto documentado; exoplanetas sin
+  cambio). La predicción de la magnetopausa no cambia (se mide al inicio). MHI a 5 Gyr: Saturno 60,7 ->
+  62,6; los demás igual.
 - **Auditoría de datos, tanda 4: radios (18-dic-2026):** Kepler 22 b (1,32 -> 2,1 R⊕) y Kepler 69 c
   (1,35 -> 1,71 R⊕), que transitan, pasan al radio del NASA Exoplanet Archive (tabla
   RADIOS_CORREGIDOS_NASA en database.py). El MHI no cambia: la magnetopausa se mide en radios del

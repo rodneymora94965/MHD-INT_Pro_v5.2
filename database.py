@@ -437,6 +437,43 @@ def calcular_tier(datos: dict) -> str:
     return "B"
 
 
+# ============================================================================
+# AUDITORIA DE DATOS dic-2026, tanda 6 (21-dic-2026), a partir del Atlas de 30 astros.
+# (1) Tres valores MEDIDOS del NASA Exoplanet Archive (pscomppars, 21-dic-2026)
+#     que la auditoría del 10-dic aceptaba por tolerancia (masa 30 %, radio 20 %),
+#     pero el Atlas avisa desde 10 %. Simulados antes y después: el MHI cambia
+#     menos de 0,1 puntos (atlas_fichas/tanda6). Proxima b y TRAPPIST-1 e: masa
+#     (Proxima b es masa mínima, Suárez Mascareño et al. 2025; TRAPPIST-1 e,
+#     Agol et al. 2021). K2-18 b: radio de tránsito.
+# (2) DÍNAMO OBSERVADO HOY: Mercurio, Tierra, Júpiter, Saturno, Urano y Neptuno
+#     tienen un campo global medido por naves, o sea un dínamo activo hoy. El
+#     interruptor fenomenológico del motor (Elsasser con el campo de SUPERFICIE,
+#     calibrado con la Tierra) los daba por apagados salvo Tierra y Júpiter, y
+#     hacía caer su campo a ~1 % en 5 Gyr sin razón física. Con
+#     "dinamo_observado" el motor los trata como dínamo activo (supuesto
+#     documentado: no predice cuándo se apagaría). Exoplanetas: sin cambio.
+# ============================================================================
+_M_T6, _R_T6 = 5.972e24, 6.371e6
+CORRECCIONES_TANDA6 = {  # nombre: (campo, valor viejo, valor NASA)  [M en M_T, R_p en R_T]
+    "Proxima_b": ("M", 1.172, 1.055),
+    "TRAPPIST_1e": ("M", 0.77, 0.692),
+    "K2_18b": ("R_p", 2.6, 2.37),
+}
+for nombre, (campo, viejo, nuevo) in CORRECCIONES_TANDA6.items():
+    if nombre in PLANETAS:
+        unidad = _M_T6 if campo == "M" else _R_T6
+        actual = PLANETAS[nombre][campo] / unidad
+        if abs(actual / viejo - 1.0) > 0.01:
+            raise ValueError(f"{nombre}: {campo} = {actual} no es el esperado ({viejo})")
+        PLANETAS[nombre][campo] = nuevo * unidad
+        PLANETAS[nombre]["fuente_" + ("M" if campo == "M" else "R")] = "NASA Exoplanet Archive (pscomppars, 21-dic-2026)"
+
+DINAMO_OBSERVADO_HOY = ("Mercurio", "Tierra", "Jupiter", "Saturno", "Urano", "Neptuno")
+for nombre in DINAMO_OBSERVADO_HOY:
+    if nombre in PLANETAS:
+        PLANETAS[nombre]["dinamo_observado"] = True
+
+
 LUNAS = {
     "Tierra": [
         {"nombre": "Luna", "masa": 7.342e22, "a_luna_inicial": 3.844e8, "k2": 0.3, "Q_p": 12},

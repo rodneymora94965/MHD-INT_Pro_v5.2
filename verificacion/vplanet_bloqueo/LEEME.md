@@ -1,14 +1,14 @@
 # Verificación cruzada MHD-INT vs VPLanet: bloqueo por mareas
 
-*Medido el 10 de diciembre de 2026 con MHD-INT 5.2.3 y VPLanet 2.5.36 (EqTide, modelo CPL).*
+*Medido el 10 de diciembre de 2026 con MHD-INT 5.2.3 y VPLanet 2.5.36 (EqTide, modelo CPL). Repetido el 21 de diciembre con la masa de TRAPPIST-1 e de la NASA (0,692 M⊕, tanda 6; antes 0,77): `planeta.in` actualizado.*
 
 Caso: TRAPPIST-1 e con los datos de `database.py`, rotación inicial de 24 h, k2 = 0,3 y Q = 20 (k2/Q = 0,015, el valor genérico que el motor usa para planetas rocosos), órbita casi circular y sin torque magnético.
 
 | Camino | Tiempo hasta quedar con la misma cara hacia la estrella | Diferencia con VPLanet |
 |---|---|---|
-| VPLanet (LockTime) | 2168,0 años | — |
-| Fórmula cerrada con el torque del motor (`bloqueo_marea.py`) | 2168,6 años | 0,03 % |
-| Motor completo (`simular_planeta`, paso de 1 año) | 2169,0 años | 0,05 % |
+| VPLanet (LockTime) | 1948,5 años | — |
+| Fórmula cerrada con el torque del motor (`bloqueo_marea.py`) | 1949,0 años | 0,02 % |
+| Motor completo (`simular_planeta`, paso de 1 año) | 1949,0 años | 0,03 % |
 
 `verificar_bloqueo.py` lo reproduce y falla si alguna diferencia pasa de 1 %. La prueba `tests/test_bloqueo_marea.py` lo corre si `vplanet` está instalado.
 
