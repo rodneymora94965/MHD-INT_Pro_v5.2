@@ -238,7 +238,16 @@ selector_idioma()  # 🌐 ES / EN, arriba de todo
 st.sidebar.image("assets/logo_mhd_int.png", width=70)
 # i18n: los modos son IDs internos estables; el texto visible lo pone format_func.
 # Nunca se compara contra texto traducido (trampa #1).
-modo = st.sidebar.radio(t("sidebar.modo"), ["ruta_aprendizaje", "educacion", "simulacion", "sintetico", "mapa_mhi", "sensibilidad", "validacion", "biblioteca_fotos", "glosario"],
+# Enlace directo desde el Atlas de la web: ?planeta=K2_18b abre Simulación con ese planeta.
+# Se lee UNA sola vez por sesión y se guarda: el índice debe quedar fijo para que Streamlit
+# no reinicie los controles cuando el usuario cambia de modo o de planeta.
+MODOS = ["ruta_aprendizaje", "educacion", "simulacion", "sintetico", "mapa_mhi", "sensibilidad", "validacion", "biblioteca_fotos", "glosario"]
+if "_inicio_atlas" not in st.session_state:
+    _pq = st.query_params.get("planeta")
+    st.session_state["_inicio_atlas"] = _pq if _pq in PLANETAS else None
+_PLANETA_ATLAS = st.session_state["_inicio_atlas"]
+modo = st.sidebar.radio(t("sidebar.modo"), MODOS,
+                        index=MODOS.index("simulacion") if _PLANETA_ATLAS else 0,
                         format_func=lambda mid: t(f"menu.{mid}"))
 
 st.sidebar.markdown("---")
@@ -302,7 +311,9 @@ elif modo == "educacion":
     render_educacion()
 
 elif modo == "simulacion":
-    planeta = st.sidebar.selectbox(t("sim.planeta"), list(PLANETAS.keys()), format_func=nombre_cuerpo)
+    _lista = list(PLANETAS.keys())
+    planeta = st.sidebar.selectbox(t("sim.planeta"), _lista, format_func=nombre_cuerpo,
+                                   index=_lista.index(_PLANETA_ATLAS) if _PLANETA_ATLAS else 0)
     t_max = st.sidebar.slider(t("sim.t_max"), 0.1, 10.0, 5.0, 0.1)
     dt = st.sidebar.select_slider(t("sim.dt"), options=[1000, 5000, 10000, 50000, 100000], value=10000)
 
