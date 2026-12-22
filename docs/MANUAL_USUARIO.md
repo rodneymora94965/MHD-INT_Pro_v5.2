@@ -158,6 +158,22 @@ Clic en **"Simular"** para correr. Los resultados aparecen debajo:
 - **🛡️ MHI (Índice de Habitabilidad Magnética y Planetaria)** — puntaje de
   0 a 100, con % de tiempo con escudo magnético activo, % de tiempo con
   dínamo activo, excentricidad promedio y calor de marea medio.
+
+  **Lo que el MHI no mide (leelo antes de comparar planetas):**
+  - Es un índice propio de MHD-INT, no una medida física ni un estándar de
+    la literatura. Suma cuatro partes: escudo magnético (40 puntos), campo
+    activo (30), órbita (20) y marea (10), y resta 20 si la oblicuidad
+    conocida pasa de 60° (por eso Urano queda en 43,3).
+  - Mide si el planeta tiene escudo, no cuánta atmósfera pierde. El modelo
+    de escape de Gunell et al. (2018, A&A 614, L3) muestra que un campo
+    magnético no siempre reduce la pérdida: hoy Venus pierde ~0,5 kg/s, la
+    Tierra ~1,4 y Marte entre 0,7 y 2,1.
+  - Usa umbrales de golpe: una magnetopausa de 5 radios planetarios y un
+    campo de 0,30 G en la superficie. Un planeta justo debajo de un umbral
+    puede perder hasta 40 puntos aunque físicamente sea casi igual a otro
+    que queda justo arriba.
+  - En los exoplanetas es un escenario: campo, interior y edad no están
+    medidos, así que el número depende de los supuestos del modelo.
 - **🔥 Estado térmico del núcleo** (solo si activaste el modelo térmico) —
   temperatura del núcleo-manto, campo generado, y si el dínamo está activo
   (Rm > 40).
